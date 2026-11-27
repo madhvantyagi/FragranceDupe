@@ -1459,15 +1459,8 @@ body .active-alternative.dupe-detail {
   padding: clamp(32px, 6vw, 88px) clamp(22px, 5vw, 72px);
 }
 .login-card { width: min(100%, 420px); }
-.login-eyebrow {
-  margin: 0 0 16px;
-  font: 600 11px/1 'Public Sans', sans-serif;
-  letter-spacing: .28em;
-  text-transform: uppercase;
-  color: var(--sienna-matte);
-}
 .login-card h2 { margin: 0; font: 400 clamp(32px, 3.2vw, 46px)/1.05 var(--headline); letter-spacing: -.02em; color: var(--ink); }
-.login-lede { margin: 16px 0 30px; max-width: 36ch; font: italic 400 clamp(17px, 1.35vw, 19px)/1.45 'Newsreader', Georgia, serif; color: #4d5142; }
+.login-lede { margin: 16px 0 30px; max-width: 36ch; font: 450 clamp(17px, 1.35vw, 19px)/1.5 'Newsreader', Georgia, serif; color: #4d5142; }
 .login-google {
   display: flex;
   align-items: center;

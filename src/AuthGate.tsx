@@ -136,7 +136,6 @@ function LoginPage({ initialError }: { initialError: string }) {
     </aside>
     <main className="login-panel">
       <div className="login-card">
-        <p className="login-eyebrow">Members only</p>
         <h2>Sign in to continue</h2>
         <p className="login-lede">Compare dupes across brands, search by note, and keep your saved fragrances and reviews.</p>
         <button type="button" className="login-google" onClick={start} disabled={busy}>
