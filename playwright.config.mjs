@@ -1,6 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+const useWebKit = process.env.DUBE_E2E_WEBKIT === '1';
 
 export default defineConfig({
   testDir: './e2e',
@@ -11,7 +12,8 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: process.env.DUBE_E2E_URL || 'http://127.0.0.1:4177',
-    launchOptions: executablePath ? { executablePath } : {},
+    browserName: useWebKit ? 'webkit' : 'chromium',
+    launchOptions: !useWebKit && executablePath ? { executablePath } : {},
     reducedMotion: 'reduce',
     serviceWorkers: 'block',
   },

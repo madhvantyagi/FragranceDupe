@@ -1,4 +1,5 @@
 const CHOICE_KEY = 'dube-analytics-choice';
+const WEB_CHOICE_KEY = 'dube-web-analytics-choice';
 const VISITOR_KEY = 'dube-analytics-browser';
 const VISIT_KEY = 'dube-analytics-visit';
 const IDLE_MS = 60_000;
@@ -32,6 +33,19 @@ export function analyticsOptedIn() {
 
 export function analyticsAllowed() {
   return analyticsEnabled && analyticsOptedIn();
+}
+
+export function webAnalyticsAllowed() {
+  try {
+    const choice = localStorage.getItem(WEB_CHOICE_KEY) ?? localStorage.getItem(CHOICE_KEY);
+    return !browserPrivacySignal() && choice !== 'no';
+  } catch { return false; }
+}
+
+export function setWebAnalyticsPreference(allowed: boolean) {
+  try { localStorage.setItem(WEB_CHOICE_KEY, allowed ? 'yes' : 'no'); }
+  catch { return; }
+  window.dispatchEvent(new Event(PREFERENCE_EVENT));
 }
 
 export function subscribeAnalyticsPreference(refresh: () => void) {

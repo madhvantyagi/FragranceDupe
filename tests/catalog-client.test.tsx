@@ -8,8 +8,9 @@ vi.mock('../src/auth', () => ({ getAccessToken, supabase: { rpc } }));
 beforeEach(() => { getAccessToken.mockReset(); getAccessToken.mockResolvedValue('test-session-token'); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); rpc.mockReset(); });
 
-it('sends hosted catalog searches to the signed-in Supabase client', async () => {
+it('sends hosted catalog searches to Supabase without the newer AbortSignal methods', async () => {
   vi.stubEnv('PROD', true);
+  vi.stubGlobal('AbortSignal', class {});
   const abortSignal = vi.fn().mockResolvedValue({ data: { dupes: [], nextOffset: null }, error: null, status: 200 });
   rpc.mockReturnValue({ abortSignal });
   const fetcher = vi.fn();
@@ -19,7 +20,7 @@ it('sends hosted catalog searches to the signed-in Supabase client', async () =>
   expect(rpc).toHaveBeenCalledWith('dube_read_catalog', {
     p_query: '', p_original_id: null, p_offset: 24, p_notes: ['Vanilla', 'Bergamot'],
   });
-  expect(abortSignal).toHaveBeenCalledWith(expect.any(AbortSignal));
+  expect(abortSignal).toHaveBeenCalledWith(expect.objectContaining({ aborted: false }));
   expect(fetcher).not.toHaveBeenCalled();
 });
 

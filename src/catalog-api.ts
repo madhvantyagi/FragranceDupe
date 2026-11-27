@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { getAccessToken, supabase } from './auth';
+import { withRequestTimeout } from './request-timeout';
 
 export interface CatalogOriginal {
   id: string; house: string; name: string; concentration: string | null;
@@ -21,16 +22,17 @@ export function catalogSearchPath(query: string, offset = 0) {
 }
 
 async function readPublishedCatalog<T>(path: string, url: URL, signal: AbortSignal): Promise<Result<T>> {
-  if (!supabase) return { path, status: 'disabled' };
+  const client = supabase;
+  if (!client) return { path, status: 'disabled' };
   const offset = url.searchParams.get('offset') ?? '0';
   if (!/^\d{1,5}$/.test(offset) || Number(offset) > 10_000) return { path, status: 'error' };
   const id = url.pathname === CATALOG_ROOT ? null : url.pathname.slice(CATALOG_ROOT.length + 1);
-  const { data, error, status } = await supabase.rpc('dube_read_catalog', {
+  const { data, error, status } = await withRequestTimeout(requestSignal => client.rpc('dube_read_catalog', {
     p_query: url.searchParams.get('q')?.trim() ?? '',
     p_offset: Number(offset),
     p_original_id: id,
     p_notes: url.searchParams.getAll('note'),
-  }).abortSignal(AbortSignal.any([signal, AbortSignal.timeout(8000)]));
+  }).abortSignal(requestSignal), signal);
   if (error) return { path, status: status === 429 ? 'limited' : 'error' };
   return data === null ? { path, status: 'missing' } : { path, status: 'ready', data };
 }

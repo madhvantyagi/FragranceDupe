@@ -56,9 +56,9 @@ Supabase assigns each new guest a random UUID and supplies a signed session. The
 
 ## Vercel Web Analytics
 
-Open **fragrancedupe → Analytics** in the Vercel dashboard to see visitors, page views, top sections, referrers, and countries. The production frontend uses `@vercel/analytics`. A visitor can opt in under **Analytics preferences** in the footer. Browser privacy signals override that choice.
+Open **fragrancedupe → Analytics** in the Vercel dashboard to see visitors, page views, top sections, referrers, and countries. The production frontend uses `@vercel/analytics` to count page views by default. Visitors can turn it off under **Analytics preferences** in the footer. Prior opt-outs and browser privacy signals are respected.
 
-The site reports section names for hash-based navigation. URLs sent by the app exclude search terms, item identifiers, and fragments. Guest IDs and the contents of saved items and reviews are outside the reporting data. For a smoke test, opt in on production and navigate between sections. The dashboard should show a page view for each visited section. Disable the preference and confirm further page views stop.
+The site reports section names for hash-based navigation. URLs sent by the app exclude search terms, item identifiers, and fragments. Guest IDs and the contents of saved items and reviews are outside the reporting data. For a smoke test, open production in a fresh browser session and navigate between sections. The dashboard should show a page view for each visited section. Disable the preference and confirm further page views stop.
 
 ## Private usage analytics
 

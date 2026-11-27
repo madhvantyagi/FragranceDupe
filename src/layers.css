@@ -15,7 +15,8 @@
 .layer-section-head span, .layer-card-label, .layer-specimen small, .layer-results small { font-size: .78rem; }
 .layer-0 { --layer-color: #956343; } .layer-1 { --layer-color: #64704e; } .layer-2 { --layer-color: #986774; }
 .layer-card { min-width: 0; position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 12px;
-  background: color-mix(in srgb, var(--layer-color) 18%, #f7ecda); padding: clamp(10px, 1.5vw, 24px); overflow-wrap: anywhere; }
+  background: #efe3d2; background: color-mix(in srgb, var(--layer-color) 18%, #f7ecda);
+  padding: clamp(10px, 1.5vw, 24px); overflow-wrap: anywhere; }
 .layer-card-label { color: #554b3c; padding-bottom: 8px; flex-wrap: wrap; }
 .layer-card-label button, .layer-dialog nav button { border: 0; background: transparent; text-decoration: underline; color: inherit; min-height: 30px; }
 .layer-add { display: grid; place-content: center; justify-items: center; gap: 10px; min-height: 150px; width: 100%; background: transparent; border: 0; color: #554b3c; font: inherit; }
@@ -42,13 +43,16 @@
 .layer-graph-label { font-size: 14px; }
 .layer-track { display: flex; height: 6px; background: #ded4c4; margin-top: 5px; overflow: hidden; }
 .layer-track i { transform-origin: left; animation: layer-fill .55s ease-out both; transition: width .45s ease; }
-.layer-dialog { position: fixed; inset: 0; margin: auto; width: min(520px, calc(100% - 24px)); max-height: 82dvh; overflow-y: auto; overscroll-behavior: contain; padding: 24px; border: 0; border-radius: 14px; color: #343c2d; background: #faf5ea; }
+.layer-dialog { position: fixed; inset: 0; margin: auto; width: min(520px, calc(100% - 24px)); max-height: 82vh; max-height: 82svh;
+  overflow: hidden; padding: 24px; border: 0; border-radius: 14px; color: #343c2d; background: #faf5ea; }
+.layer-dialog[open] { display: grid; grid-template-rows: auto auto minmax(0, 1fr); }
 .layer-dialog::backdrop { background: #241d16a6; }
 .layer-close { flex: none; width: 44px; height: 44px; background: #efe5d5; border-radius: 50%; font-size: 24px; }
 .layer-close:hover { background: #e6d9c4; }
-.layer-dialog .note-picker { margin: 22px 0; }
+.layer-dialog .note-picker { position: relative; z-index: 1; margin: 16px 0 10px; }
+.layer-picker-results { min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
 .layer-dialog h3 { font: 450 24px/1.1 'Newsreader', Georgia, serif; margin: 16px 0 8px; }
-.layer-results button { display: grid; grid-template-columns: 50px 1fr auto; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 10px 0; border: 0; background: transparent; color: inherit; }
+.layer-results button { display: grid; grid-template-columns: 50px minmax(0, 1fr) auto; align-items: center; gap: 12px; text-align: left; width: 100%; padding: 10px 0; border: 0; background: transparent; color: inherit; overflow-wrap: anywhere; }
 .layer-results button:hover:enabled { background: #eee6d9; }
 .layer-results button:disabled { opacity: .55; }
 .layer-results .bottle-art { width: 48px; height: 55px; overflow: hidden; }
@@ -57,14 +61,28 @@
 @keyframes layer-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes layer-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 650px) {
-  .layer-intro { grid-template-columns: 1fr; gap: 18px; }
+  .layer-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 8px; }
+  .layer-intro h1 { font-size: clamp(38px, 10vw, 54px); }
   .layer-shortcuts button { aspect-ratio: 1.6; }
-  .layer-add { font-size: 13px; min-height: 108px; }
-  .layer-card { padding: 7px; }
-  .layer-card-label { align-content: start; }
-  .layer-chips li { padding: 2px 4px; font-size: 11px; }
-  .layer-chips img { width: 14px; height: 14px; }
-  .layer-specimen .bottle-art { height: 84px; margin: 5px 0; }
+  .layer-slots { gap: 10px; align-items: start; }
+  .layer-slots[data-count='1'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .layer-slots:is([data-count='2'], [data-count='3']) { grid-template-columns: minmax(0, 1fr); }
+  .layer-card { padding: 10px; }
+  .layer-card[data-filled='true'] { grid-column: 1 / -1; padding: 12px 14px; }
+  .layer-card[data-filled='true'] .layer-card-label { padding-bottom: 0; }
+  .layer-card-label button { min-height: 44px; padding-inline: 5px; }
+  .layer-add { font-size: 13px; min-height: 98px; }
+  .layer-specimen { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; }
+  .layer-specimen small { align-self: end; }
+  .layer-specimen h3 { margin: 3px 0 8px; font-size: 23px; }
+  .layer-specimen > .bottle-art { grid-row: span 2; height: 86px; margin: 0 0 8px; overflow: hidden; border-radius: 8px; }
+  .layer-specimen .layer-chips, .layer-specimen > p { grid-column: 1 / -1; }
+  .layer-chips li { padding: 4px 7px; font-size: 12px; }
+  .layer-chips img { width: 18px; height: 18px; flex: none; }
+  .layer-dialog { inset: auto 0 0; margin: 0 auto; width: min(100%, 520px); height: 82vh; height: 82svh;
+    max-height: none; border-radius: 18px 18px 0 0; padding: 14px 16px max(12px, env(safe-area-inset-bottom)); }
+  .layer-dialog .note-picker-field input { font-size: 16px; }
+  body:has(.layer-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .layer-specimen, .layer-track i, .layer-shortcuts img { animation: none; transition: none; }
@@ -123,6 +141,12 @@
 .map-detail li strong { font: 500 21px/1.15 'Newsreader', Georgia, serif; }
 .map-detail li div > span { display: block; margin-top: 2px; font-size: 12px; line-height: 1.4; }
 .map-method { font-size: 12px; max-width: 85ch; margin-top: 18px; }
+@media (max-width: 650px) {
+  .layer-tint, .layer-card::before, .layer-card::after, .layer-shortcuts button::before { display: none; }
+  .layer-specimen, .map-detail ul, .layer-track i { animation: none; }
+  .layer-specimen > .bottle-art, .layer-specimen .bottle-art img, .layer-results .bottle-art img { mix-blend-mode: normal; }
+  .layer-shortcuts button:hover:enabled img, .map-figure button:hover .map-dot { transform: none; }
+}
 @media (max-width: 680px) {
   .map-layout, .map-heading { grid-template-columns: minmax(0,1fr); gap: 15px; }
   .map-lead { display: flex; gap: 8px; align-items: baseline; }

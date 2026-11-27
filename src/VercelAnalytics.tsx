@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { inject, pageview } from '@vercel/analytics';
 import type { BeforeSendEvent } from '@vercel/analytics';
-import { analyticsOptedIn, subscribeAnalyticsPreference } from './analytics';
+import { subscribeAnalyticsPreference, webAnalyticsAllowed } from './analytics';
 
 export const vercelAnalyticsEnabled = import.meta.env.VITE_VERCEL_ENV === 'production';
 
@@ -18,25 +18,35 @@ function pageSection(pathname: string) {
 }
 
 function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
-  if (event.type !== 'pageview' || !analyticsOptedIn()) return null;
+  if (event.type !== 'pageview' || !webAnalyticsAllowed()) return null;
   const url = new URL(event.url, window.location.origin);
   return { type: 'pageview', url: new URL(pageSection(url.pathname), window.location.origin).href };
 }
 
-export default function VercelAnalytics({ pathname }: { pathname: string }) {
-  const optedIn = useSyncExternalStore(subscribeAnalyticsPreference, analyticsOptedIn);
+function subscribePath(change: () => void) {
+  window.addEventListener('hashchange', change);
+  return () => window.removeEventListener('hashchange', change);
+}
+
+function currentPathname() {
+  return window.location.hash.slice(1).split('?')[0] || '/';
+}
+
+export default function VercelAnalytics() {
+  const pathname = useSyncExternalStore(subscribePath, currentPathname);
+  const allowed = useSyncExternalStore(subscribeAnalyticsPreference, webAnalyticsAllowed);
 
   useEffect(() => {
-    if (!vercelAnalyticsEnabled || !optedIn) return;
+    if (!allowed) return;
     inject({ framework: 'react', mode: 'production', disableAutoTrack: true, beforeSend });
-  }, [optedIn]);
+  }, [allowed]);
 
   useEffect(() => {
-    if (!vercelAnalyticsEnabled || !optedIn) return;
+    if (!allowed) return;
     // The browser pathname stays "/" during hash navigation. Report the app section explicitly.
     const section = pageSection(pathname);
     pageview({ route: section, path: section });
-  }, [optedIn, pathname]);
+  }, [allowed, pathname]);
 
   return null;
 }

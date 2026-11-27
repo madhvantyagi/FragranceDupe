@@ -26,7 +26,7 @@
   background-color: var(--paper);
 }
 
-#root { min-height: 100dvh; display: flex; flex-direction: column; }
+#root { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 #main-content { flex: 1; }
 :focus-visible { outline-color: var(--focus); }
 .site-header,
@@ -442,6 +442,7 @@
   .matrix-photo { display: none; }
 }
 @media (max-width: 760px) {
+  #root { min-height: 100vh; min-height: 100svh; }
   .site-header .header-inner { min-height: 64px; padding-inline: 12px; gap: 7px; }
   .site-header .wordmark { font-size: clamp(25px, 7vw, 30px); }
   .site-header .main-nav { top: 100%; background: var(--clay-nav); }

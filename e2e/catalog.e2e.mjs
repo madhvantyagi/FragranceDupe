@@ -82,7 +82,7 @@ test('guest opens a catalog deep link and keeps the same session after reloading
   expect(signups).toBe(1);
 });
 
-test('guest Web Analytics reports sections only after consent', async ({ page }) => {
+test('guest Web Analytics counts default traffic, redacts URLs, and respects opt-out', async ({ page }) => {
   test.skip(process.env.VITE_VERCEL_ENV !== 'production', 'Build with VITE_VERCEL_ENV=production');
   const hits = [];
   let scriptLoads = 0;
@@ -111,10 +111,8 @@ test('guest Web Analytics reports sections only after consent', async ({ page })
 
   await page.goto('/?utm_source=synthetic-private-value#/catalog/aventus?query=synthetic-private-value');
   await page.getByText('Analytics preferences', { exact: true }).click();
-  const choice = page.getByRole('checkbox', { name: 'Share usage analytics' });
-  await expect(choice).not.toBeChecked();
-  expect(scriptLoads).toBe(0);
-  await choice.check();
+  const choice = page.getByRole('checkbox', { name: 'Share page view analytics' });
+  await expect(choice).toBeChecked();
   const origin = new URL(page.url()).origin;
   await expect.poll(() => hits).toEqual([{ type: 'pageview', url: origin + '/catalog', route: '/catalog' }]);
 
@@ -132,6 +130,30 @@ test('guest Web Analytics reports sections only after consent', async ({ page })
   await expect(page).toHaveURL(/#\/benches$/);
   expect(hits).toHaveLength(count);
   expect(scriptLoads).toBe(1);
+  await page.reload();
+  await page.getByText('Analytics preferences', { exact: true }).click();
+  await expect(choice).not.toBeChecked();
+  expect(scriptLoads).toBe(1);
+});
+
+test('guest Web Analytics skips a saved opt-out and browser privacy signals', async ({ page }) => {
+  test.skip(process.env.VITE_VERCEL_ENV !== 'production', 'Build with VITE_VERCEL_ENV=production');
+  await page.addInitScript(() => localStorage.setItem('dube-analytics-choice', 'no'));
+  await page.goto('/');
+  const preferences = page.getByText('Analytics preferences', { exact: true });
+  const choice = page.getByRole('checkbox', { name: 'Share page view analytics' });
+  await preferences.click();
+  await expect(choice).not.toBeChecked();
+  await expect(page.locator('script[src="/_vercel/insights/script.js"]')).toHaveCount(0);
+  await page.addInitScript(() => {
+    localStorage.setItem('dube-web-analytics-choice', 'yes');
+    Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
+  });
+  await page.reload();
+  await preferences.click();
+  await expect(choice).toBeDisabled();
+  await expect(choice).not.toBeChecked();
+  await expect(page.locator('script[src="/_vercel/insights/script.js"]')).toHaveCount(0);
 });
 
 test('signing out of an existing account opens a guest profile', async ({ page }) => {
@@ -143,6 +165,10 @@ test('signing out of an existing account opens a guest profile', async ({ page }
 });
 
 test('guest keeps a failed review draft and restores a confirmed review after reload', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(AbortSignal, 'any', { value: undefined });
+    Object.defineProperty(AbortSignal, 'timeout', { value: undefined });
+  });
   let rejectNextSave = true;
   await page.route(`${SUPABASE}/rest/v1/dube_bench_entries?*`, async route => {
     if (route.request().method() !== 'POST' || !rejectNextSave) return route.fallback();
@@ -454,6 +480,17 @@ test('failed API requests and broken images have recoverable UI states', async (
   await assertFits(page, '.specimen-deck, .inspection-panel');
 });
 
+test('recovers when a Layer Colognes asset fails to load', async ({ page }) => {
+  const layerAsset = /\/assets\/LayerClones-[\w-]+\.js$/;
+  await page.route(layerAsset, route => route.fulfill({ status: 503, contentType: 'text/javascript', body: '' }));
+  await page.goto('/#/layer-clones');
+  await expect(page.getByRole('heading', { name: 'This page couldn’t load.' })).toBeVisible();
+  await expect(page.getByRole('banner')).toBeVisible();
+  await page.unroute(layerAsset);
+  await page.getByRole('button', { name: 'Reload page' }).click();
+  await expect(page.getByRole('heading', { name: 'Layer Colognes' })).toBeVisible();
+});
+
 test('layers three distinct clones by note and recomputes the blend after removal', async ({ page }, info) => {
   await page.goto('/');
   await expect(page.getByRole('banner')).toBeVisible();
@@ -466,6 +503,17 @@ test('layers three distinct clones by note and recomputes the blend after remova
     await page.getByRole('button', { name: 'Choose clone for ' + slot + ' layer' }).click();
     const dialog = page.getByRole('dialog', { name: 'Choose a clone' });
     const search = dialog.getByRole('combobox', { name: 'Find clones by note' });
+    if (slot === 'first' && info.project.name !== 'desktop') {
+      const results = dialog.getByRole('region', { name: 'Clone results' });
+      await expect(results.locator('.layer-results button').first()).toBeVisible();
+      const before = await search.boundingBox();
+      const pageScroll = await page.evaluate(() => window.scrollY);
+      await results.evaluate(element => { element.scrollTop = element.scrollHeight; });
+      expect(await results.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+      expect(await search.boundingBox()).toEqual(before);
+      expect(await page.evaluate(() => window.scrollY)).toBe(pageScroll);
+      await expect(search).toHaveCSS('font-size', '16px');
+    }
     await search.fill('vanil');
     await dialog.getByRole('option', { name: 'Vanilla', exact: true }).click();
     await expect(dialog.getByRole('heading', { name: /clones with vanilla/i })).toBeVisible();
@@ -496,6 +544,13 @@ test('layers three distinct clones by note and recomputes the blend after remova
     }
   }
   await assertFits(page, '.layer-slots, .layer-card, .layer-profile, .site-header');
+  if (info.project.name !== 'desktop') {
+    const cards = page.locator('.layer-card');
+    const first = await cards.nth(0).boundingBox();
+    const second = await cards.nth(1).boundingBox();
+    expect(second?.y).toBeGreaterThan(first.y + first.height);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
+  }
   await map.screenshot({ path: info.outputPath('scent-map.png'), animations: 'disabled' });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(page.getByRole('heading', { name: 'Layer Colognes', exact: true })).toBeInViewport();

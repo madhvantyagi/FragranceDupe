@@ -1,6 +1,7 @@
 import { supabase } from './auth';
 import { collectionKey, readCollection } from './collection-storage';
 import { validateReview } from './domain';
+import { withRequestTimeout } from './request-timeout';
 import type { BenchState, CollectionEntry, Review, Scores } from './types';
 
 type ReviewValue = { scores: Scores; text: string; wornHours: string };
@@ -34,13 +35,16 @@ function row(userId: string, entry: AccountEntry) {
 }
 
 export async function writeAccountEntry(userId: string, entry: AccountEntry) {
-  const { error } = await table().upsert(row(userId, entry), { onConflict: conflict })
-    .abortSignal(AbortSignal.timeout(8000));
+  const { error } = await withRequestTimeout(signal =>
+    table().upsert(row(userId, entry), { onConflict: conflict }).abortSignal(signal));
   if (error) throw new Error('Account change could not be confirmed.');
 }
 
-export async function loadAccountBench(userId: string, legacy: BenchState, signal?: AbortSignal): Promise<AccountBench> {
-  const requestSignal = AbortSignal.any([AbortSignal.timeout(8000), ...(signal ? [signal] : [])]);
+export function loadAccountBench(userId: string, legacy: BenchState, signal?: AbortSignal): Promise<AccountBench> {
+  return withRequestTimeout(requestSignal => readAccountBench(userId, legacy, requestSignal), signal);
+}
+
+async function readAccountBench(userId: string, legacy: BenchState, requestSignal: AbortSignal): Promise<AccountBench> {
   const entries: AccountEntry[] = [
     ...Object.values(legacy.reviews).map(reviewEntry),
     ...legacy.saved.map((productId): AccountEntry => ({ kind: 'saved', productId, value: true })),

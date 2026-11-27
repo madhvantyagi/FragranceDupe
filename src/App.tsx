@@ -12,7 +12,7 @@ import ReviewDialog from './ReviewDialog';
 import SearchDialog from './SearchDialog';
 import { VerifiedOriginalPage } from './VerifiedCatalog';
 import AnalyticsPreference from './AnalyticsPreference';
-import VercelAnalytics from './VercelAnalytics';
+import PageErrorBoundary from './PageErrorBoundary';
 import type { Product } from './types';
 
 const NoteSearch = lazy(() => import('./NoteSearch'));
@@ -68,7 +68,6 @@ export default function App() {
   const active = segments[0] || 'home';
   const collectionPage = active === 'profile' && (collectionShelf === 'owned' || collectionShelf === 'wishlist');
   return <BenchContext.Provider value={{ ...bench, rate: product => { if (bench.checkReady()) setRatingProduct(product); }, notify }}>
-    <VercelAnalytics pathname={pathname} />
     <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
     <header className="site-header"><div className="header-inner"><Link to="/" className="wordmark" aria-label="DupeFragrance home"><img src="/wordmark.svg?v=2" alt="DupeFragrance" width="698" height="60" /></Link>
       <nav className={`main-nav ${menuOpen ? 'mobile-open' : ''}`} aria-label="Main navigation" onClick={e => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>
@@ -98,7 +97,11 @@ export default function App() {
     </div></header>
     {bench.status === 'error' && <div className="storage-warning" role="alert">Your saved fragrances, ratings, and preferences couldn’t be loaded. <button type="button" onClick={bench.reload}>Try again</button></div>}
     {bench.comparisonError && <div className="storage-warning" role="alert">Your comparison list couldn’t be restored or saved in this browser.<button onClick={bench.dismissComparisonError} aria-label="Dismiss storage notice"><Icon name="close-circle-linear" size={17} /></button></div>}
-    <main id="main-content" ref={mainRef} tabIndex={-1}><Suspense fallback={<p className="container verified-status" role="status">Loading…</p>}>{page}</Suspense></main>
+    <main id="main-content" ref={mainRef} tabIndex={-1}>
+      <PageErrorBoundary key={pathname}>
+        <Suspense fallback={<p className="container verified-status" role="status">Loading…</p>}>{page}</Suspense>
+      </PageErrorBoundary>
+    </main>
     <footer className="site-footer compact-footer"><span>© 2026 DupeFragrance</span><AnalyticsPreference /><Link to="/method">How ratings and sources work<Icon name="arrow-right-up-linear" size={14} /></Link></footer>
 
     {toast && <div className="toast" role="status"><Icon name="check-circle-linear" size={18} />{toast}</div>}
