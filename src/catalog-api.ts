@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getAccessToken } from './auth';
+import { getAccessToken, supabase } from './auth';
 
 export interface CatalogOriginal {
   id: string; house: string; name: string; concentration: string | null;
@@ -20,6 +20,21 @@ export function catalogSearchPath(query: string, offset = 0) {
   return CATALOG_ROOT + '?' + new URLSearchParams({ q: query.trim(), offset: String(offset) });
 }
 
+async function readPublishedCatalog<T>(path: string, url: URL, signal: AbortSignal): Promise<Result<T>> {
+  if (!supabase) return { path, status: 'disabled' };
+  const offset = url.searchParams.get('offset') ?? '0';
+  if (!/^\d{1,5}$/.test(offset) || Number(offset) > 10_000) return { path, status: 'error' };
+  const id = url.pathname === CATALOG_ROOT ? null : url.pathname.slice(CATALOG_ROOT.length + 1);
+  const { data, error, status } = await supabase.rpc('dube_read_catalog', {
+    p_query: url.searchParams.get('q')?.trim() ?? '',
+    p_offset: Number(offset),
+    p_original_id: id,
+    p_notes: url.searchParams.getAll('note'),
+  }).abortSignal(AbortSignal.any([signal, AbortSignal.timeout(8000)]));
+  if (error) return { path, status: status === 429 ? 'limited' : 'error' };
+  return data === null ? { path, status: 'missing' } : { path, status: 'ready', data };
+}
+
 export function useCatalog<T>(path: string | null, delay = 0) {
   const [result, setResult] = useState<Result<T>>();
   const [available, setAvailable] = useState(false);
@@ -32,6 +47,14 @@ export function useCatalog<T>(path: string | null, delay = 0) {
         const url = new URL(path, window.location.origin);
         if (!path.startsWith('/') || path.startsWith('//') || url.origin !== window.location.origin
           || (url.pathname !== CATALOG_ROOT && !url.pathname.startsWith(CATALOG_ROOT + '/'))) throw new Error('Invalid catalog path');
+        if (import.meta.env.PROD && import.meta.env.VITE_DUBE_LOCAL_CATALOG !== '1') {
+          const result = await readPublishedCatalog<T>(path, url, controller.signal);
+          if (!controller.signal.aborted) {
+            if (result.status !== 'disabled') setAvailable(true);
+            setResult(result);
+          }
+          return;
+        }
         const token = await getAccessToken();
         if (controller.signal.aborted) return;
         const response = await fetch(path, { signal: controller.signal, redirect: 'error', headers: { Accept: 'application/json', Authorization: `Bearer ${token}` } });

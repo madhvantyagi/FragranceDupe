@@ -3,10 +3,35 @@ import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useCatalog } from '../src/catalog-api';
 
-const { getAccessToken } = vi.hoisted(() => ({ getAccessToken: vi.fn() }));
-vi.mock('../src/auth', () => ({ getAccessToken }));
+const { getAccessToken, rpc } = vi.hoisted(() => ({ getAccessToken: vi.fn(), rpc: vi.fn() }));
+vi.mock('../src/auth', () => ({ getAccessToken, supabase: { rpc } }));
 beforeEach(() => { getAccessToken.mockReset(); getAccessToken.mockResolvedValue('test-session-token'); });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); rpc.mockReset(); });
+
+it('sends hosted catalog searches to the signed-in Supabase client', async () => {
+  vi.stubEnv('PROD', true);
+  const abortSignal = vi.fn().mockResolvedValue({ data: { dupes: [], nextOffset: null }, error: null, status: 200 });
+  rpc.mockReturnValue({ abortSignal });
+  const fetcher = vi.fn();
+  vi.stubGlobal('fetch', fetcher);
+  const { result } = renderHook(() => useCatalog('/api/catalog/originals?note=Vanilla&note=Bergamot&offset=24'));
+  await waitFor(() => expect(result.current.result?.status).toBe('ready'));
+  expect(rpc).toHaveBeenCalledWith('dube_read_catalog', {
+    p_query: '', p_original_id: null, p_offset: 24, p_notes: ['Vanilla', 'Bergamot'],
+  });
+  expect(abortSignal).toHaveBeenCalledWith(expect.any(AbortSignal));
+  expect(fetcher).not.toHaveBeenCalled();
+});
+
+it('preserves the hosted catalog not-found state', async () => {
+  vi.stubEnv('PROD', true);
+  rpc.mockReturnValue({ abortSignal: vi.fn().mockResolvedValue({ data: null, error: null, status: 200 }) });
+  const { result } = renderHook(() => useCatalog('/api/catalog/originals/unknown-original'));
+  await waitFor(() => expect(result.current.result?.status).toBe('missing'));
+  expect(rpc).toHaveBeenCalledWith('dube_read_catalog', {
+    p_query: '', p_original_id: 'unknown-original', p_offset: 0, p_notes: [],
+  });
+});
 
 it('sends the active bearer token to the same-origin catalog', async () => {
   const fetcher = vi.fn().mockResolvedValue(new Response('{"originals":[]}', { headers: { 'Content-Type': 'application/json' } }));

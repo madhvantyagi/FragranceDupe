@@ -1,14 +1,16 @@
 # Deploy DupeFragrance
 
-The React frontend is in `src/`. Vercel builds it into `dist/` and runs the same-origin catalog and analytics proxies in `api/`. The Node API in `server/` deploys from the same GitHub repo. Supabase holds the catalog, private accounts, and opt-in analytics.
+Vercel hosts the React site. Signed-in browsers call one bounded Supabase database function for catalog search and details. The hosted site needs no separate Node service or database password.
 
-## Connect the production URLs
+## Release steps
 
-1. Select the release branch on both hosts. Verify the photo, alias and account-entry migrations in Supabase. Apply the analytics migration before enabling collection. In Render, configure the restricted database connection, CA certificate, publishable Supabase key and shared proxy secret. Check `https://<render-service>/healthz`.
-2. In the Vercel production environment, set `DUBE_BACKEND_ORIGIN` to the exact Render HTTPS origin without a path or trailing slash. Set the same `DUBE_PROXY_SECRET`, plus `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the existing Supabase project. Set `VITE_DUBE_ANALYTICS=1` after the Render writer is ready. Redeploy after changing build-time settings.
-3. In Supabase Auth URL Configuration, set **Site URL** to the canonical Vercel or custom frontend origin and allow **Redirect URL** `https://<frontend>/auth/callback`. For a staging frontend, allow its exact callback too.
-4. In the Google OAuth web client, add the frontend origin under **Authorized JavaScript origins** and verify the authorized redirect URI is `https://wrqxbjfcsosggliphnze.supabase.co/auth/v1/callback`. Google returns to Supabase first. Supabase returns the visitor to the frontend.
-5. Visit `https://<frontend>/#/layer-clones`, complete Google sign-in, find a clone by note and add it. A successful search checks the Vercel proxy, Render and database together.
+1. Apply the Supabase migrations from `supabase/migrations/`. Confirm the published catalog and its photo and alias data exist before deploying the frontend.
+2. Link the GitHub repository to Vercel as a Vite project. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the existing Supabase project. Redeploy after changing build-time settings.
+3. In Supabase Auth URL Configuration, add the exact hosted frontend callback under **Redirect URLs**, such as `https://fragrancedupe.vercel.app/auth/callback`. Keep the existing Site URL when this Auth project is shared by other apps.
+4. In the Google OAuth web client, add the frontend origin under **Authorized JavaScript origins** and use `https://wrqxbjfcsosggliphnze.supabase.co/auth/v1/callback` under **Authorized redirect URIs**.
+5. Sign in through the hosted site. Browse and paginate the catalog, open Aventus, then search by two notes and add a result to Layer Colognes. Sign out and confirm a signed-out RPC call is denied.
+
+The Supabase function runs with the signed-in user’s permissions and returns up to 24 results per call. Its read-only tables contain published catalog fields and are protected by row-level security. The private catalog and analytics schemas stay inaccessible to browser roles. Profiles and account entries use owner-only row-level security. After publishing a new verified catalog revision, run `select dube_site.refresh_web_catalog();` as the database owner to update the browser projections. [Supabase function permissions](https://supabase.com/docs/guides/database/functions#function-privileges)
 
 ## Local preview
 
@@ -16,7 +18,7 @@ Use Node 24.x. From the repository root:
 
 ~~~sh
 npm ci
-npm run build
+VITE_DUBE_LOCAL_CATALOG=1 npm run build
 DUBE_DB_CA_FILE="$PWD/.local-data/supabase-prod-ca-2021.crt" \
   PORT=4182 node --env-file=.env.local --env-file=.local-data/dube-backend.env server/index.mjs
 ~~~
@@ -47,36 +49,6 @@ The browser suite builds the site and starts a temporary server on a private loo
 
 See the [release review](security-performance.md) for the latest results and the [earlier QA results](backend-qa.md) for historical comparisons.
 
-## Backend on Render
-
-Import `render.yaml` as a Blueprint, or create a Node Web Service with build command `npm ci --omit=dev`, start command `npm start`, and health path `/healthz`. The Blueprint uses Render's free plan. Render spins down free services after 15 minutes of inactivity. The first catalog request after idle may time out while the service wakes, and analytics can miss short visits during that window. [Render pricing](https://render.com/pricing) · [Free service limits](https://render.com/docs/free)
-
-| Setting | Value |
-| --- | --- |
-| `DUBE_API_ONLY` | `1` |
-| `DUBE_DATABASE_URL` | Server-only connection string for `dube_site_login` |
-| `DUBE_DB_CA_PEM` | Supabase's CA certificate in PEM format |
-| `DUBE_PROXY_SECRET` | A random, private base64url token of at least 32 characters |
-| `DUBE_ANALYTICS_SECRET` | An independent random base64url token of at least 32 characters used to pseudonymize analytics identifiers. Keep it stable for reporting across releases. |
-| `DUBE_SUPABASE_PUBLISHABLE_KEY` | The same project's public `sb_publishable_…` key, used by the backend to verify member sessions with Supabase Auth |
-
-For an existing Render service using a secret file, `DUBE_DB_CA_FILE=/etc/secrets/prod-ca-2021.crt` also works. Use the direct database connection if the backend host reaches IPv6. For an IPv4-only host, copy the **Session pooler** host from Supabase's **Connect** panel. Use port 5432 and username `dube_site_login.<project-ref>` with the restricted login's password. [Render secret files](https://render.com/docs/configure-environment-variables#secret-files) · [Supabase connection modes](https://supabase.com/docs/guides/database/connecting-to-postgres)
-
-## Frontend on Vercel
-
-Import the same repo as a Vite project. Keep the root at the repository root and use the checked-in `vercel.json`. Set these values on the Vercel server environment:
-
-| Setting | Value |
-| --- | --- |
-| `DUBE_BACKEND_ORIGIN` | The backend's HTTPS origin without a trailing slash |
-| `DUBE_PROXY_SECRET` | The same server-only token set on the backend |
-
-The frontend sends its Supabase access token to same-origin catalog routes. The Vercel function supplies a separate proxy credential, passes the member token, and forwards the platform client IP when available. Render verifies the member with Supabase before serving the database or a cached result. Authenticated API responses use `no-store`. Keep database credentials on Render. [Vercel request headers](https://vercel.com/docs/headers/request-headers#x-vercel-forwarded-for)
-
-Before public launch, configure Vercel Firewall rate limits for `/api/catalog`, its `/api/catalog/` descendants and `/api/analytics`. Start in logging mode, observe normal traffic including shared IPs, then enable enforcement. Configure usage alerts for your plan. The app's in-process limits apply after a request reaches the service. Render documents automatic network DDoS protection. [Vercel WAF rate limiting](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting) · [Vercel spend management](https://vercel.com/docs/spend-management) · [Render DDoS protection](https://render.com/docs/ddos-protection)
-
-On a staging domain, check that Render's `/healthz` returns 200, direct catalog reads on Render return 403, and a signed-out catalog read on Vercel returns 401. Complete Google sign-in, open Aventus, search by two notes, and sign out. Repeat the signed-out check. Verify authenticated responses carry `no-store`, static photos are cached, and the firewall rule matches both API paths. Record staging mobile search and image timings in the same region planned for launch.
-
 ## Google sign-in
 
 In the Google Cloud OAuth web client, add
@@ -86,7 +58,7 @@ Enable Google under **Authentication → Sign In / Providers** in the WORT Supab
 Enter the Google web client ID and the client secret there. Add
 `http://127.0.0.1:4182/auth/callback` to Supabase **Authentication → URL Configuration → Redirect URLs**.
 If previewing on port 4183, add `http://127.0.0.1:4183/auth/callback` as well. When deploying,
-add the production origin with the same `/auth/callback` path and set the Site URL to the production origin.
+add the production origin with the same `/auth/callback` path. Keep an existing Site URL if used by another app.
 
 Set `VITE_SUPABASE_URL` to `https://wrqxbjfcsosggliphnze.supabase.co` and
 `VITE_SUPABASE_PUBLISHABLE_KEY` to the project's publishable API key in the Vercel build
@@ -106,6 +78,18 @@ and reviews, and that a rejected save leaves the review form open for retry.
 
 ## Usage analytics
 
+Apply the serverless analytics migration before enabling collection. Configure the following in Vercel Production:
+
+| Setting | Value |
+| --- | --- |
+| `DUBE_SUPABASE_PUBLISHABLE_KEY` | The existing Supabase public key, also available to the server function |
+| `DUBE_ANALYTICS_SECRET` | A random base64url HMAC key, marked Sensitive. Keep it stable across deployments. |
+| `DUBE_ANALYTICS_INGEST_SECRET` | A different string generated from 32 random bytes encoded as unpadded base64url. Mark it Sensitive. |
+| `VITE_DUBE_ANALYTICS` | Set to `1` only after setting the other variables and provisioning the digest. |
+
+Store only the SHA-256 digest of the ingest secret in `dube_analytics.ingest_secret`. Generate it locally and upsert the singleton row as the database owner. The analytics Vercel Function verifies member tokens and submits pseudonymous events to the guarded writer. A Supabase secret or service-role key is unnecessary.
+
+
 Open **WORT → SQL Editor** in Supabase, paste [`supabase/analytics_report.sql`](../supabase/analytics_report.sql), then click **Run**. The four queries provide:
 
 - Opted-in unique browsers, visits, average active seconds per visit, successful sign-ins, and distinct signed-in members.
@@ -117,4 +101,4 @@ Analytics starts after the visitor selects **Analytics preferences → Share usa
 
 Reports cover 90 days and contain no email addresses, raw IP addresses, exact locations, or browsed URLs. The analytics tables are private. Old rows are removed in batches on ingestion. If collection is paused for an extended period, the database owner can run a scheduled cleanup of expired rows. Turning off the browser preference stops future collection from that browser. Keep row-level reports inside the owner dashboard.
 
-For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, complete Google sign-in and refresh. Check that the same browser appears, active seconds increase, one sign-in is recorded, and the country is the expected approximate result. Verify that opting out stops new requests. Direct requests to Render's analytics endpoint without the proxy credential should return 403 when the writer is enabled.
+For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, complete Google sign-in and refresh. Check that the same browser appears, active seconds increase, one sign-in is recorded, and the country is the expected approximate result. Verify that opting out stops new requests. Confirm that the Supabase writer returns false for a missing or incorrect ingest secret and that signed-in browser roles cannot read the analytics tables.

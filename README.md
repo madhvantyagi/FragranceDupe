@@ -7,14 +7,14 @@ Find fragrance clones, compare listings and explore how their published notes ov
 | Path | Purpose |
 | --- | --- |
 | `src/`, `public/` | React and Vite frontend, note photography and bottle thumbnails |
-| `api/`, `vercel.json` | Vercel same-origin proxies, browser routing and security headers |
-| `server/`, `render.yaml` | Render Node API, member verification, catalog queries and analytics intake |
+| `api/`, `vercel.json` | Vercel analytics function, browser routing and security headers |
+| `server/` | Local development server, catalog preview and test helpers |
 | `supabase/` | Database migrations, catalog publication and profile permissions |
 | `scripts/` | Offline import, photo preparation and catalog validation |
 | `tests/`, `e2e/` | Unit, integration and browser tests |
 | `docs/` | Deployment instructions, data sources and design history |
 
-Both hosts build from the repository root. The browser reads the catalog through Vercel. Render verifies the session and queries the existing Supabase database. The database connection and proxy secret belong in server environments.
+Vercel builds from the repository root. Signed-in browsers read the published catalog through a bounded Supabase function. Supabase also handles sign-in and private account data. The Vercel analytics function uses server-only environment variables.
 
 ## Local development
 

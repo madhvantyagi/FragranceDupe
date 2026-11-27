@@ -9,7 +9,8 @@ const visit = '2ba72bb3-8cdb-472f-a638-1be9b94073f4';
 const visitor = '2ba72bb3-8cdb-472f-a638-1be9b94073f5';
 const sub = '2ba72bb3-8cdb-472f-a638-1be9b94073f6';
 const session = '2ba72bb3-8cdb-472f-a638-1be9b94073f7';
-const token = `header.${Buffer.from(JSON.stringify({ sub, session_id: session })).toString('base64url')}.signature`;
+const token = `header.${Buffer.from(JSON.stringify({ sub, session_id: session, role: 'authenticated', aud: 'authenticated',
+  iss: 'https://wrqxbjfcsosggliphnze.supabase.co/auth/v1', exp: Math.floor(Date.now() / 1000) + 600 })).toString('base64url')}.signature`;
 const event = { visit, visitor, seconds: 12, event: 'visit' };
 
 afterEach(() => {
@@ -67,24 +68,38 @@ describe('first-party analytics', () => {
     expect(foregroundElapsed(1000, 55_000, 1000, true)).toBe(20_000);
   });
 
-  it('keeps the Vercel proxy same-origin and honors privacy signals', async () => {
+  it('checks browser privacy and verifies login before calling the private Supabase writer', async () => {
     vi.stubEnv('VERCEL_ENV', 'production');
     vi.stubEnv('VERCEL', '1');
-    vi.stubEnv('DUBE_BACKEND_ORIGIN', 'https://backend.example');
-    vi.stubEnv('DUBE_PROXY_SECRET', secret);
-    const upstream = vi.fn().mockResolvedValue(new Response(null, { status: 204 }));
+    const ingestSecret = 'A'.repeat(43);
+    vi.stubEnv('DUBE_ANALYTICS_INGEST_SECRET', ingestSecret);
+    vi.stubEnv('DUBE_ANALYTICS_SECRET', secret);
+    vi.stubEnv('DUBE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
+    const upstream = vi.fn()
+      .mockResolvedValueOnce(Response.json({ id: sub, is_anonymous: false }))
+      .mockResolvedValueOnce(Response.json(true));
     vi.stubGlobal('fetch', upstream);
-    function request(headers) {
-      return proxy.fetch(new Request('https://site.example/api/analytics', { method: 'POST', body: JSON.stringify(event),
+    function request(headers, payload = event) {
+      return proxy.fetch(new Request('https://site.example/api/analytics', { method: 'POST', body: JSON.stringify(payload),
         headers: { host: 'site.example', 'content-type': 'application/json', origin: 'https://site.example', ...headers },
       }));
     }
     expect((await request({ origin: 'https://different.example' })).status).toBe(403);
     expect((await request({ 'sec-gpc': '1' })).status).toBe(204);
     expect(upstream).not.toHaveBeenCalled();
-    expect((await request({ 'x-dube-country': 'DE', 'x-vercel-ip-country': 'US', authorization: `Bearer ${token}` })).status).toBe(204);
-    expect(upstream.mock.calls[0][1].headers).toEqual({
-      'content-type': 'application/json', authorization: `Bearer ${secret}`, 'x-dube-user-token': `Bearer ${token}`, 'x-dube-country': 'US',
+    expect((await request({}, { ...event, event: 'login' })).status).toBe(401);
+    expect((await request({ 'x-vercel-ip-country': 'US', 'x-vercel-forwarded-for': '198.51.100.10', authorization: `Bearer ${token}` },
+      { ...event, event: 'login' })).status).toBe(204);
+    const [authCall, rpcCall] = upstream.mock.calls;
+    expect(authCall[0]).toContain('/auth/v1/user');
+    expect(authCall[1].headers.authorization).toBe(`Bearer ${token}`);
+    expect(rpcCall[0]).toContain('/rest/v1/rpc/dube_ingest_analytics');
+    expect(rpcCall[1].headers).toEqual({ apikey: 'sb_publishable_test', 'content-type': 'application/json' });
+    expect(JSON.parse(rpcCall[1].body)).toEqual({
+      p_secret: ingestSecret, p_visit_key: expect.stringMatching(/^[a-f0-9]{64}$/),
+      p_visitor_key: expect.stringMatching(/^[a-f0-9]{64}$/), p_active_seconds: 12,
+      p_member_key: expect.stringMatching(/^[a-f0-9]{64}$/), p_auth_session_id: session, p_auth_user_id: sub,
+      p_country: 'US', p_login_key: expect.stringMatching(/^[a-f0-9]{64}$/),
     });
   });
 });

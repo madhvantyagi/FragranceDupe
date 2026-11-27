@@ -50,7 +50,9 @@ try {
     (select count(*)::int from dube_site.dupes) as dupes`);
   if (counts.original_records !== 1557 || counts.dupes !== 2749) throw new Error('The local catalog does not match the expected snapshot.');
   console.log(`Local catalog: ${counts.original_records} original records including aliases, ${counts.dupes} dupes. Artifacts: ${output}`);
-  if (await run('npm', ['run', 'build']) !== 0) throw new Error('Build failed; E2E tests were not started.');
+  if (await run('npm', ['run', 'build'], { ...process.env, VITE_DUBE_LOCAL_CATALOG: '1' }) !== 0) {
+    throw new Error('Build failed; E2E tests were not started.');
+  }
   const website = createWebsite({ pool, verifySession });
   server = createServer((req, res) => void website(req, res).catch(() => {
     if (res.headersSent) res.destroy(); else { res.writeHead(500); res.end(); }

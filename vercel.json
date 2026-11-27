@@ -3,10 +3,8 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "functions": { "api/catalog.js": { "maxDuration": 10 }, "api/analytics.js": { "maxDuration": 10 } },
+  "functions": { "api/analytics.js": { "maxDuration": 10 } },
   "rewrites": [
-    { "source": "/api/catalog/originals", "destination": "/api/catalog" },
-    { "source": "/api/catalog/originals/:id", "destination": "/api/catalog?originalId=:id" },
     { "source": "/auth/callback", "destination": "/index.html" }
   ],
   "headers": [
