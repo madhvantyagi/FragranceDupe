@@ -18,3 +18,18 @@ export function verifiedAuthIds(token) {
       ? { sub, session } : null;
   } catch { return null; }
 }
+
+export async function writeAnalytics(pool, parameters) {
+  const client = await pool.connect();
+  let committed = false;
+  try {
+    await client.query('BEGIN READ WRITE');
+    const { rows } = await client.query(`select dube_site.record_analytics(
+      $1::text, $2::text, $3::integer, $4::text, $5::uuid, $6::uuid, $7::text, $8::text) as accepted`, parameters);
+    await client.query('COMMIT');
+    committed = true;
+    return rows[0]?.accepted === true;
+  } finally {
+    client.release(!committed);
+  }
+}

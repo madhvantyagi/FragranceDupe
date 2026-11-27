@@ -78,16 +78,17 @@ and reviews, and that a rejected save leaves the review form open for retry.
 
 ## Usage analytics
 
-Apply the serverless analytics migration before enabling collection. Configure the following in Vercel Production:
+Apply the private analytics migration before enabling collection. Configure the following in Vercel Production:
 
 | Setting | Value |
 | --- | --- |
 | `DUBE_SUPABASE_PUBLISHABLE_KEY` | The existing Supabase public key, also available to the server function |
 | `DUBE_ANALYTICS_SECRET` | A random base64url HMAC key, marked Sensitive. Keep it stable across deployments. |
-| `DUBE_ANALYTICS_INGEST_SECRET` | A different string generated from 32 random bytes encoded as unpadded base64url. Mark it Sensitive. |
-| `VITE_DUBE_ANALYTICS` | Set to `1` only after setting the other variables and provisioning the digest. |
+| `DUBE_ANALYTICS_DATABASE_URL` | The restricted `dube_site_login` connection through Supabase’s IPv4 session pooler, marked Sensitive |
+| `DUBE_DB_CA_PEM` | The project’s Supabase CA certificate for verifying the pooler connection |
+| `VITE_DUBE_ANALYTICS` | Set to `1` after configuring the server function. |
 
-Store only the SHA-256 digest of the ingest secret in `dube_analytics.ingest_secret`. Generate it locally and upsert the singleton row as the database owner. The analytics Vercel Function verifies member tokens and submits pseudonymous events to the guarded writer. A Supabase secret or service-role key is unnecessary.
+The Vercel Function verifies member tokens and calls the existing private analytics writer through validated TLS. Its role has permission to execute the writer, with no access to the analytics tables. The frontend catalog uses the HTTPS API independently.
 
 
 Open **WORT → SQL Editor** in Supabase, paste [`supabase/analytics_report.sql`](../supabase/analytics_report.sql), then click **Run**. The four queries provide:
@@ -101,4 +102,4 @@ Analytics starts after the visitor selects **Analytics preferences → Share usa
 
 Reports cover 90 days and contain no email addresses, raw IP addresses, exact locations, or browsed URLs. The analytics tables are private. Old rows are removed in batches on ingestion. If collection is paused for an extended period, the database owner can run a scheduled cleanup of expired rows. Turning off the browser preference stops future collection from that browser. Keep row-level reports inside the owner dashboard.
 
-For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, complete Google sign-in and refresh. Check that the same browser appears, active seconds increase, one sign-in is recorded, and the country is the expected approximate result. Verify that opting out stops new requests. Confirm that the Supabase writer returns false for a missing or incorrect ingest secret and that signed-in browser roles cannot read the analytics tables.
+For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, complete Google sign-in and refresh. Check that the same browser appears, active seconds increase, one sign-in is recorded, and the country is the expected approximate result. Verify that opting out stops new requests. Confirm browser roles cannot call the private writer or read the analytics tables.

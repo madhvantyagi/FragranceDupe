@@ -2,7 +2,7 @@ import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { isIP } from 'node:net';
 import { clientLimiter } from './rate-limit.mjs';
 import { bearerToken } from './session.mjs';
-import { parseAnalytics, verifiedAuthIds } from './analytics-event.mjs';
+import { parseAnalytics, verifiedAuthIds, writeAnalytics } from './analytics-event.mjs';
 
 export const MAX_ANALYTICS_BODY = 256;
 const SECRET = /^[A-Za-z0-9_-]{32,128}$/;
@@ -33,8 +33,6 @@ export function createAnalytics({ pool, proxySecret, analyticsSecret, verifySess
       || !Number.isInteger(size) || size < 1 || size > MAX_ANALYTICS_BODY) return send(400);
 
     inflight++;
-    let client;
-    let committed = false;
     try {
       const chunks = [];
       let length = 0;
@@ -58,21 +56,15 @@ export function createAnalytics({ pool, proxySecret, analyticsSecret, verifySess
       }
       const geo = req.headers['x-dube-country'];
       const country = login && typeof geo === 'string' && /^[A-Z]{2}$/.test(geo) ? geo : null;
-      client = await pool.connect();
-      await client.query('BEGIN READ WRITE');
-      const { rows } = await client.query(`select dube_site.record_analytics(
-        $1::text, $2::text, $3::integer, $4::text, $5::uuid, $6::uuid, $7::text, $8::text) as accepted`, [
+      const accepted = await writeAnalytics(pool, [
         pseudonym('visit', event.visit), pseudonym('visitor', event.visitor), event.seconds,
         member ? pseudonym('member', member.sub) : null, login ? member.session : null,
         login ? member.sub : null, country, login ? pseudonym('login', member.session) : null,
       ]);
-      await client.query('COMMIT');
-      committed = true;
-      return send(rows[0]?.accepted ? 204 : 409);
+      return send(accepted ? 204 : 409);
     } catch {
       if (!res.destroyed && !res.headersSent) send(503);
     } finally {
-      if (client) client.release(!committed);
       inflight--;
     }
   };

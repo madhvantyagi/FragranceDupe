@@ -1,13 +1,14 @@
 import { isIP } from 'node:net';
 import { createHmac } from 'node:crypto';
 import { bearerToken, createSessionVerifier } from '../server/session.mjs';
-import { parseAnalytics, verifiedAuthIds } from '../server/analytics-event.mjs';
+import { parseAnalytics, verifiedAuthIds, writeAnalytics } from '../server/analytics-event.mjs';
+import { catalogPool } from '../server/catalog.mjs';
 import { clientLimiter } from '../server/rate-limit.mjs';
 
 const MAX_BODY = 256;
-const PROJECT = 'https://wrqxbjfcsosggliphnze.supabase.co';
 const allowClient = clientLimiter(Date.now, 15, 0.5);
 let sessionVerifier;
+let pool;
 const response = (status, headers) => new Response(null, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
 
 export default {
@@ -19,10 +20,9 @@ export default {
     }
     if (headers.get('sec-gpc') === '1' || headers.get('dnt') === '1') return response(204);
     if (headers.get('content-type') !== 'application/json' || !request.body) return response(400);
-    const ingestSecret = process.env.DUBE_ANALYTICS_INGEST_SECRET;
     const signingKey = process.env.DUBE_ANALYTICS_SECRET;
     const key = process.env.DUBE_SUPABASE_PUBLISHABLE_KEY;
-    if (!/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(ingestSecret ?? '')
+    if (!process.env.DUBE_ANALYTICS_DATABASE_URL || !process.env.DUBE_DB_CA_PEM
       || !/^[A-Za-z0-9_-]{32,128}$/.test(signingKey ?? '')
       || !/^sb_publishable_[A-Za-z0-9_-]+$/.test(key ?? '') || process.env.VERCEL_ENV !== 'production') {
       return response(503);
@@ -59,23 +59,14 @@ export default {
       }
       const country = headers.get('x-vercel-ip-country');
       const pseudonym = (kind, id) => createHmac('sha256', signingKey).update(`${kind}:${id}`).digest('hex');
-      const result = await fetch(`${PROJECT}/rest/v1/rpc/dube_ingest_analytics`, {
-        method: 'POST', headers: { apikey: key, 'content-type': 'application/json' },
-        body: JSON.stringify({
-          p_secret: ingestSecret, p_visit_key: pseudonym('visit', event.visit),
-          p_visitor_key: pseudonym('visitor', event.visitor), p_active_seconds: event.seconds,
-          p_member_key: member ? pseudonym('member', member.sub) : null,
-          p_auth_session_id: login ? member.session : null, p_auth_user_id: login ? member.sub : null,
-          p_country: login && process.env.VERCEL === '1' && /^[A-Z]{2}$/.test(country ?? '') ? country : null,
-          p_login_key: login ? pseudonym('login', member.session) : null,
-        }),
-        redirect: 'error', signal: AbortSignal.timeout(5000),
-      });
-      if (!result.ok) {
-        await result.body?.cancel();
-        return response(result.status === 429 ? 429 : 503);
-      }
-      return response(await result.json() === true ? 204 : 409);
+      pool ??= catalogPool(process.env.DUBE_ANALYTICS_DATABASE_URL, { max: 1, idleTimeoutMillis: 4000 });
+      const accepted = await writeAnalytics(pool, [
+        pseudonym('visit', event.visit), pseudonym('visitor', event.visitor), event.seconds,
+        member ? pseudonym('member', member.sub) : null, login ? member.session : null, login ? member.sub : null,
+        login && process.env.VERCEL === '1' && /^[A-Z]{2}$/.test(country ?? '') ? country : null,
+        login ? pseudonym('login', member.session) : null,
+      ]);
+      return response(accepted ? 204 : 409);
     } catch { return response(503); }
   },
 };

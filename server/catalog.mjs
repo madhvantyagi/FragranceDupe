@@ -18,7 +18,7 @@ const MAX_CACHE_BYTES = 8 * 1024 * 1024;
 const MAX_RESPONSE_BYTES = 256 * 1024;
 const UNAVAILABLE = { status: 503, value: { error: 'catalog_unavailable' } };
 
-export function catalogPool(connectionString = process.env.DUBE_DATABASE_URL) {
+export function catalogPool(connectionString = process.env.DUBE_DATABASE_URL, { max = 4, idleTimeoutMillis = 20_000 } = {}) {
   if (!connectionString) return null;
   let url;
   try {
@@ -44,9 +44,9 @@ export function catalogPool(connectionString = process.env.DUBE_DATABASE_URL) {
   const pool = new pg.Pool({
     connectionString: url.toString(),
     ssl,
-    max: 4,
+    max,
     connectionTimeoutMillis: 2500,
-    idleTimeoutMillis: 20_000,
+    idleTimeoutMillis,
     query_timeout: 3500,
     onConnect: async client => {
       const { rows } = await client.query(`

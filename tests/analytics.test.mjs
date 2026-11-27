@@ -4,6 +4,9 @@ import { createAnalytics } from '../server/analytics.mjs';
 import proxy from '../api/analytics.js';
 import { foregroundElapsed } from '../src/analytics';
 
+const { catalogPool } = vi.hoisted(() => ({ catalogPool: vi.fn() }));
+vi.mock('../server/catalog.mjs', () => ({ catalogPool }));
+
 const secret = 'proxy-testing-only-00000000000000000000';
 const visit = '2ba72bb3-8cdb-472f-a638-1be9b94073f4';
 const visitor = '2ba72bb3-8cdb-472f-a638-1be9b94073f5';
@@ -71,13 +74,14 @@ describe('first-party analytics', () => {
   it('checks browser privacy and verifies login before calling the private Supabase writer', async () => {
     vi.stubEnv('VERCEL_ENV', 'production');
     vi.stubEnv('VERCEL', '1');
-    const ingestSecret = 'A'.repeat(43);
-    vi.stubEnv('DUBE_ANALYTICS_INGEST_SECRET', ingestSecret);
+    vi.stubEnv('DUBE_ANALYTICS_DATABASE_URL', 'postgresql://dube_site_login@db.example.test:5432/postgres');
+    vi.stubEnv('DUBE_DB_CA_PEM', 'test-certificate');
     vi.stubEnv('DUBE_ANALYTICS_SECRET', secret);
     vi.stubEnv('DUBE_SUPABASE_PUBLISHABLE_KEY', 'sb_publishable_test');
-    const upstream = vi.fn()
-      .mockResolvedValueOnce(Response.json({ id: sub, is_anonymous: false }))
-      .mockResolvedValueOnce(Response.json(true));
+    const upstream = vi.fn().mockResolvedValueOnce(Response.json({ id: sub, is_anonymous: false }));
+    const query = vi.fn().mockResolvedValue({ rows: [{ accepted: true }] });
+    const release = vi.fn();
+    catalogPool.mockReturnValue({ connect: vi.fn().mockResolvedValue({ query, release }) });
     vi.stubGlobal('fetch', upstream);
     function request(headers, payload = event) {
       return proxy.fetch(new Request('https://site.example/api/analytics', { method: 'POST', body: JSON.stringify(payload),
@@ -90,16 +94,15 @@ describe('first-party analytics', () => {
     expect((await request({}, { ...event, event: 'login' })).status).toBe(401);
     expect((await request({ 'x-vercel-ip-country': 'US', 'x-vercel-forwarded-for': '198.51.100.10', authorization: `Bearer ${token}` },
       { ...event, event: 'login' })).status).toBe(204);
-    const [authCall, rpcCall] = upstream.mock.calls;
+    const [authCall] = upstream.mock.calls;
     expect(authCall[0]).toContain('/auth/v1/user');
     expect(authCall[1].headers.authorization).toBe(`Bearer ${token}`);
-    expect(rpcCall[0]).toContain('/rest/v1/rpc/dube_ingest_analytics');
-    expect(rpcCall[1].headers).toEqual({ apikey: 'sb_publishable_test', 'content-type': 'application/json' });
-    expect(JSON.parse(rpcCall[1].body)).toEqual({
-      p_secret: ingestSecret, p_visit_key: expect.stringMatching(/^[a-f0-9]{64}$/),
-      p_visitor_key: expect.stringMatching(/^[a-f0-9]{64}$/), p_active_seconds: 12,
-      p_member_key: expect.stringMatching(/^[a-f0-9]{64}$/), p_auth_session_id: session, p_auth_user_id: sub,
-      p_country: 'US', p_login_key: expect.stringMatching(/^[a-f0-9]{64}$/),
-    });
+    expect(upstream).toHaveBeenCalledTimes(1);
+    expect(query.mock.calls[1][0]).toContain('dube_site.record_analytics');
+    expect(query.mock.calls[1][1]).toEqual([
+      expect.stringMatching(/^[a-f0-9]{64}$/), expect.stringMatching(/^[a-f0-9]{64}$/), 12,
+      expect.stringMatching(/^[a-f0-9]{64}$/), session, sub, 'US', expect.stringMatching(/^[a-f0-9]{64}$/),
+    ]);
+    expect(release).toHaveBeenCalledWith(false);
   });
 });
