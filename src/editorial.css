@@ -1243,7 +1243,7 @@ body .dupe-detail { border-radius: 0; }
 }
 .dupe-detail .dupe-detail-identity .active-offer { gap: 14px; margin-top: 18px; }
 .dupe-detail .dupe-detail-identity .active-offer > strong {
-  font: 400 clamp(24px, 3.6cqi, 32px)/1 var(--headline);
+  font: 550 clamp(23px, 3.4cqi, 30px)/1.12 'Hanken Grotesk', sans-serif;
   letter-spacing: -.01em;
 }
 .dupe-detail .dupe-detail-identity .active-offer > span {
@@ -1265,16 +1265,21 @@ body .dupe-detail { border-radius: 0; }
   letter-spacing: .24em;
   color: #cdbf9d;
 }
-.dupe-detail .dupe-rating-summary .rating-inline strong { font: 400 clamp(32px, 5cqi, 44px)/1 var(--headline); }
-.dupe-detail .dupe-rating-summary > span:not(.rating-inline) { font: italic 400 16px/1.3 'Newsreader', Georgia, serif; }
+.dupe-detail .dupe-rating-summary .rating-inline strong { font: 550 clamp(28px, 4.6cqi, 40px)/1.05 'Hanken Grotesk', sans-serif; }
+.dupe-detail .dupe-rating-summary > span:not(.rating-inline) { font: 500 16px/1.3 'Hanken Grotesk', sans-serif; }
 .dupe-detail .dupe-review-fact a { font-size: 12px; letter-spacing: .02em; }
 .claim-star { margin-left: 2px; color: #e0533b; font: 700 9px/1 'Public Sans', sans-serif; vertical-align: super; }
 .dupe-detail .claim-note {
   display: flex;
   gap: 3px;
   margin-top: 10px;
-  font: 400 11px/1.45 'Public Sans', sans-serif;
-  color: #b9b39c;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px 6px;
+  border-radius: 3px;
+  font: 700 11px/1.45 'Public Sans', sans-serif;
+  color: #861529;
+  background: #fff1ec;
 }
 .dupe-detail .claim-note .claim-star { margin: 0; vertical-align: top; }
 
@@ -1313,8 +1318,6 @@ body .dupe-detail { border-radius: 0; }
   body .alternative-tab > .bottle-art { height: 176px; }
 }
 .dupe-detail .dupe-note-fact .active-note-list { align-items: center; }
-.dupe-detail .dupe-rating-summary .rating-inline strong,
-.dupe-detail .dupe-detail-identity .active-offer > strong { font-weight: 500; }
 
 /* Original fragrance card: the bottle takes most of the card. */
 @media (min-width: 761px) {
@@ -1335,8 +1338,8 @@ body .dupe-detail { border-radius: 0; }
 
 /* Notes: graceful display serif; section heading in a soft retro serif. */
 .dupe-detail .dupe-note-fact h3 {
-  font: 400 clamp(28px, 3.8cqi, 36px)/1.05 'Bodoni Moda', Georgia, serif;
-  letter-spacing: .01em;
+  font: 550 clamp(25px, 3.5cqi, 34px)/1.13 'Newsreader', Georgia, serif;
+  letter-spacing: 0;
   text-transform: none;
   color: #f1dfbf;
 }
@@ -1371,11 +1374,11 @@ body .active-alternative.dupe-detail {
 .dupe-detail .dupe-detail-identity .active-reference,
 .dupe-detail .dupe-rating-summary > span:not(.rating-inline),
 .dupe-detail .dupe-rating-summary .rating-inline .muted,
-.dupe-detail .dupe-review-fact a,
-.dupe-detail .claim-note { color: #fbf4e6; }
+.dupe-detail .dupe-review-fact a { color: #fbf4e6; }
 .dupe-detail .dupe-detail-identity .active-offer > span { color: #fbf4e6; border-color: #fff8e870; }
 .dupe-detail .dupe-rating-summary .rating-inline svg { color: #f2cf86; }
 .dupe-detail .claim-star { color: #7a1c0c; }
+.dupe-detail .claim-note .claim-star { color: inherit; }
 .dupe-detail .note-chip-photo { background: #fff8e826; color: #fffaf0; }
 .dupe-detail .catalog-dupe-sources, .dupe-detail .catalog-dupe-sources a { color: #fffaf0; }
 
@@ -1504,14 +1507,10 @@ body .active-alternative.dupe-detail {
   --apricot-light: #fff7e8;
 }
 body .active-alternative.dupe-detail { color: var(--apricot-light); }
-.dupe-detail .dupe-detail-identity > h2,
-.dupe-detail .dupe-note-fact h3,
-.dupe-detail .dupe-rating-summary .rating-inline strong { color: var(--detail-plum); }
+.dupe-detail .dupe-detail-identity > h2 { color: var(--detail-plum); }
 @media (forced-colors: none) {
   @supports (background-clip: text) {
-    .dupe-detail .dupe-detail-identity > h2,
-    .dupe-detail .dupe-note-fact h3,
-    .dupe-detail .dupe-rating-summary .rating-inline strong {
+    .dupe-detail .dupe-detail-identity > h2 {
       background-color: var(--detail-plum);
       background-image: linear-gradient(var(--detail-plum-stain), var(--detail-plum-stain)), var(--matte-grain);
       background-size: auto, 230px;
@@ -1520,16 +1519,17 @@ body .active-alternative.dupe-detail { color: var(--apricot-light); }
     }
   }
 }
-.dupe-detail .dupe-detail-identity .active-offer > strong,
 .dupe-detail .dupe-note-fact .active-note-list { color: var(--apricot); }
+.dupe-detail .dupe-detail-identity .active-offer > strong,
+.dupe-detail .dupe-note-fact h3,
+.dupe-detail .dupe-rating-summary .rating-inline strong,
+.dupe-detail .dupe-rating-summary .rating-inline .muted,
+.dupe-detail .dupe-rating-summary > span:not(.rating-inline) { color: #fff; }
 .dupe-detail .note-chip-name { color: #fff; }
 .dupe-detail .dupe-detail-identity > .eyebrow,
 .dupe-detail .dupe-review-fact h3,
 .dupe-detail .dupe-detail-identity .active-reference,
-.dupe-detail .dupe-rating-summary > span:not(.rating-inline),
-.dupe-detail .dupe-rating-summary .rating-inline .muted,
 .dupe-detail .dupe-review-fact a,
-.dupe-detail .claim-note,
 .dupe-detail .catalog-dupe-sources,
 .dupe-detail .catalog-dupe-sources a { color: var(--apricot-light); }
 .dupe-detail .dupe-detail-identity .active-offer > span { color: var(--apricot-light); border-color: #f8d3a199; }
