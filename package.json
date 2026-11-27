@@ -16,6 +16,7 @@
   "dependencies": {
     "@iconify/react": "^6.0.0",
     "@supabase/supabase-js": "2.119.2",
+    "@vercel/analytics": "^2.0.1",
     "pg": "8.23.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"

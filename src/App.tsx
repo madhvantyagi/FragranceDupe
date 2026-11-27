@@ -12,6 +12,7 @@ import ReviewDialog from './ReviewDialog';
 import SearchDialog from './SearchDialog';
 import { VerifiedOriginalPage } from './VerifiedCatalog';
 import AnalyticsPreference from './AnalyticsPreference';
+import VercelAnalytics from './VercelAnalytics';
 import type { Product } from './types';
 
 const NoteSearch = lazy(() => import('./NoteSearch'));
@@ -67,6 +68,7 @@ export default function App() {
   const active = segments[0] || 'home';
   const collectionPage = active === 'profile' && (collectionShelf === 'owned' || collectionShelf === 'wishlist');
   return <BenchContext.Provider value={{ ...bench, rate: product => { if (bench.checkReady()) setRatingProduct(product); }, notify }}>
+    <VercelAnalytics pathname={pathname} />
     <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
     <header className="site-header"><div className="header-inner"><Link to="/" className="wordmark" aria-label="DupeFragrance home"><img src="/wordmark.svg?v=2" alt="DupeFragrance" width="698" height="60" /></Link>
       <nav className={`main-nav ${menuOpen ? 'mobile-open' : ''}`} aria-label="Main navigation" onClick={e => { if ((e.target as HTMLElement).closest('a')) setMenuOpen(false); }}>

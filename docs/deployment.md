@@ -54,7 +54,13 @@ Supabase assigns each new guest a random UUID and supplies a signed session. The
 
 `public.dube_profiles` stores the visitor ID, display name, and creation time. The account table `public.dube_bench_entries` stores private reviews, saved dupes, bottle sizes, and collection entries under the same ID. Owner-only row-level security uses the verified Supabase user ID for reads and writes. The comparison tray stays in the browser.
 
-## Usage analytics
+## Vercel Web Analytics
+
+Open **fragrancedupe → Analytics** in the Vercel dashboard to see visitors, page views, top sections, referrers, and countries. The production frontend uses `@vercel/analytics`. A visitor can opt in under **Analytics preferences** in the footer. Browser privacy signals override that choice.
+
+The site reports section names for hash-based navigation. URLs sent by the app exclude search terms, item identifiers, and fragments. Guest IDs and the contents of saved items and reviews are outside the reporting data. For a smoke test, opt in on production and navigate between sections. The dashboard should show a page view for each visited section. Disable the preference and confirm further page views stop.
+
+## Private usage analytics
 
 Apply the private analytics migration before enabling collection. Configure the following in Vercel Production:
 

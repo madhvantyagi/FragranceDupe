@@ -25,9 +25,13 @@ export function browserPrivacySignal() {
     || navigator.doNotTrack === '1';
 }
 
-export function analyticsAllowed() {
-  try { return analyticsEnabled && !browserPrivacySignal() && localStorage.getItem(CHOICE_KEY) === 'yes'; }
+export function analyticsOptedIn() {
+  try { return !browserPrivacySignal() && localStorage.getItem(CHOICE_KEY) === 'yes'; }
   catch { return false; }
+}
+
+export function analyticsAllowed() {
+  return analyticsEnabled && analyticsOptedIn();
 }
 
 export function subscribeAnalyticsPreference(refresh: () => void) {

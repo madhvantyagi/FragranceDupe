@@ -82,6 +82,58 @@ test('guest opens a catalog deep link and keeps the same session after reloading
   expect(signups).toBe(1);
 });
 
+test('guest Web Analytics reports sections only after consent', async ({ page }) => {
+  test.skip(process.env.VITE_VERCEL_ENV !== 'production', 'Build with VITE_VERCEL_ENV=production');
+  const hits = [];
+  let scriptLoads = 0;
+  await page.route('**/_vercel/insights/script.js', route => {
+    scriptLoads++;
+    return route.fulfill({ contentType: 'text/javascript', body: `
+      let beforeSend;
+      window.va = (action, details) => {
+        if (action === 'beforeSend') beforeSend = details;
+        if (action !== 'pageview') return;
+        const url = new URL(details.path, location.origin);
+        url.search = location.search;
+        url.hash = location.hash;
+        const event = beforeSend({type: 'pageview', url: url.href});
+        if (event) void fetch('/_vercel/insights/view', {
+          method: 'POST', body: JSON.stringify({ ...event, route: details.route }),
+        });
+      };
+      for (const [action, details] of window.vaq) window.va(action, details);
+    ` });
+  });
+  await page.route('**/_vercel/insights/view', route => {
+    hits.push(route.request().postDataJSON());
+    return route.fulfill({ status: 204 });
+  });
+
+  await page.goto('/?utm_source=synthetic-private-value#/catalog/aventus?query=synthetic-private-value');
+  await page.getByText('Analytics preferences', { exact: true }).click();
+  const choice = page.getByRole('checkbox', { name: 'Share usage analytics' });
+  await expect(choice).not.toBeChecked();
+  expect(scriptLoads).toBe(0);
+  await choice.check();
+  const origin = new URL(page.url()).origin;
+  await expect.poll(() => hits).toEqual([{ type: 'pageview', url: origin + '/catalog', route: '/catalog' }]);
+
+  async function navigate(name) {
+    const toggle = page.getByRole('button', { name: 'Toggle navigation' });
+    if (await toggle.isVisible()) await toggle.click();
+    await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name }).click();
+  }
+
+  await navigate('Notes');
+  await expect.poll(() => hits.at(-1)).toEqual({ type: 'pageview', url: origin + '/notes', route: '/notes' });
+  const count = hits.length;
+  await choice.uncheck();
+  await navigate('Rankings');
+  await expect(page).toHaveURL(/#\/benches$/);
+  expect(hits).toHaveLength(count);
+  expect(scriptLoads).toBe(1);
+});
+
 test('signing out of an existing account opens a guest profile', async ({ page }) => {
   await page.goto('/#/profile');
   await expect(page.getByRole('heading', { name: 'Your profile' })).toBeVisible();
