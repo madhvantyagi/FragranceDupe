@@ -159,7 +159,7 @@ export function createCatalog(pool = catalogPool(), {
   publicOrigin,
   proxySecret,
   onError = () => {},
-  verifySession = createSessionVerifier(),
+  verifySession = createSessionVerifier({ allowGuest: true }),
 } = {}) {
   if (proxySecret != null && !/^[A-Za-z0-9_-]{32,128}$/.test(proxySecret)) {
     throw new Error('DUBE_PROXY_SECRET must be a randomly generated base64url token of at least 32 characters.');

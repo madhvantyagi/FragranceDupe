@@ -23,16 +23,27 @@ if (!['postgres:', 'postgresql:'].includes(database.protocol)
 }
 
 const userId = '11111111-1111-4111-8111-111111111111';
+const guestId = '22222222-2222-4222-8222-222222222222';
 const encode = value => Buffer.from(JSON.stringify(value)).toString('base64url');
-const token = [encode({ alg: 'HS256', typ: 'JWT' }), encode({
-  iss: 'https://wrqxbjfcsosggliphnze.supabase.co/auth/v1', aud: 'authenticated', role: 'authenticated',
-  sub: userId, session_id: randomBytes(16).toString('hex'), exp: Math.floor(Date.now() / 1000) + 3600,
-}), randomBytes(32).toString('base64url')].join('.');
+function testToken(id, isAnonymous) {
+  return [encode({ alg: 'HS256', typ: 'JWT' }), encode({
+    iss: 'https://wrqxbjfcsosggliphnze.supabase.co/auth/v1', aud: 'authenticated', role: 'authenticated',
+    sub: id, is_anonymous: isAnonymous, session_id: randomBytes(16).toString('hex'),
+    exp: Math.floor(Date.now() / 1000) + 3600,
+  }), randomBytes(32).toString('base64url')].join('.');
+}
+const token = testToken(userId, false);
+const guestToken = testToken(guestId, true);
+const authUsers = new Map([
+  [`Bearer ${token}`, { id: userId, is_anonymous: false }],
+  [`Bearer ${guestToken}`, { id: guestId, is_anonymous: true }],
+]);
 const verifySession = createSessionVerifier({
-  key: 'sb_publishable_test',
-  fetchAuth: async (_url, request) => request.headers.authorization === `Bearer ${token}`
-    ? new Response(JSON.stringify({ id: userId, is_anonymous: false }))
-    : new Response(null, { status: 401 }),
+  key: 'sb_publishable_test', allowGuest: true,
+  fetchAuth: async (_url, request) => {
+    const user = authUsers.get(request.headers.authorization);
+    return user ? Response.json(user) : new Response(null, { status: 401 });
+  },
 });
 const pool = catalogPool(database.toString());
 const output = mkdtempSync(join(tmpdir(), 'dupe-e2e-'));
@@ -60,7 +71,8 @@ try {
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
   const origin = `http://127.0.0.1:${server.address().port}`;
   const code = await run(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...process.argv.slice(2)], {
-    ...process.env, DUBE_E2E_URL: origin, DUBE_E2E_TEST_TOKEN: token, DUBE_E2E_OUTPUT_DIR: output,
+    ...process.env, DUBE_E2E_URL: origin, DUBE_E2E_TEST_TOKEN: token,
+    DUBE_E2E_GUEST_TOKEN: guestToken, DUBE_E2E_OUTPUT_DIR: output,
     ...(browser ? { PLAYWRIGHT_CHROMIUM_EXECUTABLE: browser } : {}),
   });
   process.exitCode = code ?? 1;

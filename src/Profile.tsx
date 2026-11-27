@@ -40,12 +40,15 @@ export default function Profile({ initialShelf }: { initialShelf: CollectionShel
     <div className="profile-layout">
       <FragranceCollection initialShelf={initialShelf} />
       <aside className="profile-account" aria-labelledby="profile-account-heading">
-        <h2 id="profile-account-heading">Account settings</h2>
+        <h2 id="profile-account-heading">{user.is_anonymous ? 'Guest profile' : 'Account settings'}</h2>
         {user.email && <p className="profile-email">{user.email}</p>}
+        {user.is_anonymous && <p className="profile-email">
+          Your reviews and saved fragrances are linked to this browser. Use the same browser and keep its site data to return to them.
+        </p>}
         <ProfileDetails key={user.id} user={user} />
         <div className="profile-account-links">
           <Link to="/my-bench" className="text-link">Saved dupes and reviews <Icon name="arrow-right-up-linear" size={16} /></Link>
-          <button type="button" className="text-link" onClick={leave} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>
+          {!user.is_anonymous && <button type="button" className="text-link" onClick={leave} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>}
         </div>
         {error && <p role="alert">{error}</p>}
       </aside>
@@ -59,7 +62,7 @@ function ProfileDetails({ user }: { user: User }) {
   const [saved, setSaved] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const { id } = user;
-  const googleName = user.user_metadata.full_name;
+  const accountName = user.user_metadata.full_name;
 
   useEffect(() => {
     if (!client) return;
@@ -67,7 +70,7 @@ function ProfileDetails({ user }: { user: User }) {
     const controller = new AbortController();
     async function load() {
       try {
-        const preferred = typeof googleName === 'string' ? googleName.trim() : '';
+        const preferred = typeof accountName === 'string' ? accountName.trim() : '';
         const displayName = Array.from(preferred || 'Fragrance fan').slice(0, 80).join('').trim();
         const created = await table.upsert({ user_id: id, display_name: displayName }, {
           onConflict: 'user_id', ignoreDuplicates: true,
@@ -85,7 +88,7 @@ function ProfileDetails({ user }: { user: User }) {
     }
     void load();
     return () => controller.abort();
-  }, [id, googleName, attempt]);
+  }, [id, accountName, attempt]);
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

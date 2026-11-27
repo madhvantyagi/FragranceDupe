@@ -41,6 +41,17 @@ it('does not accept an anonymous or mismatched user from Auth', async () => {
   expect(await verify(jwt(claims))).toBe('invalid');
 });
 
+it('allows verified guests for the local catalog without treating them as analytics members', async () => {
+  const fetchAuth = vi.fn(async () => Response.json({ id: 'user-1', is_anonymous: true }));
+  const options = { key, fetchAuth, now: () => 1_000_000 };
+  const guest = jwt({ ...claims, is_anonymous: true });
+  expect(await createSessionVerifier(options)(guest)).toBe('invalid');
+  const verify = createSessionVerifier({ ...options, allowGuest: true });
+  expect(await verify(guest)).toBe('ok');
+  expect(await verify(jwt(claims))).toBe('invalid');
+  expect(await verify(jwt({ ...claims, sub: 'other', is_anonymous: true }))).toBe('invalid');
+});
+
 it('rejects malformed claims without contacting Auth', async () => {
   const fetchAuth = vi.fn();
   const verify = createSessionVerifier({ key, fetchAuth, now: () => 1_000_000 });

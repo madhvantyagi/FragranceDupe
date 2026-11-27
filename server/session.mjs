@@ -22,7 +22,7 @@ export function bearerToken(value) {
 
 // Supabase Auth validates the signature and user; decoded claims only reject obviously invalid requests
 // and bound the lifetime of a positive cache entry, never establish identity on their own.
-export function createSessionVerifier({ key = configuredKey(),
+export function createSessionVerifier({ key = configuredKey(), allowGuest = false,
   fetchAuth = fetch, now = Date.now, burst = 20, rate = 10 } = {}) {
   const cache = new Map();
   const inflight = new Map();
@@ -79,8 +79,10 @@ export function createSessionVerifier({ key = configuredKey(),
         const googleIdentity = Array.isArray(user?.identities) && user.identities.some(identity =>
           identity?.provider === 'google' && identity.user_id === claims.sub);
         const identified = user?.is_anonymous === false || claims.is_anonymous === false || googleIdentity;
-        if (user?.id !== claims.sub || user.is_anonymous === true || claims.is_anonymous === true
-          || !identified || claims.exp * 1000 <= now()) return 'invalid';
+        const guestClaim = claims.is_anonymous === true;
+        const guestUser = user?.is_anonymous === true;
+        const validIdentity = guestClaim || guestUser ? allowGuest && guestClaim && guestUser : identified;
+        if (user?.id !== claims.sub || !validIdentity || claims.exp * 1000 <= now()) return 'invalid';
         cache.set(hash, Math.min(claims.exp * 1000, now() + 15_000));
         while (cache.size > 512) cache.delete(cache.keys().next().value);
         return 'ok';

@@ -4,6 +4,27 @@ test.skip(process.env.VITE_DUBE_ANALYTICS !== '1', 'Build with VITE_DUBE_ANALYTI
 
 const origin = 'https://wrqxbjfcsosggliphnze.supabase.co';
 
+
+test.beforeEach(async ({ page }) => {
+  const accessToken = process.env.DUBE_E2E_GUEST_TOKEN;
+  if (!accessToken) throw new Error('Use the local browser test harness.');
+  const user = {
+    id: '22222222-2222-4222-8222-222222222222', aud: 'authenticated', role: 'authenticated',
+    user_metadata: {}, app_metadata: { provider: 'anonymous' },
+    created_at: '2026-11-21T00:00:00Z', is_anonymous: true,
+  };
+  await page.route(origin + '/**', async route => {
+    const path = new URL(route.request().url()).pathname;
+    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
+    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
+    if (path.endsWith('/auth/v1/signup')) {
+      return route.fulfill({ headers, json: { access_token: accessToken, refresh_token: 'test-refresh-token', token_type: 'bearer', expires_in: 3600, user } });
+    }
+    if (path.endsWith('/auth/v1/user')) return route.fulfill({ headers, json: user });
+    return route.fulfill({ headers, json: [] });
+  });
+});
+
 async function captureAnalytics(page) {
   const hits = [];
   await page.route('**/api/analytics', async route => {
@@ -86,39 +107,13 @@ test('browser privacy signal overrides a stored opt-in', async ({ page }) => {
   expect(hits).toHaveLength(0);
 });
 
-test('the PKCE callback submits one login event and survives a reload', async ({ page }) => {
+test('guest enrollment is not counted as a login or attached to analytics', async ({ page }) => {
   const hits = await captureAnalytics(page);
-  const accessToken = process.env.DUBE_E2E_TEST_TOKEN;
-  const user = {
-    id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', role: 'authenticated',
-    email: 'tester@example.test', user_metadata: { full_name: 'Test User' },
-    app_metadata: { provider: 'google' }, created_at: '2026-11-21T00:00:00Z',
-  };
-  let exchanges = 0;
-  await page.route(origin + '/**', async route => {
-    const path = new URL(route.request().url()).pathname;
-    const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
-    if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    if (path.endsWith('/auth/v1/token')) {
-      exchanges++;
-      return route.fulfill({ headers, json: { access_token: accessToken, refresh_token: 'test-refresh-token', token_type: 'bearer', expires_in: 3600, user } });
-    }
-    if (path.endsWith('/auth/v1/user')) return route.fulfill({ headers, json: user });
-    if (path.endsWith('/dube_profiles')) return route.fulfill({ headers, json: { display_name: 'Test User' } });
-    return route.fulfill({ headers, json: [] });
-  });
   await page.goto('/');
   await (await openPreferences(page)).check();
   await expect.poll(() => hits.length).toBe(1);
-  await page.evaluate(() => localStorage.setItem('dube-auth-code-verifier', JSON.stringify('test-verifier')));
-  await page.goto('/auth/callback?code=test-code');
-  await expect.poll(() => hits.filter(hit => hit.event === 'login').length).toBe(1);
-  const login = hits.find(hit => hit.event === 'login');
-  expect(login.authorization).toBe(`Bearer ${accessToken}`);
-  expect(login.visitor).toBe(hits[0].visitor);
-  await expect(page).toHaveURL(/\/#\//);
+  expect(hits[0]).toMatchObject({ event: 'visit', authorization: undefined });
   await page.reload();
   await expect(page.getByRole('banner')).toBeVisible();
-  expect(exchanges).toBe(1);
-  expect(hits.filter(hit => hit.event === 'login')).toHaveLength(1);
+  expect(hits.filter(hit => hit.event === 'login')).toHaveLength(0);
 });

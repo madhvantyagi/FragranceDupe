@@ -50,7 +50,7 @@ function loadAssets(directory) {
 
 export function createWebsite({ directory = resolve('dist'), pool = catalogPool(),
   publicOrigin = process.env.DUBE_PUBLIC_ORIGIN, trustedProxy = [], onCatalogError,
-  apiOnly = false, proxySecret, verifySession = createSessionVerifier(),
+  apiOnly = false, proxySecret, verifySession = createSessionVerifier({ allowGuest: true }),
   analyticsSecret = process.env.DUBE_ANALYTICS_SECRET } = {}) {
   if (apiOnly && (!pool || !proxySecret)) {
     throw new Error('API-only mode requires DUBE_DATABASE_URL and DUBE_PROXY_SECRET.');

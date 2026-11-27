@@ -1,1 +1,1 @@
-export function createSessionVerifier(options?: { key?: string }): (token: string) => Promise<'ok' | 'invalid' | 'unavailable'>;
+export function createSessionVerifier(options?: { key?: string; allowGuest?: boolean }): (token: string) => Promise<'ok' | 'invalid' | 'unavailable'>;

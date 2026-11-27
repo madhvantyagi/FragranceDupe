@@ -7,17 +7,23 @@ const testUser = {
   created_at: '2026-11-21T00:00:00Z',
 };
 
-// Every catalog test runs as a signed-in visitor unless its title says "signed out".
+const guestUser = {
+  ...testUser, id: '22222222-2222-4222-8222-222222222222', email: '',
+  app_metadata: { provider: 'anonymous' }, user_metadata: {}, is_anonymous: true,
+};
+
+// Existing sessions are seeded unless the test exercises fresh guest enrollment.
 test.beforeEach(async ({ page }, info) => {
   const token = process.env.DUBE_E2E_TEST_TOKEN;
-  if (!token) throw new Error('Run this suite through npm run test:e2e:local to provide an isolated local identity.');
+  const guestToken = process.env.DUBE_E2E_GUEST_TOKEN;
+  if (!token || !guestToken) throw new Error('Run this suite through npm run test:e2e:local to provide isolated local identities.');
   const origin = new URL(process.env.DUBE_E2E_URL || 'http://invalid');
   if (origin.protocol !== 'http:' || origin.hostname !== '127.0.0.1' || !origin.port) {
     throw new Error('The browser E2E suite must target an isolated loopback server.');
   }
   await page.route('**/*', route => {
     const destination = new URL(route.request().url());
-    const sendsToken = Object.values(route.request().headers()).some(value => value.includes(token));
+    const sendsToken = Object.values(route.request().headers()).some(value => value.includes(token) || value.includes(guestToken));
     if (destination.origin !== origin.origin && sendsToken) return route.abort();
     return route.continue();
   });
@@ -27,28 +33,34 @@ test.beforeEach(async ({ page }, info) => {
     const path = url.pathname;
     const headers = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' };
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers });
-    if (route.request().headers().authorization !== `Bearer ${token}`) return route.fulfill({ status: 401, headers, json: { message: 'Unrecognized test identity' } });
-    if (path.endsWith('/auth/v1/user')) return route.fulfill({ status: 200, headers, json: { ...testUser, is_anonymous: false } });
+    if (path.endsWith('/auth/v1/signup')) return route.fulfill({ headers, json: {
+      access_token: guestToken, refresh_token: 'guest-refresh-token', token_type: 'bearer', expires_in: 3600, user: guestUser,
+    } });
+    const bearer = route.request().headers().authorization;
+    const user = bearer === `Bearer ${guestToken}` ? guestUser : bearer === `Bearer ${token}` ? testUser : null;
+    if (!user) return route.fulfill({ status: 401, headers, json: { message: 'Unrecognized test identity' } });
+    if (path.endsWith('/auth/v1/user')) return route.fulfill({ status: 200, headers, json: user });
     if (path.endsWith('/auth/v1/logout')) return route.fulfill({ status: 204, headers });
     if (path.endsWith('/dube_profiles')) return route.fulfill({ status: 200, headers, json: { display_name: 'Test User' } });
     if (path.endsWith('/dube_bench_entries')) {
       if (route.request().method() === 'POST') {
         const payload = route.request().postDataJSON();
         const rows = Array.isArray(payload) ? payload : [payload];
-        if (rows.some(row => row.user_id !== testUser.id)) return route.fulfill({ status: 403, headers });
+        if (rows.some(row => row.user_id !== user.id)) return route.fulfill({ status: 403, headers });
         const ignoreDuplicates = route.request().headers().prefer.includes('resolution=ignore-duplicates');
         for (const row of rows) {
-          const key = `${row.kind}:${row.product_id}`;
+          const key = `${row.user_id}:${row.kind}:${row.product_id}`;
           if (!ignoreDuplicates || !benchEntries.has(key)) benchEntries.set(key, row);
         }
         return route.fulfill({ status: 201, headers });
       }
-      const entries = [...benchEntries.values()].filter(row => url.searchParams.get('user_id') === `eq.${row.user_id}` && row.value !== null);
+      const entries = [...benchEntries.values()].filter(row => row.user_id === user.id && row.value !== null
+        && url.searchParams.get('user_id') === `eq.${row.user_id}`);
       return route.fulfill({ status: 200, headers, json: entries });
     }
     return route.fulfill({ status: 404, headers, json: { message: 'Unexpected test request' } });
   });
-  if (info.title.includes('signed out')) return;
+  if (info.title.startsWith('guest ')) return;
   await page.addInitScript(({ user, accessToken }) => {
     const expiresAt = Math.floor(Date.now() / 1000) + 3600;
     window.localStorage.setItem('dube-auth', JSON.stringify({
@@ -58,32 +70,27 @@ test.beforeEach(async ({ page }, info) => {
   }, { user: testUser, accessToken: token });
 });
 
-test('signed out visitors only see the login page', async ({ page }) => {
+test('guest opens a catalog deep link and keeps the same session after reloading', async ({ page }) => {
+  let signups = 0;
+  page.on('request', request => { if (request.url() === SUPABASE + '/auth/v1/signup') signups++; });
   await page.goto('/#/catalog/aventus');
-  await expect(page.getByRole('heading', { name: 'Find your favorite fragrance dupe.' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeEnabled();
-  const showcase = page.getByRole('list', { name: 'Featured originals' });
-  for (const [label, name, image] of [
-    ['Tom Ford Lost Cherry', 'Lost Cherry', '/images/catalog/c722adb6ed21592f6f271197.webp'],
-    ['Maison Francis Kurkdjian Baccarat Rouge 540', 'Baccarat Rouge 540', '/images/catalog/ddc8f53fb72441c2d0ec7ce1.webp'],
-    ['Tom Ford Tobacco Vanille', 'Tobacco Vanille', '/images/catalog/4365cdf4500747ffeb92bd76.webp'],
-  ]) {
-    await expect(showcase.getByRole('img', { name: label })).toHaveAttribute('src', image);
-    await expect(showcase.getByText(name, { exact: true })).toBeVisible();
-  }
-  await expect(page.getByRole('navigation', { name: 'Main navigation' })).toHaveCount(0);
-  await expect(page.locator('.specimen-deck')).toHaveCount(0);
-  await assertFits(page, '.login-page *');
+  await expect(page.getByRole('button', { name: 'Add Aventus to wishlist', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continue with Google' })).toHaveCount(0);
+  expect(signups).toBe(1);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Add Aventus to wishlist', exact: true })).toBeVisible();
+  expect(signups).toBe(1);
 });
 
-test('signing out from the profile returns to the login page', async ({ page }) => {
+test('signing out of an existing account opens a guest profile', async ({ page }) => {
   await page.goto('/#/profile');
   await expect(page.getByRole('heading', { name: 'Your profile' })).toBeVisible();
   await page.getByRole('button', { name: 'Sign out' }).click();
-  await expect(page.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Guest profile' })).toBeVisible();
+  await expect(page.getByText(testUser.email)).toHaveCount(0);
 });
 
-test('keeps a failed review draft and restores a confirmed review after reload', async ({ page }) => {
+test('guest keeps a failed review draft and restores a confirmed review after reload', async ({ page }) => {
   let rejectNextSave = true;
   await page.route(`${SUPABASE}/rest/v1/dube_bench_entries?*`, async route => {
     if (route.request().method() !== 'POST' || !rejectNextSave) return route.fallback();
@@ -115,7 +122,7 @@ test('keeps a failed review draft and restores a confirmed review after reload',
   await expect(page.getByText('Cherry fades into a soft vanilla finish.', { exact: false })).toHaveCount(0);
 });
 
-test('builds a fragrance wishlist and moves a purchase to the owned shelf', async ({ page }, info) => {
+test('guest builds a fragrance wishlist and moves a purchase to the owned shelf', async ({ page }, info) => {
   await page.goto('/');
   const header = page.getByRole('banner');
   const collectionLink = header.getByRole('link', { name: 'Fragrance collection' });

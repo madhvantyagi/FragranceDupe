@@ -1,16 +1,15 @@
 # Deploy DupeFragrance
 
-Vercel hosts the React site. Signed-in browsers call one bounded Supabase database function for catalog search and details. The hosted site needs no separate Node service or database password.
+Vercel hosts the React site. Browsers with a Supabase session call one bounded Supabase database function for catalog search and details. The hosted site needs no separate Node service or database password.
 
 ## Release steps
 
 1. Apply the Supabase migrations from `supabase/migrations/`. Confirm the published catalog and its photo and alias data exist before deploying the frontend.
 2. Link the GitHub repository to Vercel as a Vite project. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` for the existing Supabase project. Redeploy after changing build-time settings.
-3. In Supabase Auth URL Configuration, add the exact hosted frontend callback under **Redirect URLs**, such as `https://fragrancedupe.vercel.app/auth/callback`. Keep the existing Site URL when this Auth project is shared by other apps.
-4. In the Google OAuth web client, add the frontend origin under **Authorized JavaScript origins** and use `https://wrqxbjfcsosggliphnze.supabase.co/auth/v1/callback` under **Authorized redirect URIs**.
-5. Sign in through the hosted site. Browse and paginate the catalog, open Aventus, then search by two notes and add a result to Layer Colognes. Sign out and confirm a signed-out RPC call is denied.
+3. Enable **Allow anonymous sign-ins** under **Authentication → Sign In / Providers** in Supabase. For a shared project, review the RLS policies and grants first because Supabase gives guest sessions the `authenticated` database role.
+4. Open the hosted site in a fresh browser profile. Browse the catalog, save a review, and add a fragrance to the wishlist. Reload to verify persistence. From a separate browser profile, confirm the first guest's entries are private.
 
-The Supabase function runs with the signed-in user’s permissions and returns up to 24 results per call. Its read-only tables contain published catalog fields and are protected by row-level security. The private catalog and analytics schemas stay inaccessible to browser roles. Profiles and account entries use owner-only row-level security. After publishing a new verified catalog revision, run `select dube_site.refresh_web_catalog();` as the database owner to update the browser projections. [Supabase function permissions](https://supabase.com/docs/guides/database/functions#function-privileges)
+The Supabase function runs with the visitor’s session permissions and returns up to 24 results per call. Its read-only tables contain published catalog fields and are protected by row-level security. The private catalog and analytics schemas stay inaccessible to browser roles. Profiles and account entries use owner-only row-level security. After publishing a new verified catalog revision, run `select dube_site.refresh_web_catalog();` as the database owner to update the browser projections. [Supabase function permissions](https://supabase.com/docs/guides/database/functions#function-privileges)
 
 ## Local preview
 
@@ -49,32 +48,11 @@ The browser suite builds the site and starts a temporary server on a private loo
 
 See the [release review](security-performance.md) for the latest results and the [earlier QA results](backend-qa.md) for historical comparisons.
 
-## Google sign-in
+## Guest sessions
 
-In the Google Cloud OAuth web client, add
-`https://wrqxbjfcsosggliphnze.supabase.co/auth/v1/callback` under **Authorized redirect URIs**.
+Supabase assigns each new guest a random UUID and supplies a signed session. The browser keeps the session across visits. Clearing site data or using another browser starts a separate guest profile. Existing signed-in sessions can still use their saved data while those sessions remain valid.
 
-Enable Google under **Authentication → Sign In / Providers** in the WORT Supabase project.
-Enter the Google web client ID and the client secret there. Add
-`http://127.0.0.1:4182/auth/callback` to Supabase **Authentication → URL Configuration → Redirect URLs**.
-If previewing on port 4183, add `http://127.0.0.1:4183/auth/callback` as well. When deploying,
-add the production origin with the same `/auth/callback` path. Keep an existing Site URL if used by another app.
-
-Set `VITE_SUPABASE_URL` to `https://wrqxbjfcsosggliphnze.supabase.co` and
-`VITE_SUPABASE_PUBLISHABLE_KEY` to the project's publishable API key in the Vercel build
-environment or a local `.env.local`. The Google client secret belongs in the Supabase provider settings.
-
-`public.dube_profiles` stores a user ID, display name, and creation time. The account screen reads
-the email from Supabase Auth. The profile table allows signed-in users to read and edit their own row.
-
-Before deploying account persistence, apply `20261123212457_dube_bench_entries.sql`. This table
-stores private reviews, saved dupes, bottle sizes, and collection entries. Supabase row-level security
-limits reads and writes to the signed-in owner. Old browser data with a matching account ID imports
-on sign-in without replacing existing rows. The comparison tray is stored in the browser.
-
-On staging, save a review and add a fragrance to the collection. Sign in with the same account in a
-fresh browser profile and confirm both appear. Verify that a different account sees its own collection
-and reviews, and that a rejected save leaves the review form open for retry.
+`public.dube_profiles` stores the visitor ID, display name, and creation time. The account table `public.dube_bench_entries` stores private reviews, saved dupes, bottle sizes, and collection entries under the same ID. Owner-only row-level security uses the verified Supabase user ID for reads and writes. The comparison tray stays in the browser.
 
 ## Usage analytics
 
@@ -98,8 +76,8 @@ Open **WORT → SQL Editor** in Supabase, paste [`supabase/analytics_report.sql`
 - Active time and sign-in counts grouped by pseudonymous member. Browser totals also include activity before sign-in.
 - Active time grouped by pseudonymous browser. Different browsers, cleared storage, and opting out and back in can produce different visitor identifiers.
 
-Analytics starts after the visitor selects **Analytics preferences → Share usage analytics** on the sign-in screen or in the footer. The browser must be visible and focused, with activity in the last minute, for time to accrue. A tab resumes the same visit across reloads and a Google sign-in redirect, and starts a new visit after 30 minutes of inactivity. Successful sign-ins deduplicate against a verified Supabase session. Restoring or refreshing an existing session does not count as a new login.
+Analytics starts after the visitor selects **Analytics preferences → Share usage analytics** in the footer. The browser must be visible and focused, with activity in the last minute, for time to accrue. A tab resumes the same visit across reloads and starts a new visit after 30 minutes of inactivity. Guest enrollment contributes to browser counts only. The sign-in metrics cover historical OAuth events.
 
 Reports cover 90 days and contain no email addresses, raw IP addresses, exact locations, or browsed URLs. The analytics tables are private. Old rows are removed in batches on ingestion. If collection is paused for an extended period, the database owner can run a scheduled cleanup of expired rows. Turning off the browser preference stops future collection from that browser. Keep row-level reports inside the owner dashboard.
 
-For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, complete Google sign-in and refresh. Check that the same browser appears, active seconds increase, one sign-in is recorded, and the country is the expected approximate result. Verify that opting out stops new requests. Confirm browser roles cannot call the private writer or read the analytics tables.
+For a production smoke test, open the canonical Vercel URL in a fresh browser. Verify the network shows no `/api/analytics` requests before opt-in, then opt in, record foreground activity, and refresh. Check that the same browser appears and active seconds increase. Verify that opting out stops new requests. Confirm browser roles cannot call the private writer or read the analytics tables.
