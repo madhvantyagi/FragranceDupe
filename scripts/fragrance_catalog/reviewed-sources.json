@@ -1,0 +1,83 @@
+{
+  "alexandria/animalistic": {
+    "requires": ["raw power of Animalique by Byredo"],
+    "inspired_by": "Animalique by Byredo"
+  },
+  "alt/executive-absolu": {
+    "requires": [
+      "Inspired by Absolu Aventus",
+      "Black Currant, bright Grapefruit, and tantalizing Bergamot",
+      "Cardamom, zesty Ginger, warm Cinnamon, and refreshing Citron",
+      "spicy Pink Pepper, earthy Patchouli, and smoky Vetiver"
+    ],
+    "inspired_by": "Absolu Aventus",
+    "top_notes": "Black Currant | Grapefruit | Bergamot",
+    "heart_notes": "Cardamom | Ginger | Cinnamon | Citron",
+    "base_notes": "Pink Pepper | Patchouli | Vetiver"
+  },
+  "alt/innocent": {
+    "requires": ["Inspired by Guilty Pour Homme", "American Lemon", "French Lavender", "Haitian Vetiver"],
+    "inspired_by": "Guilty Pour Homme",
+    "top_notes": "American Lemon | Red Pepper",
+    "heart_notes": "French Lavender | Moroccan Orange Blossom | Italian Neroli",
+    "base_notes": "Haitian Vetiver | Alaskan Cedarwood | Indonesian Patchouli"
+  },
+  "alt/identity": {
+    "requires": ["Inspired by MYSLF", "Crisp Citrus", "Tunisian Neroli", "Sumatran Cedarwood"],
+    "inspired_by": "MYSLF",
+    "top_notes": "Citrus",
+    "heart_notes": "Floral Bouquet | Tunisian Neroli",
+    "base_notes": "Sumatran Cedarwood | Synthetic Ambergris"
+  },
+  "alt/sensual-vanilla": {
+    "requires": ["Inspired by Vanilla S*x", "invigorating bergamot", "soft jasmine and a hint of orchid", "Warm amber and smooth musk"],
+    "inspired_by": "Vanilla S*x",
+    "top_notes": "Bergamot",
+    "heart_notes": "Vanilla | Jasmine | Orchid",
+    "base_notes": "Amber | Musk | Leather"
+  },
+  "dua/graceful": {
+    "requires": ["Giorgio Armani’s Sì but rewritten in cursive"],
+    "inspired_by": "Giorgio Armani Sì"
+  },
+  "dua/passion": {
+    "requires": ["the original Ombre Leather from Tom Ford's Private Blend collection"],
+    "inspired_by": "Tom Ford Ombre Leather (original Private Blend release)"
+  },
+  "dua/poseidons-elixir-15y": {
+    "requires": ["Aventus (Batch 15Y01) by Creed"],
+    "inspired_by": "Creed Aventus (Batch 15Y01)"
+  },
+  "dua/attitude": {
+    "requires": ["in 2007, Giorgio Armani released Attitude", "the original formulation from 2007"],
+    "inspired_by": "Giorgio Armani Attitude (2007 formulation)"
+  },
+  "dua/blessed": {
+    "requires": ["our most divine Initio Blessed Baraka dupe", "Blessed Baraka by Initio Parfums Privés"],
+    "inspired_by": "Blessed Baraka by Initio Parfums Privés"
+  },
+  "dua/a-dua-sunrise": {
+    "requires": ["Petit Matin is the inspiration for this fragrance", "Maison Francis Kurkdjian"],
+    "inspired_by": "Maison Francis Kurkdjian Petit Matin"
+  },
+  "dua/duagasm-16": {
+    "requires": ["Oudgasm Rose Oud | 16 Eau de Parfum Intense by Kayali"],
+    "inspired_by": "Oudgasm Rose Oud | 16 Eau de Parfum Intense by Kayali"
+  },
+  "dua/illuminated-heaven": {
+    "requires": ["Kilian Paris Straight to Heaven Oud and Musk Special Blend 2021", "our inspired expression of this limited release"],
+    "inspired_by": "Kilian Paris Straight to Heaven Oud and Musk Special Blend 2021"
+  },
+  "scentual-obsessions/athena-inspired-by-goddess": {
+    "requires": ["Athena is our formulation of Burberry Goddess"],
+    "inspired_by": "Burberry Goddess"
+  },
+  "scentual-obsessions/iris-assassin-inspired-by-2025-d-homme": {
+    "requires": ["Inspired by 2025 Dior Homme Parfum"],
+    "inspired_by": "Dior Homme Parfum (2025)"
+  },
+  "perfume-parlour/florence-exhibit-for-men-0594": {
+    "requires": ["Inspired by by Sport®", "Gucci by Gucci Sport®"],
+    "inspired_by": "Gucci by Gucci Sport"
+  }
+}

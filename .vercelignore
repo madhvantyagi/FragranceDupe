@@ -1,0 +1,21 @@
+# The build uses src, public, api, server and the root build configuration.
+.local-data/
+.openai/
+.env
+.env.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.crt
+**/*.sqlite*
+*.tsbuildinfo
+artifacts/
+dist/
+docs/
+e2e/
+node_modules/
+scripts/
+supabase/
+tests/
+.fragrance-venv/

@@ -1,0 +1,34 @@
+{
+  "absolu-aventus": {
+    "sourceUrl": "https://creedboutique.com/products/absolu-aventus",
+    "image": "https://cdn.shopify.com/s/files/1/0271/3298/5441/files/Absolu_Aventus_100ml_Mobile_1_0b50f797-8aee-406c-99cf-459e28a3a8c4.jpg?v=1788967640&width=420"
+  },
+  "aventus-cologne": {
+    "sourceUrl": "https://creedboutique.com/products/aventus-cologne",
+    "image": "https://cdn.shopify.com/s/files/1/0271/3298/5441/files/Aventus_Cologne_100ml_Mobile_1_90e98ed6-228f-4d34-8ce3-a62573884d26.jpg?v=1788981639&width=420"
+  },
+  "aventus-for-her": {
+    "sourceUrl": "https://creedboutique.com/products/aventus-for-her",
+    "image": "https://cdn.shopify.com/s/files/1/0271/3298/5441/files/Aventus_For_Her_75ml_Mobile_1_c31833de-2281-4dfc-ad07-5f228f524e95.jpg?v=1788975437&width=420"
+  },
+  "ref-26ee71e13754435266904271": {
+    "sourceUrl": "https://amouage.com/products/reflection-man-100ml",
+    "image": "https://cdn.shopify.com/s/files/1/0823/5099/7796/files/REFLECTION_100_ML.jpg?v=1758803038&width=420"
+  },
+  "ref-393a70fc143f95a0a06689b3": {
+    "sourceUrl": "https://creedboutique.com/products/silver-mountain-water",
+    "image": "https://cdn.shopify.com/s/files/1/0271/3298/5441/files/Silver_Mountain_Water_100ml_Mobile_1_c7bc2a96-089e-4ab9-b177-d495d800351f.jpg?v=1789389811&width=420"
+  },
+  "ref-c5be77426830bf407c5d5884": {
+    "sourceUrl": "https://creedboutique.com/products/green-irish-tweed",
+    "image": "https://cdn.shopify.com/s/files/1/0271/3298/5441/files/Green_Irish_Tweed_100ml_Mobile_1_4f5c7edc-a867-40d3-9d76-c2911288b0bb.jpg?v=1789148220&width=420"
+  },
+  "ref-e803e7bbc0028141bcefc560": {
+    "sourceUrl": "https://us.parfums-de-marly.com/products/valaya",
+    "image": "https://cdn.shopify.com/s/files/1/0555/6279/7250/files/VALAYA-PERFUME-75-PACK1-1X1_CENTERED_1_4d701a3c-bf47-4f28-8872-c018a0200cf9.png?v=1758898206&width=420"
+  },
+  "ref-fa860b4bb5ce73c333f13393": {
+    "sourceUrl": "https://us.parfums-de-marly.com/products/althair",
+    "image": "https://cdn.shopify.com/s/files/1/0555/6279/7250/files/ALTHAIR-PERFUME-125-PACK1-1X1_CENTERED_1_04b177cf-0bde-4900-8332-7f56ec21ad6f.png?v=1758873962&width=420"
+  }
+}

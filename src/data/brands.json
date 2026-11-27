@@ -1,0 +1,101 @@
+[
+  {
+    "id": "dossier",
+    "name": "Dossier",
+    "url": "https://dossier.co/",
+    "description": "French fragrance house with designer-inspired Impressions and an Originals range.",
+    "specialty": "Designer impressions",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#9C6546"
+  },
+  {
+    "id": "oakcha",
+    "name": "Oakcha",
+    "url": "https://www.oakcha.com/",
+    "description": "Fragrance house selling declared inspirations, original compositions and mixed inspirations.",
+    "specialty": "Extrait fragrances",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#7E3D36"
+  },
+  {
+    "id": "scentra",
+    "name": "Scentra",
+    "url": "https://myscentra.com/",
+    "description": "Los Angeles fragrance brand with a numbered catalog of declared designer inspirations.",
+    "specialty": "Numbered inspirations",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#887044"
+  },
+  {
+    "id": "alt",
+    "name": "ALT. Fragrances",
+    "url": "https://altfragrances.com/",
+    "description": "Miami fragrance brand that names designer references for its alternatives.",
+    "specialty": "Designer alternatives",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#4F6C66"
+  },
+  {
+    "id": "alexandria",
+    "name": "Alexandria Fragrances",
+    "url": "https://alexandriafragrances.com/",
+    "description": "Fragrance house offering named inspirations alongside original creations.",
+    "specialty": "Niche inspirations",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#806149"
+  },
+  {
+    "id": "dua",
+    "name": "DUA Fragrances",
+    "url": "https://theduabrand.com/",
+    "description": "US fragrance house with inspirations, original blends and multi-fragrance hybrids.",
+    "specialty": "Inspirations and hybrids",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#695784"
+  },
+  {
+    "id": "oil-perfumery",
+    "name": "Oil Perfumery",
+    "url": "https://us.oilperfumery.com/",
+    "description": "Perfume oil retailer with explicitly named impressions and original scents.",
+    "specialty": "Rollerball perfume oils",
+    "mappingPractice": "Declared inspirations",
+    "accent": "#65734A"
+  },
+  {
+    "id": "zara",
+    "name": "Zara",
+    "url": "https://www.zara.com/us/en/woman-beauty-perfumes-l1415.html",
+    "description": "Fashion retailer with a US fragrance catalog; comparison links here come from separate reporting.",
+    "specialty": "Accessible fragrance collections",
+    "mappingPractice": "Reported similarities",
+    "accent": "#66605A"
+  },
+  {
+    "id": "armaf",
+    "name": "Armaf",
+    "url": "https://armaf.com/",
+    "description": "Fragrance house with Club de Nuit and other collections available through its US store.",
+    "specialty": "Club de Nuit and collections",
+    "mappingPractice": "Reported similarities",
+    "accent": "#566877"
+  },
+  {
+    "id": "lattafa",
+    "name": "Lattafa",
+    "url": "https://www.lattafa-usa.com/",
+    "description": "UAE fragrance house with a dedicated official North American storefront.",
+    "specialty": "Arabic fragrance collections",
+    "mappingPractice": "Reported similarities",
+    "accent": "#927340"
+  },
+  {
+    "id": "afnan",
+    "name": "Afnan",
+    "url": "https://us.afnan.com/",
+    "description": "UAE fragrance house with a dedicated US catalog and several fragrance collections.",
+    "specialty": "Arabic fragrance collections",
+    "mappingPractice": "Reported similarities",
+    "accent": "#4F6D72"
+  }
+]

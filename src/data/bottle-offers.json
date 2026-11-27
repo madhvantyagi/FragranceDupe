@@ -1,0 +1,404 @@
+{
+  "dossier-aromatic-star-anise": [
+    {
+      "sizeMl": 50,
+      "price": 29.0,
+      "sourceUrl": "https://dossier.co/products/aromatic-star-anise?Size=Fragrance+50ml%2F1.7oz",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-ambery-vanilla": [
+    {
+      "sizeMl": 50,
+      "price": 29.0,
+      "sourceUrl": "https://dossier.co/products/ambery-vanilla?Size=Fragrance+50ml%2F1.7oz",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-floral-lavender": [
+    {
+      "sizeMl": 50,
+      "price": 29.0,
+      "sourceUrl": "https://dossier.co/products/floral-lavender?Size=Fragrance+50ml%2F1.7oz",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-woody-oakmoss": [
+    {
+      "sizeMl": 50,
+      "price": 32.0,
+      "sourceUrl": "https://dossier.co/products/woody-oakmoss?Size=Fragrance+50ml%2F1.7oz",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-floral-marshmallow": [
+    {
+      "sizeMl": 50,
+      "price": 39.0,
+      "sourceUrl": "https://dossier.co/products/floral-marshmallow?variant=40999510671427",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-ambery-saffron": [
+    {
+      "sizeMl": 50,
+      "price": 49.0,
+      "sourceUrl": "https://dossier.co/products/ambery-saffron?variant=40999535149123",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-ambery-cherry": [
+    {
+      "sizeMl": 50,
+      "price": 49.0,
+      "sourceUrl": "https://dossier.co/products/ambery-cherry?Size=Fragrance+50ml%2F1.7oz",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "dossier-woody-sandalwood": [
+    {
+      "sizeMl": 50,
+      "price": 49.0,
+      "sourceUrl": "https://dossier.co/products/woody-sandalwood?variant=32040806940739",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-5-inspired-by-creed-aventus": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-5-inspired-by-creed-aventus?variant=43625461022829",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-5-inspired-by-creed-aventus?variant=43625461055597",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-8-inspired-by-chanel-bleu-de-chanel": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-8-inspired-by-chanel-bleu-de-chanel?variant=43625544450157",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-8-inspired-by-chanel-bleu-de-chanel?variant=43625544482925",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-17-inspired-by-dior-sauvage": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-17-inspired-by-dior-sauvage?variant=43625870950509",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-17-inspired-by-dior-sauvage?variant=43625870983277",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-28-inspired-by-louis-vuitton-imagination": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-28-inspired-by-louis-vuitton-imagination?variant=43629426737261",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-28-inspired-by-louis-vuitton-imagination?variant=43629426770029",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-4-inspired-by-versace-eros": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-4-inspired-by-versace-eros?variant=43625420652653",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-4-inspired-by-versace-eros?variant=43625420685421",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-i12-inspired-by-yves-saint-laurent-libre": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-i12-inspired-by-yves-saint-laurent-libre?variant=43641230196845",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-i12-inspired-by-yves-saint-laurent-libre?variant=43641230229613",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-i21-inspired-by-chanel-coco-mademoiselle": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-i21-inspired-by-chanel-coco-mademoiselle?variant=43641370148973",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-i21-inspired-by-chanel-coco-mademoiselle?variant=43641370181741",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-i9-inspired-by-parfums-de-marly-delina": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-i9-inspired-by-parfums-de-marly-delina?variant=43641202376813",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-i9-inspired-by-parfums-de-marly-delina?variant=43641202409581",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-i32-inspired-by-kilian-paris-love-don-t-be-shy": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-i32-inspired-by-kilian-paris-love-don-t-be-shy?variant=43643039187053",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-i32-inspired-by-kilian-paris-love-don-t-be-shy?variant=43643039219821",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-7-inspired-by-baccarat-rouge-540": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-7-inspired-by-baccarat-rouge-540?variant=43625541861485",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-7-inspired-by-baccarat-rouge-540?variant=43625541894253",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-58-inspired-by-tom-ford-lost-cherry": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-58-inspired-by-tom-ford-lost-cherry?variant=43636781973613",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-58-inspired-by-tom-ford-lost-cherry?variant=43636782006381",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-82-inspired-by-tom-ford-tobacco-vanille": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-82-inspired-by-tom-ford-tobacco-vanille?variant=45264912351341",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-82-inspired-by-tom-ford-tobacco-vanille?variant=45264912384109",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "scentra-no-37-inspired-by-le-labo-santal-33": [
+    {
+      "sizeMl": 50,
+      "price": 39.99,
+      "sourceUrl": "https://myscentra.com/products/no-37-inspired-by-le-labo-santal-33?variant=43630642888813",
+      "offerCheckedAt": "2026-11-17"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.99,
+      "sourceUrl": "https://myscentra.com/products/no-37-inspired-by-le-labo-santal-33?variant=43630642921581",
+      "offerCheckedAt": "2026-11-17"
+    }
+  ],
+  "alt-crystal": [
+    {
+      "sizeMl": 60,
+      "price": 49.0,
+      "sourceUrl": "https://altfragrances.com/products/inspired-by-baccarat-rouge-540?variant=31384772083782",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.0,
+      "sourceUrl": "https://altfragrances.com/products/inspired-by-baccarat-rouge-540?variant=45929238462534",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alt-executive": [
+    {
+      "sizeMl": 60,
+      "price": 49.0,
+      "sourceUrl": "https://altfragrances.com/products/alternative-to-aventus?variant=31195020132422",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 59.0,
+      "sourceUrl": "https://altfragrances.com/products/alternative-to-aventus?variant=45929238560838",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alt-reality": [
+    {
+      "sizeMl": 100,
+      "price": 69.0,
+      "sourceUrl": "https://altfragrances.com/products/reality?variant=45929625518150",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alt-cherry-smash": [
+    {
+      "sizeMl": 60,
+      "price": 49.0,
+      "sourceUrl": "https://altfragrances.com/products/inspired-by-lost-cherry?variant=31771922595910",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 69.0,
+      "sourceUrl": "https://altfragrances.com/products/inspired-by-lost-cherry?variant=45929882812486",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alt-duchess": [
+    {
+      "sizeMl": 60,
+      "price": 59.0,
+      "sourceUrl": "https://altfragrances.com/products/duchess?variant=39265772175430",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 79.0,
+      "sourceUrl": "https://altfragrances.com/products/duchess?variant=45929865281606",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alexandria-1981x": [
+    {
+      "sizeMl": 10,
+      "price": 19.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/1981x?variant=40482232008769",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 60,
+      "price": 72.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/1981x?variant=9167410724929",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 112.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/1981x?variant=39489083342913",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alexandria-sweet-smoke": [
+    {
+      "sizeMl": 10,
+      "price": 19.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/sweet-smoke?variant=52481181417842",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 60,
+      "price": 72.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/sweet-smoke?variant=43296325523",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 112.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/sweet-smoke?variant=32316047130689",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "alexandria-fructus-virginis": [
+    {
+      "sizeMl": 10,
+      "price": 19.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/fructus-virginis?variant=52480872120690",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 60,
+      "price": 72.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/fructus-virginis?variant=18088901214273",
+      "offerCheckedAt": "2026-11-18"
+    },
+    {
+      "sizeMl": 100,
+      "price": 112.99,
+      "sourceUrl": "https://alexandriafragrances.com/products/fructus-virginis?variant=32284559245377",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "oil-perfumery-aventus-impression": [
+    {
+      "sizeMl": 60,
+      "price": 69.95,
+      "sourceUrl": "https://us.oilperfumery.com/products/creed-aventus?variant=4768515424289",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "oil-perfumery-baccarat-rouge-540-impression": [
+    {
+      "sizeMl": 60,
+      "price": 84.99,
+      "sourceUrl": "https://us.oilperfumery.com/products/maison-francis-kurkdjian-baccarat-rouge-540?variant=39320138121413",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "oil-perfumery-love-dont-be-shy-impression": [
+    {
+      "sizeMl": 60,
+      "price": 84.99,
+      "sourceUrl": "https://us.oilperfumery.com/products/kilian-love-by-kilian?variant=4768388939809",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ],
+  "oil-perfumery-santal-33-impression": [
+    {
+      "sizeMl": 60,
+      "price": 84.99,
+      "sourceUrl": "https://us.oilperfumery.com/products/oil-perfumery-impression-of-le-labo-santal-33?variant=39366556123333",
+      "offerCheckedAt": "2026-11-18"
+    }
+  ]
+}

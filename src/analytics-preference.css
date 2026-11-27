@@ -1,0 +1,34 @@
+.analytics-preference {
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.login-card .analytics-preference {
+  margin-top: 0.75rem;
+  color: #594d3e;
+}
+
+.analytics-preference summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.analytics-preference p {
+  max-width: 34ch;
+  margin: 0.5rem 0;
+}
+
+.analytics-preference label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .compact-footer .analytics-preference[open] {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

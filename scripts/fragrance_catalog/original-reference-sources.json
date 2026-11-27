@@ -1,0 +1,141 @@
+[
+  {
+    "id": "absolu-aventus",
+    "house": "Creed",
+    "name": "Absolu Aventus",
+    "product_url": "https://creedboutique.com/collections/aventus",
+    "aliases": ["Absolu Aventus", "Aventus Absolu", "Creed Aventus Absolu", "Aventus Absolu by Creed"]
+  },
+  {
+    "id": "aventus-cologne",
+    "house": "Creed",
+    "name": "Aventus Cologne",
+    "product_url": "https://creedboutique.com/collections/aventus",
+    "aliases": ["Aventus Cologne"]
+  },
+  {
+    "id": "aventus-for-her",
+    "house": "Creed",
+    "name": "Aventus For Her",
+    "product_url": "https://creedboutique.com/collections/aventus",
+    "aliases": ["Aventus For Her"]
+  },
+  {
+    "id": "love-in-white",
+    "house": "Creed",
+    "name": "Love In White",
+    "product_url": "https://creedboutique.com/pages/fragrance-finder",
+    "aliases": ["Love In White"]
+  },
+  {
+    "id": "afternoon-swim",
+    "house": "Louis Vuitton",
+    "name": "Afternoon Swim",
+    "product_url": "https://us.louisvuitton.com/eng-us/products/afternoon-swim-nvprod7330060v/LP0484",
+    "aliases": ["Afternoon Swim"]
+  },
+  {
+    "id": "pacific-chill",
+    "house": "Louis Vuitton",
+    "name": "Pacific Chill",
+    "product_url": "https://us.louisvuitton.com/eng-us/stories/pacific-chill",
+    "aliases": ["Pacific Chill"]
+  },
+  {
+    "id": "sauvage-edt",
+    "house": "Dior",
+    "name": "Sauvage",
+    "concentration": "Eau de Toilette",
+    "edition_required": true,
+    "product_url": "https://www.dior.com/en_us/beauty/fragrance/sauvage-10-years.html",
+    "aliases": ["Sauvage EDT", "Sauvage Eau de Toilette"]
+  },
+  {
+    "id": "sauvage-parfum",
+    "house": "Dior",
+    "name": "Sauvage",
+    "concentration": "Parfum",
+    "edition_required": true,
+    "product_url": "https://www.dior.com/en_us/beauty/fragrance/sauvage-10-years.html",
+    "aliases": ["Sauvage Parfum"]
+  },
+  {
+    "id": "sauvage-elixir",
+    "house": "Dior",
+    "name": "Sauvage Elixir",
+    "product_url": "https://www.dior.com/en_us/beauty/fragrance/sauvage-10-years.html",
+    "aliases": ["Sauvage Elixir", "Sauvage Elixer", "Dior Sauvage Elixer"]
+  },
+  {
+    "id": "sauvage-eau-forte",
+    "house": "Dior",
+    "name": "Sauvage Eau Forte",
+    "product_url": "https://www.dior.com/en_us/beauty/fragrance/sauvage-10-years.html",
+    "aliases": ["Sauvage Eau Forte"]
+  },
+  {
+    "id": "oud-satin-mood-edp",
+    "house": "Maison Francis Kurkdjian",
+    "name": "Oud Satin Mood",
+    "concentration": "Eau de Parfum",
+    "edition_required": true,
+    "product_url": "https://www.franciskurkdjian.com/eu-en/oud-satin-mood-collection/landing-Oudsatinmood.html",
+    "aliases": ["Oud Satin Mood EDP", "Oud Satin Mood Eau de Parfum"]
+  },
+  {
+    "id": "oud-satin-mood-extrait",
+    "house": "Maison Francis Kurkdjian",
+    "name": "Oud Satin Mood",
+    "concentration": "Extrait de Parfum",
+    "edition_required": true,
+    "product_url": "https://www.franciskurkdjian.com/eu-en/oud-satin-mood-collection/landing-Oudsatinmood.html",
+    "aliases": ["Oud Satin Mood Extrait", "Oud Satin Mood Extrait de Parfum"]
+  },
+  {
+    "id": "baccarat-rouge-540-extrait",
+    "house": "Maison Francis Kurkdjian",
+    "name": "Baccarat Rouge 540",
+    "concentration": "Extrait de Parfum",
+    "edition_required": true,
+    "product_url": "https://www.franciskurkdjian.com/oud-collection/landing-CollectionOud.html",
+    "aliases": ["Baccarat Rouge 540 Extrait", "Baccarat Rouge 540 Extrait de Parfum", "BR540 Extrait"]
+  },
+  {
+    "id": "grand-soir",
+    "house": "Maison Francis Kurkdjian",
+    "name": "Grand Soir",
+    "product_url": "https://www.franciskurkdjian.com/int-en/gift-selection/PDLP04.html",
+    "aliases": ["Grand Soir"]
+  },
+  {
+    "id": "mfk-724",
+    "house": "Maison Francis Kurkdjian",
+    "name": "724",
+    "concentration": "Eau de Parfum",
+    "product_url": "https://www.franciskurkdjian.com/eu-en/724-eau-de-parfum-collection/landing-724.html",
+    "aliases": ["Maison Francis Kurkdjian 724", "724 by Maison Francis Kurkdjian", "724 Maison Francis Kurkdjian", "MFK 724", "724 MK"]
+  },
+  {
+    "id": "acqua-di-parma-oud-edp",
+    "house": "Acqua di Parma",
+    "name": "Oud",
+    "concentration": "Eau de Parfum",
+    "product_url": "https://www.acquadiparma.com/fr/fr/oud/OUDEDPSPRAY.html",
+    "aliases": ["Acqua di Parma Oud Eau de Parfum", "Acqua di Parma Oud EDP"]
+  },
+  {
+    "id": "erba-pura",
+    "house": "Xerjoff",
+    "name": "Erba Pura",
+    "concentration": "Eau de Parfum",
+    "product_url": "https://www.xerjoff.com/products/erba-pura-eau-de-parfum",
+    "aliases": ["Erba Pura", "Xerjoff Erba Pura", "Erba Pura by Xerjoff"]
+  },
+  {
+    "id": "black-phantom",
+    "house": "Kilian",
+    "name": "Black Phantom",
+    "product_url": "https://www.bykilian.com/black-phantom-iconic-kilian-fragrance",
+    "aliases": ["Black Phantom", "Black Phantom Memento Mori", "Black Phantom Memento Mori by Kilian"]
+  }
+]

@@ -1,0 +1,564 @@
+[
+  {
+    "brand_id": "armaf",
+    "company": "Armaf",
+    "product_name": "Club de Nuit Intense Man Eau de Parfum",
+    "product_url": "https://armaf.com/products/club-de-nuit-intense-for-man",
+    "inspired_by": "Creed Aventus",
+    "mapping_source_url": "https://www.reddit.com/r/fragrance/comments/tr2oi4",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Reviewer compares the Eau de Parfum and other versions against Aventus as alternatives; resemblance is an opinion, not a brand claim.",
+    "notes": "Official product page identifies Eau de Parfum. Do not conflate the EDT, pure parfum, extrait, or limited edition.",
+    "fragrance_notes": {
+      "top": [
+        "Apple",
+        "Bergamot",
+        "Blackcurrant",
+        "Pineapple",
+        "Lemon"
+      ],
+      "heart": [
+        "Rose",
+        "Birch",
+        "Jasmine"
+      ],
+      "base": [
+        "Musk",
+        "Ambergris",
+        "Patchouli",
+        "Vanilla"
+      ]
+    },
+    "notes_source_url": "https://armaf.com/products/club-de-nuit-intense-for-man",
+    "image_url": "https://armaf.com/cdn/shop/files/Q-106DCLUBDENUITINTENSE_M_FIF_900x_f04752b1-087d-4206-8985-e13e96c5896d.webp?v=1762289750&width=900",
+    "image_source_url": "https://armaf.com/products/club-de-nuit-intense-for-man",
+    "checked_at": "2026-11-18T16:31:39.210405+00:00",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "afnan",
+    "company": "Afnan",
+    "product_name": "9 PM",
+    "product_url": "https://us.afnan.com/products/9-pm",
+    "inspired_by": "Jean Paul Gaultier Ultra Male",
+    "mapping_source_url": "https://www.fragrantica.com/fragram/fp/328994",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Reviewer explicitly calls 9PM a dupe of JPG Ultra Male.",
+    "notes": "Afnan executive separately said others reported the similarity and denied having tried Ultra Male: https://beta.fragrantica.com/news/BWME-2022-Interview-with-Imran-Fazlani-of-Afnan-Perfumes-17331.html Official 9 PM Pour Homme EDP US listing corresponds by name and gender to cited 9PM comparison, not 9 PM Rebel, Elixir or Pour Femme; cross-locale formulation equivalence is not established.",
+    "fragrance_notes": {
+      "top": [
+        "Bergamot",
+        "Lavandin",
+        "Cinnamon",
+        "Apple"
+      ],
+      "heart": [
+        "Muguet",
+        "Orange blossom"
+      ],
+      "base": [
+        "Patchouli",
+        "Amber",
+        "Vanilla",
+        "Tonka bean"
+      ]
+    },
+    "notes_source_url": "https://us.afnan.com/products/9-pm",
+    "image_url": "https://us.afnan.com/cdn/shop/files/9PM-Product-01_ac1d61da-68bc-4cf8-8086-8cdc3accfbdf.jpg?v=1775552887&width=1080",
+    "image_source_url": "https://us.afnan.com/products/9-pm",
+    "checked_at": "2026-11-18T16:31:39.444280+00:00",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "lattafa",
+    "company": "Lattafa",
+    "product_name": "Asad",
+    "product_url": "https://www.lattafa-usa.com/products/asad",
+    "inspired_by": "Dior Sauvage Elixir",
+    "mapping_source_url": "https://www.fragrantica.com/perfume/Lattafa-Perfumes/Asad-72821.html",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Reviewers explicitly compare Asad with Dior Sauvage Elixir, describing differences as well as resemblance.",
+    "fragrance_notes": {
+      "top": [
+        "Black pepper",
+        "Pineapple",
+        "Tobacco"
+      ],
+      "heart": [
+        "Coffee",
+        "Iris",
+        "Patchouli"
+      ],
+      "base": [
+        "Amber",
+        "Vanilla",
+        "Dry woods",
+        "Benzoin",
+        "Labdanum"
+      ]
+    },
+    "notes_source_url": "https://www.lattafa-usa.com/products/asad",
+    "checked_at": "2026-11-18T17:56:03.671843+00:00",
+    "image_url": "https://www.lattafa-usa.com/cdn/shop/files/Asad-1_ceed76c7-7a80-46b3-b372-68cc309137f4.png?v=1747421311",
+    "image_source_url": "https://www.lattafa-usa.com/products/asad",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "lattafa",
+    "company": "Lattafa",
+    "product_name": "Eclaire",
+    "product_url": "https://www.lattafa-usa.com/products/eclaire",
+    "inspired_by": "Giardini di Toscana Bianco Latte",
+    "mapping_source_url": "https://whatscent.app/magazine/lattafa-eclaire-review-similar",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Review explicitly identifies Eclaire as a budget fragrance commonly compared with Bianco Latte.",
+    "notes": "The official US Lattafa product page supports the bottle image and note tiers. The Bianco Latte comparison is subjective.",
+    "fragrance_notes": {
+      "top": [
+        "Caramel",
+        "Milk",
+        "Sugar"
+      ],
+      "heart": [
+        "White flowers",
+        "Honey"
+      ],
+      "base": [
+        "Vanilla",
+        "Praline",
+        "Musk"
+      ]
+    },
+    "notes_source_url": "https://www.lattafa-usa.com/products/eclaire",
+    "image_url": "https://www.lattafa-usa.com/cdn/shop/files/Eclaire-1_5803282e-ea5b-4de5-99a5-7d06f5cbae33.png?v=1747415649",
+    "image_source_url": "https://www.lattafa-usa.com/products/eclaire",
+    "checked_at": "2026-11-18T17:56:03.753646+00:00",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "lattafa",
+    "company": "Lattafa",
+    "product_name": "Badee Al Oud – Oud for Glory",
+    "product_url": "https://www.lattafa-usa.com/products/badee-al-oud-glory",
+    "inspired_by": "Initio Oud for Greatness",
+    "mapping_source_url": "https://khaleejscents.co.uk/lattafa-badee-al-oud-oud-for-glory-100ml/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Retailer identifies the Oud for Greatness comparison as community-reported, not an official Lattafa claim.",
+    "notes": "The official US product page lists these tiers consistently. Comparison remains third-party reported.",
+    "checked_at": "2026-11-18T17:56:03.753596+00:00",
+    "product_source_type": "brand_store",
+    "notes_source_url": "https://www.lattafa-usa.com/products/badee-al-oud-glory",
+    "image_url": "https://www.lattafa-usa.com/cdn/shop/files/1_5a4baf04-76ee-43c9-9751-4ac43d7aba74.png?v=1747556003",
+    "image_source_url": "https://www.lattafa-usa.com/products/badee-al-oud-glory",
+    "fragrance_notes": {
+      "top": [
+        "Saffron",
+        "Nutmeg",
+        "Lavender"
+      ],
+      "heart": [
+        "Agarwood",
+        "Patchouli"
+      ],
+      "base": [
+        "Agarwood",
+        "Patchouli",
+        "Musk"
+      ]
+    }
+  },
+  {
+    "brand_id": "paris-corner",
+    "company": "Paris Corner",
+    "product_name": "Vibrant Vetiver Delight Emir",
+    "product_url": "https://www.pariscornerperfumes.com/products/vibrant-vetiver-delight-emir-1",
+    "inspired_by": "Byredo Bal d'Afrique",
+    "mapping_source_url": "https://www.reddit.com/r/FemFragLab/comments/1b6bfmu",
+    "mapping_type": "reported",
+    "inspiration_evidence": "A reviewer who owns both compares Vibrant Vetiver Delight with Bal d'Afrique and describes the differences.",
+    "fragrance_notes": {
+      "top": [
+        "Amalfi lemon",
+        "Tagetes",
+        "Black currant",
+        "Bergamot",
+        "African orange flower"
+      ],
+      "heart": [
+        "Violet",
+        "Cyclamen",
+        "Jasmine"
+      ],
+      "base": [
+        "Vetiver",
+        "Amber",
+        "Musk",
+        "Virginia cedar"
+      ]
+    },
+    "notes_source_url": "https://www.pariscornerperfumes.com/products/vibrant-vetiver-delight-emir-1",
+    "image_url": "https://ae.pariscorner.com/cdn/shop/files/30-vibrant-vetiver-delight.jpg?v=1790162798&width=1200",
+    "image_source_url": "https://ae.pariscorner.com/products/vibrant-vetiver-delight-100ml",
+    "notes": "The bottle image URL comes from the product page.",
+    "checked_at": "2026-11-18T16:31:39.209900+00:00",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "al-haramain",
+    "company": "Al Haramain",
+    "product_name": "Amber Oud Gold Edition Eau de Parfum",
+    "product_url": "https://shop.alharamainperfumes.com/uae/amber-oud-gold-edition-120-ml.html",
+    "inspired_by": "Xerjoff Erba Pura Eau de Parfum",
+    "mapping_source_url": "https://perfumeview.com/en/blog/erba-pura-vs-bharara-king-vs-amber-oud-gold",
+    "mapping_type": "reported",
+    "inspiration_evidence": "The comparison reports testing Erba Pura alongside Amber Oud Gold Edition and specifies the eau de parfum.",
+    "notes": "Do not conflate Gold Edition with Gold Edition Extreme or Gold Lux.",
+    "fragrance_notes": {
+      "top": [
+        "Bergamot",
+        "Green notes"
+      ],
+      "heart": [
+        "Amber",
+        "Melon",
+        "Gourmand"
+      ],
+      "base": [
+        "Woody notes",
+        "Vanilla",
+        "Musk"
+      ]
+    },
+    "notes_source_url": "https://shop.alharamainperfumes.com/uae/amber-oud-gold-edition-120-ml.html",
+    "checked_at": "2026-11-18T16:31:39.497226+00:00",
+    "image_url": "https://shop.alharamainperfumes.com/media/catalog/product/cache/7836f2f2fc7ebf447684856e0d3cb600/a/h/ahp1049_amber_oud_120ml_picture-02_1_.jpg",
+    "product_source_type": "brand_store"
+  },
+  {
+    "brand_id": "fragrance-world",
+    "company": "Fragrance World",
+    "product_name": "Barakkat Rouge 540 Eau de Parfum 100 ml",
+    "product_url": "https://scentlimited.co.uk/product/barakkat-rouge-540-by-fragrance-world-100ml-eau-de-parfum/",
+    "product_source_type": "retailer",
+    "inspired_by": "Maison Francis Kurkdjian Baccarat Rouge 540 Eau de Parfum",
+    "mapping_source_url": "https://scentlimited.co.uk/product/barakkat-rouge-540-by-fragrance-world-100ml-eau-de-parfum/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Scent Limited explicitly compares the 100 ml Barakkat EDP with Baccarat Rouge 540 Eau de Parfum.",
+    "fragrance_notes": {
+      "top": [
+        "Saffron",
+        "Jasmine"
+      ],
+      "heart": [
+        "Amberwood",
+        "Ambergris"
+      ],
+      "base": [
+        "Fir resin",
+        "Cedar"
+      ]
+    },
+    "notes_source_url": "https://scentlimited.co.uk/product/barakkat-rouge-540-by-fragrance-world-100ml-eau-de-parfum/",
+    "notes": "Retailer comparison and retailer-stated notes. The exact page distinguishes the separate Extrait versions.",
+    "checked_at": "2026-11-18T17:56:06.106773+00:00",
+    "image_url": "https://scentlimited.co.uk/wp-content/uploads/2026/10/norm-14763.jpg",
+    "image_source_url": "https://scentlimited.co.uk/product/barakkat-rouge-540-by-fragrance-world-100ml-eau-de-parfum/"
+  },
+  {
+    "brand_id": "maison-alhambra",
+    "company": "Maison Alhambra",
+    "product_name": "Tobacco Touch Eau de Parfum 80 ml",
+    "product_url": "https://parfumshop.ma/boutique/tobacco-touch-maison-alhambra/",
+    "product_source_type": "retailer",
+    "inspired_by": "Tom Ford Tobacco Vanille",
+    "mapping_source_url": "https://parfumshop.ma/boutique/tobacco-touch-maison-alhambra/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Retailer explicitly identifies Tobacco Touch as similar to Tom Ford Tobacco Vanille.",
+    "fragrance_notes": {
+      "top": [
+        "Tobacco",
+        "Spices"
+      ],
+      "heart": [
+        "Tobacco",
+        "Vanilla",
+        "Tonka bean",
+        "Cacao"
+      ],
+      "base": [
+        "Dried fruits",
+        "Woody notes"
+      ]
+    },
+    "notes_source_url": "https://parfumshop.ma/boutique/tobacco-touch-maison-alhambra/",
+    "image_url": "https://parfumshop.ma/wp-content/uploads/2024/04/tobacco-touch-maison-alhambra-au-maroc.webp",
+    "notes": "Exact seller product image URL is from retailer; image fetch was not independently verified. Retailer authorization is not independently established.",
+    "checked_at": "2026-11-18T16:31:39.321473+00:00"
+  },
+  {
+    "brand_id": "rasasi",
+    "company": "Rasasi",
+    "product_name": "Hawas for Him Eau de Parfum 100 ml",
+    "product_url": "https://andalusperfume.ma/produit/hawas-for-him/",
+    "product_source_type": "retailer",
+    "inspired_by": "Paco Rabanne Invictus Aqua",
+    "mapping_source_url": "https://andalusperfume.ma/produit/hawas-for-him/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Retailer explicitly compares Rasasi Hawas for Him with Invictus Aqua.",
+    "fragrance_notes": {
+      "top": [
+        "Apple",
+        "Bergamot",
+        "Lemon",
+        "Cinnamon"
+      ],
+      "heart": [
+        "Aquatic notes",
+        "Plum",
+        "Orange blossom",
+        "Cardamom"
+      ],
+      "base": [
+        "Ambergris",
+        "Musk",
+        "Patchouli",
+        "Driftwood"
+      ]
+    },
+    "notes_source_url": "https://andalusperfume.ma/produit/hawas-for-him/",
+    "notes": "Treat as a reported scent similarity; evidence does not establish actual inspiration or which Invictus Aqua edition. Retailer authorization is not independently established.",
+    "checked_at": "2026-11-18T16:31:39.848054+00:00",
+    "image_url": "https://andalusperfume.ma/wp-content/uploads/2025/09/HAWAS-For-Him.jpg"
+  },
+  {
+    "brand_id": "khadlaj",
+    "company": "Khadlaj Perfumes",
+    "product_name": "Shiyaaka For Men Eau de Parfum 100 ml",
+    "product_url": "https://my.khadlaj-perfumes.com/products/shiyaaka-for-men-spray-shop-online-best-price-in-dubai-uae",
+    "product_source_type": "brand_store",
+    "inspired_by": "Amouage Reflection Man",
+    "mapping_source_url": "https://khaleejscents.co.uk/khadlaj-shiyaaka-guide/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Retailer describes reviewers comparing Shiyaaka Silver/For Men with Reflection Man, while noting conflicting opinions about similarity.",
+    "image_url": "https://my.khadlaj-perfumes.com/cdn/shop/files/SHIYAAKA_FOR_MEN_100ML_EDP_SPRAY_-_Khadlaj_Perfumes-1965957.jpg?v=1775640380",
+    "notes": "Official product text calls it Shiyaaka Silver but supplies conflicting note pyramids across sections, so notes are omitted.",
+    "checked_at": "2026-11-18T16:31:40.668236+00:00"
+  },
+  {
+    "brand_id": "zara",
+    "company": "Zara",
+    "product_name": "Red Zara Temptation Eau de Parfum 80 ml",
+    "product_url": "https://www.zara.com/us/en/red-zara-temptation-edp-80ml--2-71-fl--oz---p20110972.html",
+    "product_source_type": "brand_store",
+    "inspired_by": "Maison Francis Kurkdjian Baccarat Rouge 540",
+    "mapping_source_url": "https://www.whowhatwear.com/beauty/fragrance/zara-perfume",
+    "mapping_type": "reported",
+    "inspiration_evidence": "The fragrance editor expressly compares Red Zara Temptation with Baccarat Rouge 540.",
+    "fragrance_notes": {
+      "top": [
+        "Bitter orange",
+        "Saffron"
+      ],
+      "heart": [
+        "Praline",
+        "Jasmine"
+      ],
+      "base": [
+        "Amber",
+        "Woody notes",
+        "Musk"
+      ]
+    },
+    "notes_source_url": "https://www.zara.com/us/en/red-zara-temptation-edp-80ml--2-71-fl--oz---p20110972.html",
+    "image_url": "https://static.zara.net/assets/public/b344/72da/dea648158e2d/c6c28cc43da5/20110972999-000-e20/20110972999-000-e20.jpg?f=auto&ts=1781509486401&w=560",
+    "notes": "US 80 ml Red Zara Temptation Eau de Parfum, product code 20110972. The cited comparison applies to this listing, excluding separate Elixir and Vanille variations.",
+    "checked_at": "2026-11-18"
+  },
+  {
+    "brand_id": "fragrance-world",
+    "company": "Fragrance World",
+    "product_name": "Barakkat Gentle Gold Eau de Parfum 100 ml",
+    "product_url": "https://www.misteroud.com/products/fragrance-world-barakkat-gentle-gold-eau-de-parfum-100ml",
+    "product_source_type": "retailer",
+    "inspired_by": "Maison Francis Kurkdjian Gentle Fluidity Gold",
+    "mapping_source_url": "https://www.misteroud.com/products/fragrance-world-barakkat-gentle-gold-eau-de-parfum-100ml",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Mister Oud explicitly names Gentle Fluidity Gold by MFK.",
+    "notes": "Mister Oud supplies an untiered note list and a comparison. Its page listed the 100 ml EDP as sold out at review.",
+    "checked_at": "2026-11-18T17:56:03.237166+00:00",
+    "notes_source_url": "https://www.misteroud.com/products/fragrance-world-barakkat-gentle-gold-eau-de-parfum-100ml",
+    "image_url": "https://www.misteroud.com/cdn/shop/files/Barakkat-GentleGold001.jpg?v=1713326287",
+    "image_source_url": "https://www.misteroud.com/products/fragrance-world-barakkat-gentle-gold-eau-de-parfum-100ml",
+    "fragrance_notes": {
+      "unranked": [
+        "Juniper berries",
+        "Nutmeg",
+        "Coriander",
+        "Musk",
+        "Ambery woods",
+        "Vanilla"
+      ]
+    }
+  },
+  {
+    "brand_id": "fragrance-world",
+    "company": "Fragrance World",
+    "product_name": "Barakkat Satin Oud Eau de Parfum 100 ml",
+    "product_url": "https://bmhperfume.com/product/barakkat-satin-oud/",
+    "product_source_type": "retailer",
+    "inspired_by": "Maison Francis Kurkdjian Oud Satin Mood",
+    "mapping_source_url": "https://bmhperfume.com/product/barakkat-satin-oud/",
+    "mapping_type": "reported",
+    "inspiration_evidence": "BMH Perfume compares Fragrance World Barakkat Satin Oud with MFK Oud Satin Mood.",
+    "fragrance_notes": {
+      "unranked": [
+        "Violet",
+        "Bulgarian rose",
+        "Turkish rose",
+        "Oud",
+        "Vanilla",
+        "Benzoin"
+      ]
+    },
+    "notes_source_url": "https://bmhperfume.com/product/barakkat-satin-oud/",
+    "notes": "The note list retains shared notes from the retailer and previously indexed brand catalog. Note placement varies by source.",
+    "checked_at": "2026-11-18T17:56:04.326582+00:00",
+    "image_url": "https://bmhperfume.com/wp-content/uploads/2026/01/WhatsApp-Image-2026-01-15-at-4.45.33-PM-2.jpeg",
+    "image_source_url": "https://bmhperfume.com/product/barakkat-satin-oud/"
+  },
+  {
+    "brand_id": "french-avenue",
+    "company": "French Avenue",
+    "product_name": "Liquid Brun Eau de Parfum 100 ml",
+    "product_url": "https://royaloudboutique.com/en/products/liquid-brun-eau-de-parfum-100ml",
+    "product_source_type": "retailer",
+    "inspired_by": "Parfums de Marly Althaïr",
+    "mapping_source_url": "https://elyseaperfumes.com/products/liquid-brun-french-avenue?variant=54084386291925",
+    "mapping_type": "reported",
+    "inspiration_evidence": "ELYSEA retailer copy explicitly says “Inspired by : ALTHAÏR by PARFUMS DE MARLY”; Royal Oud separately describes Liquid Brun as inspired by Althair.",
+    "fragrance_notes": {
+      "top": [
+        "Bergamot",
+        "Cardamom",
+        "Orange blossom"
+      ],
+      "heart": [
+        "Bourbon vanilla",
+        "Cinnamon",
+        "Elemi resin"
+      ],
+      "base": [
+        "Praline",
+        "Ambroxan",
+        "Guaiac wood",
+        "Musk"
+      ]
+    },
+    "notes_source_url": "https://royaloudboutique.com/en/products/liquid-brun-eau-de-parfum-100ml",
+    "notes": "Comparison is from retailer copy. The photo comes from the listing’s alternate product gallery image.",
+    "checked_at": "2026-11-18T16:31:40.910677+00:00",
+    "image_url": "https://royaloudboutique.com/cdn/shop/files/FBLiquidebrun1080-1616V3_png.webp?v=1764178084&width=1024",
+    "image_source_url": "https://royaloudboutique.com/en/products/liquid-brun-eau-de-parfum-100ml"
+  },
+  {
+    "brand_id": "rayhaan",
+    "company": "Rayhaan",
+    "product_name": "Imperia Eau de Parfum 100 ml",
+    "product_url": "https://imperian.co.uk/products/imperia-perfume-100ml-edp-rayhaan",
+    "product_source_type": "retailer",
+    "inspired_by": "Creed Aventus",
+    "mapping_source_url": "https://imperian.co.uk/products/imperia-perfume-100ml-edp-rayhaan",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Imperian retailer product copy explicitly states “Inspired by Creed Aventus”.",
+    "fragrance_notes": {
+      "top": [
+        "Italian bergamot",
+        "Apple",
+        "Mint",
+        "Philippine elemi"
+      ],
+      "heart": [
+        "Jasmine",
+        "Rose",
+        "Indonesian patchouli",
+        "Sandalwood"
+      ],
+      "base": [
+        "Oakmoss",
+        "Musk",
+        "Amber",
+        "Virginia cedar"
+      ]
+    },
+    "notes_source_url": "https://imperian.co.uk/products/imperia-perfume-100ml-edp-rayhaan",
+    "image_url": "https://imperian.co.uk/cdn/shop/files/imperia-perfume-100ml-edp-rayhaan.jpg?v=1782874562&width=1946",
+    "image_source_url": "https://imperian.co.uk/products/imperia-perfume-100ml-edp-rayhaan",
+    "notes": "Seller authorization unverified; retailer-reported comparison, not a brand declaration.",
+    "checked_at": "2026-11-18T16:31:40.741256+00:00"
+  },
+  {
+    "brand_id": "zimaya",
+    "company": "Zimaya",
+    "product_name": "Sharaf Blend Extrait de Parfum 100 ml",
+    "product_url": "https://www.diskont.ba/products/sharaf-blend-by-zimaya",
+    "product_source_type": "retailer",
+    "inspired_by": "Kilian Angels' Share",
+    "mapping_source_url": "https://www.diskont.ba/products/sharaf-blend-by-zimaya",
+    "mapping_type": "reported",
+    "inspiration_evidence": "Diskont retailer product copy says “Inspirisan sa Angel Share Kilian” and identifies Angels’ Share style.",
+    "fragrance_notes": {
+      "top": [
+        "Date",
+        "Nutmeg",
+        "Saffron"
+      ],
+      "heart": [
+        "Vanilla",
+        "Praline",
+        "Tuberose"
+      ],
+      "base": [
+        "Tonka bean",
+        "Amberwood",
+        "Benzoin",
+        "Musk"
+      ]
+    },
+    "notes_source_url": "https://www.diskont.ba/products/sharaf-blend-by-zimaya",
+    "notes": "Comparison is from the retailer. The image is the primary product-gallery photo.",
+    "checked_at": "2026-11-18T16:31:41.155202+00:00",
+    "image_url": "https://www.diskont.ba/uploads/products/d98c01d9-a6f0-4e6e-a7ab-7d8880e5a1d9/8e55d7ee-6588-474f-86db-c92f73c952a1-md.webp",
+    "image_source_url": "https://www.diskont.ba/products/sharaf-blend-by-zimaya"
+  },
+  {
+    "brand_id": "swiss-arabian",
+    "company": "Swiss Arabian",
+    "product_name": "Shaghaf Oud Tonka 75 ml",
+    "product_url": "https://swissarabian.com/products/shaghaf-oud-tonka?lang=en",
+    "product_source_type": "brand_store",
+    "inspired_by": "BDK Parfums Velvet Tonka Eau de Parfum",
+    "mapping_source_url": "https://pds-shop.de/blogs/info/shaghaf-oud-tonka-vs-velvet-tonka-comparatif",
+    "mapping_type": "reported",
+    "inspiration_evidence": "PDS Shop compares Swiss Arabian Shaghaf Oud Tonka directly with BDK Velvet Tonka, describes them as close, and says it is a distinct creation rather than an identical clone.",
+    "fragrance_notes": {
+      "top": [
+        "Almond"
+      ],
+      "heart": [
+        "Cinnamon bark",
+        "Tunisian orange flower",
+        "Turkish rose"
+      ],
+      "base": [
+        "Tonka",
+        "Vanilla",
+        "Amberwood"
+      ]
+    },
+    "notes_source_url": "https://swissarabian.com/products/shaghaf-oud-tonka?lang=en",
+    "notes": "Reported resemblance is not proof of declared inspiration.",
+    "checked_at": "2026-11-18",
+    "image_url": "https://swissarabian.com/cdn/shop/files/Oud-Tonka_1200x1200.webp?v=1782985604",
+    "image_source_url": "https://swissarabian.com/products/shaghaf-oud-tonka?lang=en"
+  }
+]

@@ -1,0 +1,282 @@
+[
+  {
+    "id": "aventus",
+    "name": "Aventus",
+    "house": "Creed",
+    "concentration": "Eau de Parfum",
+    "family": "Fruity woods",
+    "notes": [
+      "Bergamot",
+      "Pineapple accord",
+      "Birch",
+      "Patchouli",
+      "Musk"
+    ],
+    "gender": "Men",
+    "description": "Bright bergamot and pineapple meet smoky birch, with patchouli and musk underneath.",
+    "sourceUrl": "https://creedboutique.com/products/aventus",
+    "image": "https://creedboutique.com/cdn/shop/files/Aventus_100ml_Mobile_1_0e7694fb-2806-484a-83ca-197c61011d63.jpg?v=1788963460",
+    "accent": "#676B60"
+  },
+  {
+    "id": "bleu-de-chanel",
+    "name": "Bleu de Chanel",
+    "house": "Chanel",
+    "concentration": "Eau de Parfum",
+    "family": "Aromatic woods",
+    "notes": [
+      "Cedar",
+      "Sandalwood",
+      "Amber notes",
+      "Musk"
+    ],
+    "gender": "Men",
+    "description": "An aromatic woody composition built around cedar and sandalwood, with ambery and musky facets.",
+    "sourceUrl": "https://www.chanel.com/us/fragrance/p/107360/bleu-de-chanel-eau-de-parfum-spray/",
+    "image": "https://n.nordstrommedia.com/it/f4872206-d31f-4a4e-90cc-f5353e61684a.jpeg?crop=pad&h=1170&w=780",
+    "accent": "#334958"
+  },
+  {
+    "id": "sauvage",
+    "name": "Sauvage",
+    "house": "Dior",
+    "concentration": "Eau de Parfum",
+    "family": "Fresh amber",
+    "notes": [
+      "Bergamot",
+      "Vanilla",
+      "Patchouli"
+    ],
+    "gender": "Men",
+    "description": "Zesty bergamot leads into woody patchouli and a warm, subtly smoky vanilla base.",
+    "sourceUrl": "https://www.dior.com/en_us/beauty/products/sauvage-eau-de-parfum-Y0785220.html",
+    "image": "https://www.dior.com/on/demandware.static/-/Sites-master_dior/default/dwb2cb1143/Y0785220/Y0785220_C099600180_E01_GHC.jpg",
+    "accent": "#424A60"
+  },
+  {
+    "id": "imagination",
+    "name": "Imagination",
+    "house": "Louis Vuitton",
+    "concentration": "Eau de Parfum",
+    "family": "Citrus tea",
+    "notes": [
+      "Bergamot",
+      "Black tea",
+      "Ambrox"
+    ],
+    "gender": "Men",
+    "description": "Citrus and black tea contrast with an ambery Ambrox accord in a refillable fragrance.",
+    "sourceUrl": "https://us.louisvuitton.com/eng-us/products/Imagination-nvprod7340011v/LP0476",
+    "image": "https://us.louisvuitton.com/images/is/image/lv/1/PP_VP_L/louis-vuitton-imagination--LP0476_PM2_Front%20view.jpg",
+    "accent": "#8BAEAA"
+  },
+  {
+    "id": "eros",
+    "name": "Eros",
+    "house": "Versace",
+    "concentration": "Eau de Toilette",
+    "family": "Fresh aromatic",
+    "notes": [
+      "Mint",
+      "Lemon",
+      "Apple",
+      "Geranium",
+      "Cedar",
+      "Vanilla"
+    ],
+    "gender": "Men",
+    "description": "Mint, citrus and apple bring freshness to a woody composition with geranium and vanilla.",
+    "sourceUrl": "https://www.versace.com/us/en/men/accessories/fragrances-body-care/eros/eros-edt-100-ml-blue/R740010-R100MLS_RNUL.html",
+    "image": "https://n.nordstrommedia.com/it/09d88c66-ac3d-4ad8-9c99-6919762d3bba.jpeg?crop=pad&h=1170&w=780",
+    "accent": "#377F83"
+  },
+  {
+    "id": "black-opium",
+    "name": "Black Opium",
+    "house": "Yves Saint Laurent",
+    "concentration": "Eau de Parfum",
+    "family": "Coffee gourmand",
+    "notes": [
+      "Coffee",
+      "White flowers",
+      "Vanilla"
+    ],
+    "gender": "Women",
+    "description": "A warm fragrance that pairs a coffee accord with white flowers and vanilla.",
+    "sourceUrl": "https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html",
+    "image": "https://www.yslbeautyus.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dwf7216072/Black%20Opium%20Packshots/BO%20EDP/3365440787971.webp?q=85&sfrm=jpg&sh=320&sm=cut&sw=320",
+    "accent": "#6F5564"
+  },
+  {
+    "id": "libre",
+    "name": "Libre",
+    "house": "Yves Saint Laurent",
+    "concentration": "Eau de Parfum",
+    "family": "Floral amber",
+    "notes": [
+      "Lavender",
+      "Orange blossom",
+      "Musk accord",
+      "Vanilla"
+    ],
+    "gender": "Women",
+    "description": "French lavender and Moroccan orange blossom are rounded by musk and warm vanilla.",
+    "sourceUrl": "https://www.yslbeautyus.com/fragrance/womens-fragrances/libre/libre-eau-de-parfum/109YSL.html",
+    "image": "https://www.yslbeautyus.com/dw/image/v2/AANG_PRD/on/demandware.static/-/Sites-ysl-master-catalog/default/dw3cedbd53/Images2019/Libre%20Eau%20De%20Parfum/90mL/3614272648425.webp?q=85&sfrm=jpg&sh=320&sm=cut&sw=320",
+    "accent": "#AD956A"
+  },
+  {
+    "id": "coco-mademoiselle",
+    "name": "Coco Mademoiselle",
+    "house": "Chanel",
+    "concentration": "Eau de Parfum",
+    "family": "Floral chypre",
+    "notes": [
+      "Orange",
+      "Jasmine",
+      "May rose",
+      "Patchouli",
+      "Vetiver"
+    ],
+    "gender": "Women",
+    "description": "Orange opens into jasmine and May rose, followed by patchouli and vetiver.",
+    "sourceUrl": "https://www.chanel.com/us/fragrance/p/116420/coco-mademoiselle-eau-de-parfum-spray/",
+    "image": "https://n.nordstrommedia.com/it/3c29a186-5647-4a17-81c8-c5a9805d4e4b.jpeg?crop=pad&h=1170&w=780",
+    "accent": "#D1AAA0"
+  },
+  {
+    "id": "delina",
+    "name": "Delina",
+    "house": "Parfums de Marly",
+    "concentration": "Eau de Parfum",
+    "family": "Fruity floral",
+    "notes": [
+      "Lychee",
+      "Rhubarb",
+      "Damascena rose",
+      "Cashmeran",
+      "Musk"
+    ],
+    "gender": "Women",
+    "description": "Lychee and rhubarb brighten a Damascena rose heart, with cashmeran and soft musks in the base.",
+    "sourceUrl": "https://us.parfums-de-marly.com/products/delina",
+    "image": "https://us.parfums-de-marly.com/cdn/shop/files/DELINA-PERFUME-75-PACK1-1X1_CENTERED_1.png?v=1758898607",
+    "accent": "#C89EA9"
+  },
+  {
+    "id": "love-dont-be-shy",
+    "name": "Love, Don't Be Shy",
+    "house": "Kilian",
+    "concentration": "Eau de Parfum",
+    "family": "Floral gourmand",
+    "notes": [
+      "Neroli",
+      "Rose",
+      "Honeysuckle",
+      "Marshmallow",
+      "Labdanum"
+    ],
+    "gender": "Unisex",
+    "description": "Neroli, rose and honeysuckle meet a sweet marshmallow accord over a warm ambery base.",
+    "sourceUrl": "https://www.bykilian.com/product/19797/50771/perfume/love-dont-be-shy/the-narcotics",
+    "image": "https://www.bykilian.com/media/images/products/833x968/kl_sku_N3E601_833x968_0.jpg",
+    "accent": "#C5A68A"
+  },
+  {
+    "id": "baccarat-rouge-540",
+    "name": "Baccarat Rouge 540",
+    "house": "Maison Francis Kurkdjian",
+    "concentration": "Eau de Parfum",
+    "family": "Woody amber",
+    "notes": [
+      "Jasmine",
+      "Saffron",
+      "Ambergris accord",
+      "Dry woods",
+      "Ethyl maltol"
+    ],
+    "gender": "Unisex",
+    "description": "Jasmine and saffron blend with ambergris-like and dry woody accords, softened by a gourmand facet.",
+    "sourceUrl": "https://www.franciskurkdjian.com/us-en/p/baccarat-rouge-540-eau-de-parfum-RA12232.html",
+    "image": "https://www.franciskurkdjian.com/dw/image/v2/BJSB_PRD/on/demandware.static/-/Sites-mfk-master-catalog/default/dwa46019b3/BACCARAT_ROUGE_540/FRAGRANCE/3700559603116_BR540_EDP_70ML_1.png?q=85&sfrm=png&sh=500&strip=true&sw=500",
+    "accent": "#9F6865"
+  },
+  {
+    "id": "lost-cherry",
+    "name": "Lost Cherry",
+    "house": "Tom Ford",
+    "concentration": "Eau de Parfum",
+    "family": "Fruity amber",
+    "notes": [
+      "Black cherry accord",
+      "Bitter almond",
+      "Rose",
+      "Jasmine sambac",
+      "Tonka bean"
+    ],
+    "gender": "Unisex",
+    "description": "Cherry and bitter almond meet rose and jasmine, with warm balsamic and woody depth.",
+    "sourceUrl": "https://www.tomfordbeauty.com/products/lost-cherry-eau-de-parfum",
+    "image": "https://cdn.shopify.com/s/files/1/0761/9690/5173/files/tf_sku_T6LN01_2000x2000_0.png?v=1794927335",
+    "accent": "#8B4B51"
+  },
+  {
+    "id": "tobacco-vanille",
+    "name": "Tobacco Vanille",
+    "house": "Tom Ford",
+    "concentration": "Eau de Parfum",
+    "family": "Amber gourmand",
+    "notes": [
+      "Tobacco leaf",
+      "Vanilla",
+      "Tonka bean",
+      "Cocoa",
+      "Dried fruit accord"
+    ],
+    "gender": "Unisex",
+    "description": "Tobacco and vanilla are layered with tonka bean, cocoa, dried fruit and sweet wood accords.",
+    "sourceUrl": "https://www.tomfordbeauty.com/products/tobacco-vanille-eau-de-parfum",
+    "image": "https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T5S601_3000x3000_0.png?v=1794896981",
+    "accent": "#806047"
+  },
+  {
+    "id": "santal-33",
+    "name": "Santal 33",
+    "house": "Le Labo",
+    "concentration": "Eau de Parfum",
+    "family": "Woody musk",
+    "notes": [
+      "Sandalwood",
+      "Cedarwood",
+      "Cardamom",
+      "Iris",
+      "Violet",
+      "Leather notes"
+    ],
+    "gender": "Unisex",
+    "description": "Sandalwood and cedar combine with cardamom, iris and violet, alongside leathery and musky notes.",
+    "sourceUrl": "https://www.lelabofragrances.com/santal-33-147.html",
+    "image": "https://lelabo.ips.photos/lelabo-java/images/skus/050PS33100__PRODUCT_01--IMG_1200--SANTAL33-200129705.jpg",
+    "accent": "#B3A081"
+  },
+  {
+    "id": "naxos",
+    "name": "Naxos",
+    "house": "Xerjoff",
+    "concentration": "Eau de Parfum",
+    "family": "Aromatic spicy",
+    "notes": [
+      "Bergamot",
+      "Lavender",
+      "Honey",
+      "Cinnamon",
+      "Tobacco leaf",
+      "Vanilla"
+    ],
+    "gender": "Unisex",
+    "description": "Aromatic lavender and citrus open into honey and cinnamon, followed by tobacco, vanilla and tonka bean.",
+    "sourceUrl": "https://www.xerjoff.com/products/naxos-eau-de-parfum",
+    "image": "https://www.xerjoff.com/cdn/shop/files/listing-naxos-eau-de-parfum-100ml.png?v=1745399063",
+    "accent": "#B49D68"
+  }
+]

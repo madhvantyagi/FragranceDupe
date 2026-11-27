@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 104 24">
+  <g fill="none" stroke="#896548" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+    <path id="vine" d="M7 16h15c10 0 13-7 20-7 4 0 6 2 6 5m-24 2c3 2 6 2 9 0m5-5c-4-5-9-4-10 0-.5 3 4 4 5 1"/>
+    <use href="#vine" transform="translate(104) scale(-1 1)"/>
+  </g>
+  <g fill="#896548">
+    <path d="M1 16c2-3 3-3 5 0-2 3-3 3-5 0Zm97 0c2-3 3-3 5 0-2 3-3 3-5 0ZM52 3c3 3 3 6 0 10-3-4-3-7 0-10Zm-1 12c-4 0-7-2-7-5 4 0 6 2 7 5Zm2 0c4 0 7-2 7-5-4 0-6 2-7 5Z"/>
+    <circle cx="52" cy="19" r="1.35"/>
+  </g>
+</svg>
