@@ -63,15 +63,15 @@
 @media (max-width: 650px) {
   .layer-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 8px; }
   .layer-intro h1 { font-size: clamp(38px, 10vw, 54px); }
-  .layer-shortcuts button { aspect-ratio: 1.6; }
-  .layer-slots { gap: 10px; align-items: start; }
-  .layer-slots[data-count='1'] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .layer-slots:is([data-count='2'], [data-count='3']) { grid-template-columns: minmax(0, 1fr); }
-  .layer-card { padding: 10px; }
-  .layer-card[data-filled='true'] { grid-column: 1 / -1; padding: 12px 14px; }
+  .layer-shortcuts button { aspect-ratio: 1.6; min-height: 52px; }
+  .layer-shortcuts span { bottom: 16%; font-family: inherit; font-size: .81rem; }
+  .layer-slots { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .layer-card { padding: 10px 14px; }
+  .layer-card[data-filled='true'] { padding: 12px 14px; }
   .layer-card[data-filled='true'] .layer-card-label { padding-bottom: 0; }
   .layer-card-label button { min-height: 44px; padding-inline: 5px; }
-  .layer-add { font-size: 13px; min-height: 98px; }
+  .layer-add { grid-auto-flow: column; justify-content: start; align-items: center; min-height: 48px; font-size: .9rem; }
+  .layer-add > span { width: 34px; height: 34px; font-size: 19px; }
   .layer-specimen { display: grid; grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; }
   .layer-specimen small { align-self: end; }
   .layer-specimen h3 { margin: 3px 0 8px; font-size: 23px; }
@@ -81,7 +81,12 @@
   .layer-chips img { width: 18px; height: 18px; flex: none; }
   .layer-dialog { inset: auto 0 0; margin: 0 auto; width: min(100%, 520px); height: 82vh; height: 82svh;
     max-height: none; border-radius: 18px 18px 0 0; padding: 14px 16px max(12px, env(safe-area-inset-bottom)); }
+  .layer-dialog[open] { display: block; overflow-y: auto; overscroll-behavior-y: contain; }
+  .layer-dialog .layer-picker-results { overflow: visible; }
+  .layer-dialog .note-picker { width: 100%; }
   .layer-dialog .note-picker-field input { font-size: 16px; }
+  .layer-dialog .note-picker-popup { position: static; box-shadow: none; border: 1px solid var(--line); }
+  .layer-dialog .note-picker-popup ul { max-height: none; overflow: visible; }
   body:has(.layer-dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {

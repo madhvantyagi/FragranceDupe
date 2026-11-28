@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Bottle, Link } from './components';
 import { Icon } from './Icon';
+import { SellerMarket } from './SellerMarket';
 import { CATALOG_ROOT, useCatalog } from './catalog-api';
 import { searchMatches } from './domain';
 import { noteArtwork } from './note-artwork';
@@ -10,6 +11,7 @@ import manifest from './data/note-search.json';
 type Match = {
   listing_id: number; dupe_brand: string; dupe_name: string; dupe_image_url: string | null;
   dupe_product_url: string; original_id: string; original_house: string; original_name: string;
+  market_country?: string | null;
 };
 type NoteResults = { dupes: Match[]; nextOffset: number | null };
 
@@ -54,6 +56,7 @@ export default function NoteSearch({ credits }: { credits: boolean }) {
 function FindByNote() {
   const [selected, setSelected] = useState(initialNotes);
   const [offset, setOffset] = useState(0);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const query = new URLSearchParams({ offset: String(offset) });
   for (const note of [...selected].sort()) query.append('note', note);
   const { result, retry } = useCatalog<NoteResults>(selected.length ? CATALOG_ROOT + '?' + query : null, 140);
@@ -81,11 +84,28 @@ function FindByNote() {
     else if (selected.length < 3) select([...selected, key]);
   }
 
+  function changePage(next: number) {
+    setOffset(next);
+    resultsHeading.current?.focus();
+  }
+
   return <section className="container note-page">
     <header className="page-heading">
       <h1>Find fragrances by note</h1>
       <p>Choose up to three notes to find dupes that list all of them.</p>
     </header>
+    <div className="note-controls">
+      <NotePicker selected={selected} onPick={toggle} />
+      {selected.length > 0 && <div className="note-selections" aria-label="Selected notes">
+        {selected.map(key => {
+          const { label, image } = options.get(key)!;
+          return <button key={key} type="button" aria-label={'Remove ' + label} onClick={() => toggle(key)}>
+            {image && <NoteThumbnail image={image} size={25} />}{label}<span aria-hidden="true">×</span>
+          </button>;
+        })}
+        <button className="text-link note-reset" onClick={() => select([])}>Clear all</button>
+      </div>}
+    </div>
     <ul className="featured-notes" aria-label="Popular fragrance notes">
       {featured.map(key => {
         const note = options.get(key);
@@ -102,20 +122,8 @@ function FindByNote() {
         </button></li>;
       })}
     </ul>
-    <div className="note-controls">
-      <NotePicker selected={selected} onPick={toggle} />
-      {selected.length > 0 && <div className="note-selections" aria-label="Selected notes">
-        {selected.map(key => {
-          const { label, image } = options.get(key)!;
-          return <button key={key} type="button" aria-label={'Remove ' + label} onClick={() => toggle(key)}>
-            {image && <NoteThumbnail image={image} size={25} />}{label}<span aria-hidden="true">×</span>
-          </button>;
-        })}
-        <button className="text-link note-reset" onClick={() => select([])}>Clear all</button>
-      </div>}
-    </div>
     {selected.length > 0 && <section className="note-matches" aria-labelledby="notes-results-heading">
-      <h2 id="notes-results-heading">Matching fragrances</h2>
+      <h2 id="notes-results-heading" ref={resultsHeading} tabIndex={-1}>Matching fragrances</h2>
       <div aria-live="polite">
         {!result && <p>Finding fragrances…</p>}
         {result?.stale && <p>Showing recently cached matches.</p>}
@@ -129,6 +137,7 @@ function FindByNote() {
           <div className="note-fragrance-copy">
             <p className="eyebrow">{match.dupe_brand}</p>
             <h3>{match.dupe_name}</h3>
+            <SellerMarket country={match.market_country} />
             <Link to={'/catalog/' + match.original_id}>Dupes for {match.original_house} {match.original_name}</Link>
             {match.dupe_product_url.startsWith('https://') && <a className="note-product-link" href={match.dupe_product_url}
               target="_blank" rel="noreferrer">View product <Icon name="arrow-right-up-linear" size={14} /></a>}
@@ -136,10 +145,10 @@ function FindByNote() {
         </li>)}
       </ul>}
       {data && (offset > 0 || data.nextOffset !== null) && <nav className="verified-pages" aria-label="Fragrance results pages">
-        <button className="button outline" disabled={!offset} onClick={() => setOffset(offset - 24)}>Previous</button>
+        <button className="button outline" disabled={!offset} onClick={() => changePage(offset - 24)}>Previous</button>
         <span>Page {offset / 24 + 1}</span>
         <button className="button outline" disabled={data.nextOffset === null}
-          onClick={() => { if (data.nextOffset !== null) setOffset(data.nextOffset); }}>Next</button>
+          onClick={() => { if (data.nextOffset !== null) changePage(data.nextOffset); }}>Next</button>
       </nav>}
     </section>}
   </section>;

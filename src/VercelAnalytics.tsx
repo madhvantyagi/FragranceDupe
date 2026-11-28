@@ -29,7 +29,8 @@ function subscribePath(change: () => void) {
 }
 
 function currentPathname() {
-  return window.location.hash.slice(1).split('?')[0] || '/';
+  const { hash, pathname } = window.location;
+  return hash.startsWith('#/') ? hash.slice(1).split('?')[0] : pathname;
 }
 
 export default function VercelAnalytics() {
@@ -43,7 +44,7 @@ export default function VercelAnalytics() {
 
   useEffect(() => {
     if (!allowed) return;
-    // The browser pathname stays "/" during hash navigation. Report the app section explicitly.
+    // Report the app section without the fragrance, brand, or search from the route.
     const section = pageSection(pathname);
     pageview({ route: section, path: section });
   }, [allowed, pathname]);

@@ -5,7 +5,7 @@ import { useAuth } from './AuthGate';
 import { useAccountBench } from './useAccountBench';
 import { Link } from './components';
 import { Icon } from './Icon';
-import { ExplorePage, ProductPage, BrandsPage, BrandPage, MyBenchPage, MethodPage, NotFoundPage } from './pages';
+import { ExplorePage, ProductPage, BrandPage, MyBenchPage, MethodPage, NotFoundPage } from './pages';
 import { DiscoveryHomePage, DataBenchesPage } from './Discovery';
 import { OriginalStudioPage, ComparisonStudioPage } from './Workbench';
 import ReviewDialog from './ReviewDialog';
@@ -17,9 +17,14 @@ import type { Product } from './types';
 
 const NoteSearch = lazy(() => import('./NoteSearch'));
 const LayerClones = lazy(() => import('./LayerClones'));
+const CatalogBrands = lazy(() => import('./CatalogBrands'));
 const Profile = lazy(() => import('./Profile'));
-const currentPath = () => window.location.pathname === '/auth/callback'
-  ? '/profile' : window.location.hash.replace(/^#/, '') || '/';
+function currentPath() {
+  const { pathname, hash, search } = window.location;
+  if (pathname === '/auth/callback') return '/profile';
+  const route = hash.startsWith('#/') ? hash.slice(1) : pathname + search;
+  return route.replace(/^\/catalog\/?(?=\?|$)/, '/fragrances');
+}
 
 export default function App() {
   const { user } = useAuth();
@@ -47,7 +52,7 @@ export default function App() {
   const segments = pathname.split('/').filter(Boolean);
   const collectionShelf = new URLSearchParams(search).get('collection');
   let page;
-  if (path === '/') page = <DiscoveryHomePage />;
+  if (pathname === '/') page = <DiscoveryHomePage />;
   else if (segments[0] === 'fragrances') page = <ExplorePage key={path} />;
   else if (segments[0] === 'notes') page = <NoteSearch key={path} credits={segments[1] === 'credits'} />;
   else if (segments[0] === 'layer-clones') page = <LayerClones />;
@@ -59,7 +64,7 @@ export default function App() {
   }
   else if (segments[0] === 'product' && segments[1]) page = <ProductPage key={segments[1]} id={segments[1]} />;
   else if (segments[0] === 'compare') page = <ComparisonStudioPage />;
-  else if (segments[0] === 'brands') page = <BrandsPage />;
+  else if (segments[0] === 'brands') page = <CatalogBrands key={pathname} encodedName={segments[1]} />;
   else if (segments[0] === 'brand' && segments[1]) page = <BrandPage key={segments[1]} id={segments[1]} />;
   else if (segments[0] === 'my-bench') page = <MyBenchPage />;
   else if (segments[0] === 'benches') page = <DataBenchesPage />;

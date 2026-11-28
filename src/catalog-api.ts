@@ -12,6 +12,71 @@ export type CatalogIndex = { originals: CatalogOriginal[]; nextOffset: number | 
 type Result<T> = { path: string; status: 'ready' | 'disabled' | 'missing' | 'error' | 'limited'; data?: T; stale?: boolean };
 export const CATALOG_ROOT = '/api/catalog/originals';
 
+export async function readCatalogTotals(signal: AbortSignal) {
+  const client = supabase;
+  if (!client) throw new Error('Catalog totals are unavailable.');
+  const [originals, dupes] = await withRequestTimeout(requestSignal => Promise.all([
+    client.from('dube_web_originals').select('id', { count: 'exact', head: true }).abortSignal(requestSignal),
+    client.from('dube_web_dupes').select('listing_id', { count: 'exact', head: true }).abortSignal(requestSignal),
+  ]), signal);
+  if (originals.error || dupes.error || originals.count == null || dupes.count == null) {
+    throw new Error('Catalog totals are unavailable.');
+  }
+  return { originals: originals.count, dupes: dupes.count };
+}
+
+const BRAND_DIRECTORY_BATCH = 1_000;
+export const BRAND_LISTING_PAGE_SIZE = 24;
+
+export async function readCatalogBrands(signal: AbortSignal) {
+  const client = supabase;
+  if (!client) throw new Error('The brand directory is unavailable.');
+
+  return withRequestTimeout(async requestSignal => {
+    const first = await client.from('dube_web_dupes').select('dupe_brand', { count: 'exact' })
+      .order('listing_id').range(0, BRAND_DIRECTORY_BATCH - 1).abortSignal(requestSignal);
+    if (first.error || first.count == null) throw new Error('The brand directory is unavailable.');
+    const batchSize = first.data.length || BRAND_DIRECTORY_BATCH;
+    const remaining = await Promise.all(Array.from(
+      { length: Math.max(0, Math.ceil(first.count / batchSize) - 1) },
+      (_, index) => client.from('dube_web_dupes').select('dupe_brand').order('listing_id')
+        .range((index + 1) * batchSize, (index + 2) * batchSize - 1).abortSignal(requestSignal),
+    ));
+    const counts = new Map<string, number>();
+    let listings = 0;
+    for (const result of [first, ...remaining]) {
+      if (result.error) throw new Error('The brand directory is unavailable.');
+      for (const { dupe_brand } of result.data) {
+        counts.set(dupe_brand, (counts.get(dupe_brand) ?? 0) + 1);
+        listings += 1;
+      }
+    }
+    if (listings !== first.count) throw new Error('The brand directory changed. Please retry.');
+    return Array.from(counts, ([name, count]) => ({ name, count }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'en'));
+  }, signal);
+}
+
+export async function readCatalogBrand(name: string, offset: number, signal: AbortSignal) {
+  const client = supabase;
+  if (!client) throw new Error('Brand listings are unavailable.');
+
+  return withRequestTimeout(async requestSignal => {
+    const { data: listings, error, count } = await client.from('dube_web_dupes').select(
+      'listing_id, dupe_name, dupe_image_url, dupe_product_url, original_id, market_country',
+      { count: 'exact' },
+    ).eq('dupe_brand', name).order('dupe_name').order('listing_id')
+      .range(offset, offset + BRAND_LISTING_PAGE_SIZE - 1).abortSignal(requestSignal);
+    if (error || count == null) throw new Error('Brand listings are unavailable.');
+    if (!listings.length) return { listings: [], count, originals: new Map<string, string>() };
+    const ids = [...new Set(listings.map(listing => listing.original_id))];
+    const { data: originals, error: originalsError } = await client.from('dube_web_originals')
+      .select('id, house, name').in('id', ids).abortSignal(requestSignal);
+    if (originalsError) throw new Error('Brand listings are unavailable.');
+    return { listings, count, originals: new Map(originals.map(o => [o.id, `${o.house} ${o.name}`])) };
+  }, signal);
+}
+
 export function canSearch(query: string) {
   const trimmed = query.trim();
   return !trimmed || trimmed.length >= 2 || /^\d$/.test(trimmed);
@@ -27,14 +92,32 @@ async function readPublishedCatalog<T>(path: string, url: URL, signal: AbortSign
   const offset = url.searchParams.get('offset') ?? '0';
   if (!/^\d{1,5}$/.test(offset) || Number(offset) > 10_000) return { path, status: 'error' };
   const id = url.pathname === CATALOG_ROOT ? null : url.pathname.slice(CATALOG_ROOT.length + 1);
+  const notes = url.searchParams.getAll('note');
   const { data, error, status } = await withRequestTimeout(requestSignal => client.rpc('dube_read_catalog', {
     p_query: url.searchParams.get('q')?.trim() ?? '',
     p_offset: Number(offset),
     p_original_id: id,
-    p_notes: url.searchParams.getAll('note'),
+    p_notes: notes,
   }).abortSignal(requestSignal), signal);
   if (error) return { path, status: status === 429 ? 'limited' : 'error' };
-  return data === null ? { path, status: 'missing' } : { path, status: 'ready', data };
+  if (data === null) return { path, status: 'missing' };
+  if (!id && !notes.length && data.originals?.length) {
+    const originals: CatalogOriginal[] = data.originals;
+    const ids = originals.filter(item => item.image_url === undefined).map(item => item.id);
+    if (ids.length) {
+      try {
+        const photos = await withRequestTimeout(requestSignal => client.from('dube_web_originals')
+          .select('id, image_url').in('id', ids).abortSignal(requestSignal), signal, 2500);
+        if (photos.data) {
+          const images = new Map<string, string | null>(photos.data.map(photo => [photo.id, photo.image_url]));
+          data.originals = originals.map(item => ({ ...item, image_url: item.image_url ?? images.get(item.id) }));
+        }
+      } catch {
+        // The search results are still useful if the supplemental photo request fails.
+      }
+    }
+  }
+  return { path, status: 'ready', data };
 }
 
 export function useCatalog<T>(path: string | null, delay = 0) {

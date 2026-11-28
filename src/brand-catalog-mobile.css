@@ -1,0 +1,63 @@
+.brand-catalog-index .brand-search-bar { margin-bottom: 14px; }
+.brand-catalog-index .brand-catalog-search { position: relative; width: min(100%, 420px); margin: 0; }
+.brand-catalog-search input[type='search'] { min-width: 0; min-height: 48px; line-height: 1.25; padding: 0 44px 0 0; }
+.brand-catalog-search input:focus-visible { outline: none; }
+.brand-catalog-search input::-webkit-search-cancel-button { appearance: none; }
+.brand-clear-search {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  color: var(--muted);
+}
+.brand-clear-search:focus-visible { outline-offset: -4px; }
+.brand-search-count { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+.brand-catalog-index .brand-catalog-directory a { display: grid; grid-template-columns: minmax(0, 1fr) auto 16px; }
+.brand-catalog-index .brand-catalog-directory h2 { margin: 0; }
+.brand-directory-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.brand-catalog-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); }
+.brand-catalog-back:hover, .brand-original-link:hover { color: var(--rust); }
+.brand-catalog-detail .brand-catalog-pager {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.brand-catalog-pager > span { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.brand-catalog-pager .button { min-height: 44px; padding: 6px 14px; }
+
+@media (max-width: 560px) {
+  .brand-catalog-index, .brand-catalog-detail { padding-block: 22px 36px; }
+  .brand-catalog-index .page-heading, .brand-catalog-detail .page-heading { margin-bottom: 14px; }
+  .brand-catalog-index .page-heading h1, .brand-catalog-detail .page-heading h1 {
+    font-size: clamp(2rem, 8.6vw, 2.625rem);
+    overflow-wrap: anywhere;
+  }
+  .brand-catalog-index .page-heading p, .brand-catalog-detail .page-heading p { margin-top: 5px; font-size: .875rem; line-height: 1.35; }
+  .brand-catalog-index .brand-catalog-search { width: 100%; }
+  .brand-catalog-index .brand-catalog-directory a { min-height: 56px; gap: 9px; padding: 10px 2px; }
+  .brand-catalog-index .brand-catalog-directory h2 { font-size: 1.125rem; line-height: 1.16; }
+  .brand-directory-count { font-size: .8rem; }
+
+  .brand-catalog-detail { padding-top: 8px; }
+  .brand-catalog-detail .brand-catalog-back { font-size: .875rem; }
+  .brand-catalog-detail h1[tabindex] { scroll-margin-top: 4.25rem; }
+  .brand-catalog-detail .brand-catalog-pager {
+    position: sticky;
+    top: var(--mobile-header-height, 64px);
+    z-index: 2;
+    padding-block: 5px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand-catalog-detail .note-fragrances { gap: 10px; }
+  .brand-catalog-detail .note-fragrances > li { grid-template-columns: clamp(70px, 23vw, 96px) minmax(0, 1fr); }
+  .brand-catalog-detail .note-fragrances .bottle-art { height: auto; aspect-ratio: 3 / 4; }
+  .brand-catalog-detail .note-fragrance-copy { min-width: 0; padding: 10px 12px; }
+  .brand-catalog-detail .note-fragrance-copy h2 { margin-bottom: 3px; font-size: 1.125rem; line-height: 1.16; }
+  .brand-catalog-detail .note-fragrance-copy > a { display: flex; align-items: center; gap: 5px; min-height: 44px; margin-top: 0; line-height: 1.35; font-size: .875rem; }
+  .brand-catalog-detail .note-fragrance-copy > a svg { flex: none; }
+  .brand-catalog-detail .note-product-link { color: var(--muted); }
+}

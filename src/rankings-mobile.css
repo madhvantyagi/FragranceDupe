@@ -1,0 +1,113 @@
+.data-bench-page .ranking-card-caption { display: none; }
+
+@media (max-width: 760px) {
+  .data-bench-page .bench-title-band > .container { padding-block: 18px; }
+  .data-bench-page .bench-title-band h1 {
+    font-size: clamp(29px, 8.5vw, 42px);
+    line-height: 1.05;
+  }
+
+  .data-bench-page .rank-controls {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding-block: 18px 14px;
+  }
+  .data-bench-page .rank-controls label { gap: 5px; font-size: .78rem; }
+  .data-bench-page .rank-controls select {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .data-bench-page .rank-controls .bench-scope {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    column-gap: 12px;
+    row-gap: 2px;
+    padding-top: 3px;
+  }
+  .data-bench-page .bench-scope strong { font: 650 .84rem/1.4 var(--display); }
+  .data-bench-page .bench-scope span { font-size: .75rem; }
+
+  .data-bench-page .ranking-desk {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+  }
+  .data-bench-page .data-ranked-list { display: grid; gap: 10px; }
+  .data-bench-page .data-ranked-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "identity identity" "offer metric" "actions actions";
+    column-gap: 14px;
+    row-gap: 11px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--sheet);
+  }
+  .data-bench-page .data-ranked-identity {
+    grid-area: identity;
+    gap: 10px;
+    align-items: center;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .data-bench-page .data-ranked-identity > a { width: 54px; height: 62px; margin-top: 0; }
+  .data-bench-page .data-ranked-identity .bottle-art { background-color: #fffdf8; }
+  .data-bench-page .data-ranked-identity h2 { font-size: 23px; margin-block: 2px; }
+  .data-bench-page .data-ranked-identity .rank-brand { font-size: .66rem; }
+  .data-bench-page .data-ranked-identity .rank-original { display: block; }
+
+  .data-bench-page .data-ranked-offer,
+  .data-bench-page .ranking-plot-cell {
+    align-items: start;
+    justify-content: start;
+    padding: 0;
+    margin: 0;
+    gap: 4px;
+  }
+  .data-bench-page .data-ranked-offer { grid-area: offer; }
+  .data-bench-page .ranking-plot-cell { grid-area: metric; }
+  .data-bench-page .ranking-card-caption {
+    display: block;
+    color: var(--muted);
+    font: 550 .75rem/1.3 var(--display);
+  }
+  .data-bench-page .data-ranked-offer > strong,
+  .data-bench-page .ranking-exact > strong {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.15;
+  }
+  .data-bench-page .data-ranked-offer .bottle-size-select {
+    align-self: start;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  .data-bench-page .ranking-exact { justify-content: start; }
+  .data-bench-page .ranking-exact small { font-size: .7rem; margin-inline-start: 3px; }
+  .data-bench-page .ranking-plot-lane > i { top: -3px; height: 8px; }
+  .data-bench-page .unit-price-meter { height: 5px; margin-top: 3px; }
+
+  .data-bench-page .ranking-actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 8px;
+    padding: 0;
+    margin: 0;
+  }
+  .data-bench-page .ranking-actions .save-button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .data-bench-page .ranking-actions .rank-compare { min-height: 44px; font-size: .85rem; }
+  .data-bench-page .ranking-axis-caption {
+    margin: 10px 0 0;
+    padding: 0;
+    background: none;
+    font-size: .75rem;
+  }
+}

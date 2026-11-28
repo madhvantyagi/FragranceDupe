@@ -105,9 +105,11 @@ async function lookup(pool, id, query, notes, offset) {
     const result = await pool.query(
       `select (to_jsonb(r) - 'ordinality') || jsonb_build_object(
           'top_notes', d.top_notes, 'heart_notes', d.heart_notes,
-          'base_notes', d.base_notes, 'unranked_notes', d.unranked_notes) as item
+          'base_notes', d.base_notes, 'unranked_notes', d.unranked_notes,
+          'market_country', market.market_country) as item
        from dube_site.search_dupes_by_notes($1, $2, $3) with ordinality r
        join dube_site.dupes d using (listing_id)
+       left join dube_site.dupe_markets market using (listing_id)
        order by r.ordinality`,
       [notes, offset, PAGE_SIZE + 1],
     );
@@ -116,7 +118,10 @@ async function lookup(pool, id, query, notes, offset) {
   }
   if (!id) {
     const result = await pool.query(
-      'select to_jsonb(r) as item from dube_site.search_originals($1, $2, $3) r',
+      `select (to_jsonb(r) - 'ordinality') || jsonb_build_object('image_url', photo.image_url) as item
+       from dube_site.search_originals($1, $2, $3) with ordinality r
+       left join dube_site.original_photos photo on photo.id = r.id
+       order by r.ordinality`,
       [query, offset, PAGE_SIZE + 1],
     );
     const { items, nextOffset } = page(result.rows.map(row => row.item), offset);
@@ -128,8 +133,11 @@ async function lookup(pool, id, query, notes, offset) {
               'image_url', photo.image_url, 'image_source_url', photo.image_source_url,
               'edition_unspecified_count', cardinality(uncertain.listing_ids)) as original, (
        select coalesce(jsonb_agg((to_jsonb(d) - 'original_id') || jsonb_build_object(
-         'original_edition_unspecified', d.listing_id = any(uncertain.listing_ids))), '[]'::jsonb)
+         'original_edition_unspecified', d.listing_id = any(uncertain.listing_ids),
+         'market_country', market.market_country,
+         'seller_has_no_reviews', coalesce(market.seller_has_no_reviews, false))), '[]'::jsonb)
        from dube_site.list_dupes(o.id, $2, $3) d
+       left join dube_site.dupe_markets market using (listing_id)
      ) as dupes
      from dube_site.originals o
      left join dube_site.original_photos photo using (id)

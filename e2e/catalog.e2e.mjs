@@ -427,8 +427,9 @@ test('paginates correctly and avoids wide queries on the first typed letter', as
   const first = page.locator('.verified-original').first();
   await expect(first).toBeVisible();
   const previousId = await first.getAttribute('href');
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByText('Page 2', { exact: true })).toBeVisible();
+  const pages = page.getByRole('navigation', { name: 'Catalog pages above results' });
+  await pages.getByRole('button', { name: 'Next' }).click();
+  await expect(pages.getByText('Page 2', { exact: true })).toBeVisible();
   expect(await first.getAttribute('href')).not.toBe(previousId);
   const search = page.getByRole('textbox', { name: 'Search original fragrances' });
   await search.fill('s');

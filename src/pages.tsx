@@ -9,7 +9,7 @@ import { CollectionAction } from './CollectionAction';
 import { collectionDupe } from './collection-fragrances';
 import { Bottle, EmptyState, Link, OriginalCard, ProductCard, ProductRows, SaveButton, SectionHead, SourceNote, Stars } from './components';
 import { Icon } from './Icon';
-import { VerifiedCatalog } from './VerifiedCatalog';
+import { browseOffset, VerifiedCatalog } from './VerifiedCatalog';
 import type { Product } from './types';
 
 const genders = ['All scents', 'Men', 'Women', 'Unisex'];
@@ -68,8 +68,11 @@ export function HomePage() {
 }
 
 export function ExplorePage() {
-  const initialQuery = new URLSearchParams(window.location.hash.split('?')[1] || '').get('q') || '';
-  return <VerifiedCatalog initialQuery={initialQuery} fallback={<LocalExplorePage initialQuery={initialQuery} />} />;
+  const { hash, search } = window.location;
+  const params = new URLSearchParams(hash.startsWith('#/') ? hash.split('?')[1] : search);
+  const initialQuery = params.get('q') ?? '';
+  return <VerifiedCatalog initialQuery={initialQuery} initialOffset={browseOffset(params.get('offset'))}
+    fallback={<LocalExplorePage initialQuery={initialQuery} />} />;
 }
 
 function LocalExplorePage({ initialQuery }: { initialQuery: string }) {
@@ -136,12 +139,6 @@ export function ComparePage() {
 }
 function CompareRow({ label, items, render, className = '' }: { label: string; items: Product[]; render: (p: Product) => ReactNode; className?: string }) { return <div className={`compare-table-row ${className}`}><div className="compare-row-label">{label}</div>{items.map(p => <div className="compare-cell" key={p.id}>{render(p)}</div>)}</div>; }
 
-export function BrandsPage() {
-  return <div className="container"><header className="page-heading brands-heading"><h1>Dupe brands</h1></header><div className="brand-directory">{brands.map(brand => {
-    const items = products.filter(p => p.brandId === brand.id);
-    return <Link className="brand-directory-row" key={brand.id} to={`/brand/${brand.id}`}><div className="brand-directory-name"><h2>{brand.name}</h2><span>{brand.specialty}</span></div><div className="brand-directory-photos">{items.slice(0, 3).map(p => <Bottle src={p.image} name={p.name} key={p.id} />)}</div><div className="brand-directory-meta"><span>{items.length} dupes</span><small>{brand.mappingPractice}</small></div><span className="round-arrow"><Icon name="arrow-right-up-linear" size={22} /></span></Link>;
-  })}</div></div>;
-}
 export function BrandPage({ id }: { id: string }) {
   const brand = brandById[id];
   if (!brand) return <NotFoundPage />;

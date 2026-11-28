@@ -1,12 +1,43 @@
 // @vitest-environment jsdom
 import { cleanup, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { useCatalog } from '../src/catalog-api';
+import { readCatalogBrands, readCatalogTotals, useCatalog } from '../src/catalog-api';
 
-const { getAccessToken, rpc } = vi.hoisted(() => ({ getAccessToken: vi.fn(), rpc: vi.fn() }));
-vi.mock('../src/auth', () => ({ getAccessToken, supabase: { rpc } }));
+const { getAccessToken, rpc, from } = vi.hoisted(() => ({ getAccessToken: vi.fn(), rpc: vi.fn(), from: vi.fn() }));
+vi.mock('../src/auth', () => ({ getAccessToken, supabase: { rpc, from } }));
 beforeEach(() => { getAccessToken.mockReset(); getAccessToken.mockResolvedValue('test-session-token'); });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); rpc.mockReset(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.unstubAllEnvs(); rpc.mockReset(); from.mockReset(); });
+
+it('reads exact totals from the two published catalog tables without fetching the rows', async () => {
+  const originalCount = vi.fn().mockReturnValue({ abortSignal: vi.fn().mockResolvedValue({ count: 1566, error: null }) });
+  const dupeCount = vi.fn().mockReturnValue({ abortSignal: vi.fn().mockResolvedValue({ count: 3038, error: null }) });
+  from.mockReturnValueOnce({ select: originalCount }).mockReturnValueOnce({ select: dupeCount });
+
+  await expect(readCatalogTotals(new AbortController().signal)).resolves.toEqual({ originals: 1566, dupes: 3038 });
+  expect(from.mock.calls).toEqual([['dube_web_originals'], ['dube_web_dupes']]);
+  expect(originalCount).toHaveBeenCalledWith('id', { count: 'exact', head: true });
+  expect(dupeCount).toHaveBeenCalledWith('listing_id', { count: 'exact', head: true });
+});
+
+it('includes brands beyond the first catalog batch and counts repeated brands once', async () => {
+  const firstRange = vi.fn().mockReturnValue({
+    abortSignal: vi.fn().mockResolvedValue({
+      count: 4, error: null, data: [{ dupe_brand: 'SCENTS' }, { dupe_brand: 'SCENTS' }],
+    }),
+  });
+  from.mockReturnValueOnce({ select: vi.fn().mockReturnValue({ order: vi.fn().mockReturnValue({ range: firstRange }) }) });
+  const nextRange = vi.fn().mockReturnValue({
+    abortSignal: vi.fn().mockResolvedValue({
+      error: null, data: [{ dupe_brand: 'One Bold Chemist' }, { dupe_brand: 'SCENTS' }],
+    }),
+  });
+  from.mockReturnValueOnce({ select: vi.fn().mockReturnValue({ order: vi.fn().mockReturnValue({ range: nextRange }) }) });
+
+  await expect(readCatalogBrands(new AbortController().signal)).resolves.toEqual([
+    { name: 'One Bold Chemist', count: 1 }, { name: 'SCENTS', count: 3 },
+  ]);
+  expect(nextRange).toHaveBeenCalledWith(2, 3);
+});
 
 it('sends hosted catalog searches to Supabase without the newer AbortSignal methods', async () => {
   vi.stubEnv('PROD', true);
@@ -32,6 +63,25 @@ it('preserves the hosted catalog not-found state', async () => {
   expect(rpc).toHaveBeenCalledWith('dube_read_catalog', {
     p_query: '', p_original_id: 'unknown-original', p_offset: 0, p_notes: [],
   });
+});
+
+it('loads photos for the current page of original results without changing their order', async () => {
+  vi.stubEnv('PROD', true);
+  rpc.mockReturnValue({ abortSignal: vi.fn().mockResolvedValue({
+    data: { originals: [{ id: 'second' }, { id: 'first' }], nextOffset: 48 }, error: null,
+  }) });
+  const filter = vi.fn().mockReturnValue({ abortSignal: vi.fn().mockResolvedValue({
+    data: [{ id: 'first', image_url: 'https://example.test/bottle.jpg' }], error: null,
+  }) });
+  from.mockReturnValue({ select: vi.fn().mockReturnValue({ in: filter }) });
+
+  const { result } = renderHook(() => useCatalog('/api/catalog/originals?offset=24'));
+  await waitFor(() => expect(result.current.result?.status).toBe('ready'));
+  expect(result.current.result?.data).toEqual({
+    originals: [{ id: 'second' }, { id: 'first', image_url: 'https://example.test/bottle.jpg' }],
+    nextOffset: 48,
+  });
+  expect(filter).toHaveBeenCalledWith('id', ['second', 'first']);
 });
 
 it('sends the active bearer token to the same-origin catalog', async () => {

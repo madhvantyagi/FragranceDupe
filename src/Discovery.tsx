@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { brandById, brands, forOriginal, money, originalById, originals, products } from './catalog';
+import { brandById, forOriginal, money, originalById, originals, products } from './catalog';
 import { getBenchTotals, type BenchTotals } from './benchmark';
 import { selectedBottle } from './catalog';
 import { BottleSize } from './BottleSize';
@@ -8,15 +8,12 @@ import { useBench } from './context';
 import { Bottle, EmptyState, Link, SaveButton, SourceNote } from './components';
 import { PricePlot, priceAxis } from './Charts';
 import { Icon } from './Icon';
-import { canSearch, catalogSearchPath, useCatalog } from './catalog-api';
+import { OriginalBrowseCard } from './OriginalBrowseCard';
+import { canSearch, catalogSearchPath, readCatalogTotals, useCatalog } from './catalog-api';
 import type { CatalogIndex } from './catalog-api';
 import type { Criterion } from './types';
 
 const order = ['aventus', 'baccarat-rouge-540', 'lost-cherry', 'black-opium', 'imagination', 'delina', 'libre', 'santal-33', 'tobacco-vanille'];
-const indexThumbnails = new Set([
-  'aventus', 'baccarat-rouge-540', 'black-opium', 'bleu-de-chanel', 'coco-mademoiselle',
-  'delina', 'eros', 'libre', 'lost-cherry', 'naxos', 'santal-33', 'tobacco-vanille',
-]);
 const featuredPages = [['aventus', 'baccarat-rouge-540', 'lost-cherry'], ['black-opium', 'delina', 'libre']];
 
 export function DiscoveryHomePage() {
@@ -48,7 +45,7 @@ export function DiscoveryHomePage() {
   return <div className="discovery-home home-studio">
     <section className="discovery-hero">
       <div className="discovery-intro">
-        <h1>Find your<br />favorite<br />fragrance.</h1>
+        <h1>Find your <br />favorite <br />fragrance.</h1>
         <p className="discovery-lead">Compare fragrance dupes <span>across brands.</span></p>
         <div className="discovery-search-wrap" ref={searchWrap} data-suggestions-open={showSuggestions || undefined}
           onBlur={e => {
@@ -77,7 +74,8 @@ export function DiscoveryHomePage() {
             window.location.hash = `/fragrances${trimmed ? `?q=${encodeURIComponent(trimmed)}` : ''}`;
           }}>
             <Icon name="magnifer-linear" size={22} />
-            <input id="discovery-search" ref={searchInput} autoComplete="off" maxLength={160} placeholder="e.g. Creed Aventus" value={query}
+            <input id="discovery-search" ref={searchInput} autoComplete="off" enterKeyHint="search" maxLength={160}
+              placeholder="e.g. Creed Aventus" value={query}
               aria-controls={showSuggestions ? 'discovery-suggestions' : undefined}
               onFocus={() => setSuggestionsOpen(true)} onClick={() => setSuggestionsOpen(true)}
               onChange={e => { setQuery(e.target.value); setSuggestionsOpen(true); }} />
@@ -128,15 +126,35 @@ export function DiscoveryHomePage() {
         </div>
       </div>
       <div className="index-rows">
-        {collection.map(o => <Link to={`/fragrance/${o.id}`} className="index-card" key={o.id}>
-          <Bottle src={indexThumbnails.has(o.id) ? `/images/index/${o.id}.webp` : o.image} name={`${o.house} ${o.name}`} />
-          <div className="index-copy"><h3>{o.name}</h3><span>{o.house}</span><p>{o.family}</p></div>
-          <span className="index-dupe-action">View dupes<Icon name="arrow-right-linear" size={18} /></span>
-        </Link>)}
+        {collection.map(o => <OriginalBrowseCard key={o.id} original={o} to={`/fragrance/${o.id}`} description={o.family} />)}
       </div>
       <div className="index-bottom"><Link to="/fragrances" className="text-link">View the full index<Icon name="arrow-right-up-linear" size={18} /></Link></div>
     </section>
-    <div className="houses-band"><section className="discovery-houses container"><div><h2>Browse by brand</h2><Link to="/brands" className="text-link">View all {brands.length} brands<Icon name="arrow-right-up-linear" size={18} /></Link></div><div className="house-links">{brands.slice(0, 6).map(b => <Link to={`/brand/${b.id}`} key={b.id}><span>{b.name}</span><Icon name="arrow-right-up-linear" size={19} /></Link>)}</div></section></div>
+    <CatalogTotals />
+  </div>;
+}
+
+function CatalogTotals() {
+  const [totals, setTotals] = useState<{ originals: number; dupes: number }>();
+  const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    readCatalogTotals(controller.signal).then(data => {
+      if (!controller.signal.aborted) setTotals(data);
+    }, () => {
+      if (!controller.signal.aborted) setUnavailable(true);
+    });
+    return () => controller.abort();
+  }, []);
+
+  return <div className="houses-band">
+    <section className="home-catalog-totals container" aria-label="Catalog totals" aria-live="polite">
+      {totals ? <dl>
+        <div><dt>Original fragrances</dt><dd>{totals.originals.toLocaleString('en-US')}</dd></div>
+        <div><dt>Dupes</dt><dd>{totals.dupes.toLocaleString('en-US')}</dd></div>
+      </dl> : <p>{unavailable ? 'Catalog totals are temporarily unavailable.' : 'Loading catalog totals…'}</p>}
+    </section>
   </div>;
 }
 
@@ -162,7 +180,8 @@ export function DataBenchesPage() {
     return () => { controller.abort(); window.removeEventListener('dupebench-change', refresh); };
   }, [metric]);
   const isPrice = metric === 'price';
-  const label = isPrice ? 'Price per mL' : metric === 'community' ? 'DupeBench score' : CRITERIA.find(c => c.key === metric)?.label ?? 'Overall';
+  const label = isPrice ? 'Price per mL' : metric === 'community' ? 'DupeBench score'
+    : CRITERIA.find(c => c.key === metric)?.label ?? 'Your overall score';
   const ranked = useMemo(() => products.flatMap(base => {
     const product = selectedBottle(base, state.bottleSizes);
     if (originalId !== 'all' && product.originalId !== originalId) return [];
@@ -188,9 +207,10 @@ export function DataBenchesPage() {
           <optgroup label="Your ratings"><option value="overall">Your overall score</option>
             {CRITERIA.map(c => <option key={c.key} value={c.key}>{c.label}</option>)}</optgroup>
         </select></label>
-        <div className="bench-scope" aria-live="polite">{!pending && !benchmarkError && <>
-          <strong>{ranked.length} {isPrice ? 'sprays' : ranked.length === 1 ? 'reviewed dupe' : 'reviewed dupes'}</strong>
-          <span>{isPrice ? 'Lowest price per mL first' : 'Highest score first'}</span></>}</div>
+        {!pending && (metric !== 'community' || !benchmarkError) && <div className="bench-scope" aria-live="polite">
+          <strong>{ranked.length} {isPrice ? (ranked.length === 1 ? 'spray' : 'sprays') : (ranked.length === 1 ? 'reviewed dupe' : 'reviewed dupes')}</strong>
+          <span>{isPrice ? 'Lowest price per mL first' : 'Highest score first'}</span>
+        </div>}
       </div>
       {metric === 'community' && benchmarkError ? <p className="rank-status" role="status">DupeBench is unavailable. Try again later.</p>
       : pending ? <p className="rank-status" role="status">Loading DupeBench scores…</p>
@@ -207,8 +227,12 @@ export function DataBenchesPage() {
                 {originalId === 'all' && <Link to={`/fragrance/${p.originalId}`} className="rank-original">{originalById[p.originalId].name}</Link>}
               </div>
             </div>
-            <div className="data-ranked-offer"><strong>{money(p.price)}</strong><BottleSize product={p} /></div>
+            <div className="data-ranked-offer">
+              <span className="ranking-card-caption">Bottle price</span>
+              <strong>{money(p.price)}</strong><BottleSize product={p} />
+            </div>
             <div className="ranking-plot-cell">
+              <span className="ranking-card-caption">{label}</span>
               <div className="ranking-exact"><strong>{isPrice ? money(value, 2) : value.toFixed(1)}<small>{currency}</small></strong>
                 {coverage && <span>{coverage}/6 criteria</span>}{count && <span>{count} {count === 1 ? 'review' : 'reviews'}</span>}</div>
               <span className={isPrice ? 'unit-price-meter' : 'ranking-plot-lane ordinal-lane'} aria-hidden="true">
@@ -217,15 +241,17 @@ export function DataBenchesPage() {
                   <b className="ranking-score-dot" style={{ left: `${(value - 1) * 25}%` }} /></>}
               </span>
             </div>
-            <div className="ranking-actions"><SaveButton id={p.id} /><button onClick={() => compare(p.id)}
+            <div className="ranking-actions"><SaveButton id={p.id} /><button type="button" onClick={() => compare(p.id)}
               aria-label={`${selected ? 'Remove' : 'Compare'} ${p.name}`} aria-pressed={selected} className={`rank-compare ${selected ? 'selected' : ''}`}>
               <Icon name={selected ? 'check-circle-linear' : 'add-circle-linear'} size={16} /><span>{selected ? 'Added' : 'Compare'}</span></button></div>
           </article>;
         })}</div>
         {isPrice && <p className="ranking-axis-caption">Bar scale · $0–{money(axis.max, 2)} per mL</p>}
-      </section> : <EmptyState title={metric === 'community' ? 'No DupeBench reviews yet' : `No ${label.toLowerCase()} scores yet`}
+      </section> : isPrice ? <EmptyState title="No priced sprays for this original"
+        text="Choose another fragrance to compare price per mL." action="Show all originals" onAction={() => setOriginalId('all')} />
+      : <EmptyState title={metric === 'community' ? 'No DupeBench reviews yet' : 'No personal ratings here yet'}
         text={metric === 'community' ? 'Rate a dupe you’ve worn and include your scores in DupeBench.' : 'Rate a dupe you’ve worn to see it here.'} action="Find a fragrance to rate" />}
-      {isPrice && <SourceNote />}
+      {isPrice && ranked.length > 0 && <SourceNote>Prices checked Nov 17–18, 2026. Prices are in USD before tax and shipping.</SourceNote>}
     </div>
   </div>;
 }

@@ -72,6 +72,23 @@ it('loads resized retailer photos and falls back to the original if a thumbnail 
   expect(screen.getByRole('img').hasAttribute('data-photo-pending')).toBe(false);
 });
 
+it('shows bottle cards on later catalog pages and carries the page and search into the detail link', async () => {
+  window.history.replaceState(null, '', '#/fragrances?q=Creed');
+  const next = { ...original, id: 'ref-example', name: 'Royal Woods', image_url: 'https://example.test/woods.jpg' };
+  const fetcher = vi.fn().mockResolvedValueOnce(json({ originals: [original], nextOffset: 24 }))
+    .mockResolvedValueOnce(json({ originals: [next], nextOffset: 48 }));
+  vi.stubGlobal('fetch', fetcher);
+  render(<VerifiedCatalog initialQuery="Creed" fallback={<p>Featured catalog</p>} />);
+  expect(await screen.findByRole('img', { name: 'Creed Aventus' })).toBeTruthy();
+  const pager = screen.getByRole('navigation', { name: 'Catalog pages' });
+  fireEvent.click(within(pager).getByRole('button', { name: 'Next' }));
+  const card = await screen.findByRole('link', { name: /View dupes for Creed Royal Woods/ });
+  expect(within(card).getByRole('img').getAttribute('src')).toBe(next.image_url);
+  expect(card.getAttribute('href')).toBe('#/catalog/ref-example?q=Creed&offset=24');
+  expect(window.location.hash).toBe('#/fragrances?q=Creed&offset=24');
+  window.history.replaceState(null, '', '#/');
+});
+
 it('renders the published bottle photo and its source for an original outside the featured catalog', async () => {
   const image = 'https://image.example.com/royal-oud.jpg';
   const source = 'https://brand.example.com/products/royal-oud';
@@ -88,6 +105,29 @@ it('renders the published bottle photo and its source for an original outside th
   render(<VerifiedOriginalPage id="ref-royal-oud" />);
   expect((await screen.findByRole('img', { name: 'Creed Royal Oud' })).getAttribute('src')).toBe(image);
   expect(screen.getByRole('link', { name: 'Original photo source' }).getAttribute('href')).toBe(source);
+});
+
+it('shows the verified seller market and the seller’s explicit zero-review state', async () => {
+  vi.stubGlobal('fetch', vi.fn().mockResolvedValue(json({
+    original,
+    nextOffset: null,
+    dupes: [{
+      listing_id: 3, dupe_brand: 'Swedish Seller', dupe_name: 'Nordic Woods', format: 'spray',
+      dupe_image_url: 'https://seller.example/nordic-woods.jpg', market_country: 'SE',
+      seller_has_no_reviews: true, vendor_rating: null, vendor_count: null,
+      dupe_product_url: 'https://seller.example/products/nordic-woods',
+      claim_url: 'https://seller.example/products/nordic-woods', mapping_kind: 'brand',
+      identity_url: 'https://creedboutique.com/products/aventus',
+      top_notes: [], heart_notes: [], base_notes: [], unranked_notes: [],
+    }],
+  })));
+  render(<VerifiedOriginalPage id="aventus" />);
+  const card = await screen.findByRole('tab', { name: /Nordic Woods.*Sells in Sweden/ });
+  expect(within(card).getByText('Sells in Sweden')).toBeTruthy();
+  expect(within(card).getByRole('img').getAttribute('src')).toBe('https://seller.example/nordic-woods.jpg');
+  const details = screen.getByRole('region', { name: 'Retailer rating and reviews' });
+  expect(within(details).getByText('No reviews yet at the seller')).toBeTruthy();
+  expect(within(details).getByRole('link').getAttribute('href')).toBe('https://seller.example/products/nordic-woods');
 });
 
 it('renders the featured catalog on a static host with no API response', async () => {

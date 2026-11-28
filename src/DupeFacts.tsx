@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import { Stars } from './components';
 import { Icon } from './Icon';
 
-export function RetailerReviews({ brand, url, rating, count, kind = 'review' }: {
+export function RetailerReviews({ brand, url, rating, count, kind = 'review', sellerHasNoReviews = false }: {
   brand: string; url: string; rating: number | null; count: number | null; kind?: 'rating' | 'review';
+  sellerHasNoReviews?: boolean;
 }) {
   const countText = count == null ? null : `${count.toLocaleString('en-US')} ${kind}${count === 1 ? '' : 's'}`;
   const hasData = rating != null || count != null;
@@ -13,7 +14,7 @@ export function RetailerReviews({ brand, url, rating, count, kind = 'review' }: 
     <div className="dupe-rating-summary">
       {rating != null && <Stars rating={rating} precision={2} />}
       {countText && <span>{countText}</span>}
-      {!hasData && <span>Rating and review count unavailable</span>}
+      {!hasData && <span>{sellerHasNoReviews ? 'No reviews yet at the seller' : 'Rating and review count unavailable'}</span>}
     </div>
     <a href={url} target="_blank" rel="noreferrer">
       {hasData ? `See reviews at ${brand}` : `Check ${brand} for reviews`}<Icon name="arrow-right-up-linear" size={14} />

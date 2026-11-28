@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from './components';
 import { forOriginal, money, originalById, selectedBottle } from './catalog';
@@ -6,6 +6,7 @@ import { DupeDeck, StudioDupeFilters } from './DupeDeck';
 import { DupeDetail, DupeNotes, RetailerReviews } from './DupeFacts';
 import { useBench } from './context';
 import { Icon } from './Icon';
+import { OriginalBrowseCard } from './OriginalBrowseCard';
 import { ComparisonSelection, DupeMembership } from './Workbench';
 import { CollectionAction } from './CollectionAction';
 import { collectionDupe, collectionOriginal } from './collection-fragrances';
@@ -20,39 +21,73 @@ interface CatalogDupe {
   format: 'spray' | 'oil' | 'multiple'; vendor_rating: number | null; vendor_count: number | null;
   rating_method: string | null; top_notes: string[]; heart_notes: string[]; base_notes: string[]; unranked_notes: string[];
   original_edition_unspecified?: boolean;
+  market_country?: string | null;
+  seller_has_no_reviews?: boolean;
 }
 type Detail = { original: CatalogOriginal; dupes: CatalogDupe[]; nextOffset: number | null };
 const PAGE_SIZE = 24;
 
-function Pages({ offset, next, change }: { offset: number; next: number | null; change: (value: number) => void }) {
+function Pages({ offset, next, change, atTop = false }: {
+  offset: number; next: number | null; change: (value: number) => void; atTop?: boolean;
+}) {
   if (!offset && next == null) return null;
-  return <nav className="verified-pages" aria-label="Catalog pages">
-    <button className="button outline" disabled={!offset} onClick={() => change(Math.max(0, offset - PAGE_SIZE))}>Previous</button>
-    <span>Page {Math.floor(offset / PAGE_SIZE) + 1}</span>
-    <button className="button outline" disabled={next == null} onClick={() => { if (next != null) change(next); }}>Next</button>
+  return <nav className={`verified-pages${atTop ? ' verified-pages-top' : ''}`}
+    aria-label={atTop ? 'Catalog pages above results' : 'Catalog pages'}>
+    <button type="button" className="button outline" disabled={!offset}
+      onClick={() => change(Math.max(0, offset - PAGE_SIZE))}>Previous</button>
+    <span aria-current="page">Page {Math.floor(offset / PAGE_SIZE) + 1}</span>
+    <button type="button" className="button outline" disabled={next == null}
+      onClick={() => { if (next != null) change(next); }}>Next</button>
   </nav>;
 }
 
-export function VerifiedCatalog({ initialQuery, fallback }: { initialQuery: string; fallback: ReactNode }) {
+export function browseOffset(value: string | null) {
+  const offset = Number(value);
+  return Number.isInteger(offset) && offset >= 0 && offset <= 10000 && offset % PAGE_SIZE === 0 ? offset : 0;
+}
+
+function browseContext(query: string, offset: number) {
+  const params = [];
+  if (query.trim()) params.push(`q=${encodeURIComponent(query.trim().slice(0, 160))}`);
+  if (offset > 0) params.push(`offset=${offset}`);
+  return params.length ? '?' + params.join('&') : '';
+}
+
+export function VerifiedCatalog({ initialQuery, initialOffset = 0, fallback }: {
+  initialQuery: string; initialOffset?: number; fallback: ReactNode;
+}) {
   const [query, setQuery] = useState(initialQuery.slice(0, 160));
-  const [offset, setOffset] = useState(0);
+  const [offset, setOffset] = useState(initialOffset);
+  const resultsHeading = useRef<HTMLHeadingElement>(null);
   const searching = canSearch(query);
   const path = searching ? catalogSearchPath(query, offset) : null;
   const { result, available, retry } = useCatalog<CatalogIndex>(path, query ? 180 : 0);
   if (result?.status === 'disabled' || (!available && result?.status === 'error')) return fallback;
   const items = result?.data;
-  return <div className="container verified-catalog">
+  function changeQuery(next: string) {
+    setQuery(next);
+    setOffset(0);
+    window.history.replaceState(window.history.state, '', '/#/fragrances' + browseContext(next, 0));
+  }
+  function changePage(next: number) {
+    setOffset(next);
+    window.history.replaceState(window.history.state, '', '/#/fragrances' + browseContext(query, next));
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView?.({ block: 'start' });
+  }
+  return <div className="container verified-catalog catalog-browse">
     <header className="page-heading explore-heading"><h1>Find fragrance dupes</h1></header>
     <div className="explore-controls"><label className="explore-search">
       <Icon name="magnifer-linear" size={21} />
       <input autoComplete="off" maxLength={160} value={query}
-        onChange={event => { setQuery(event.target.value); setOffset(0); }}
+        onChange={event => changeQuery(event.target.value)}
         aria-label="Search original fragrances" placeholder="Search a perfume, house, or edition" />
-      {query && <button onClick={() => { setQuery(''); setOffset(0); }} aria-label="Clear search"><Icon name="close-circle-linear" size={20} /></button>}
+      {query && <button type="button" onClick={() => changeQuery('')} aria-label="Clear search"><Icon name="close-circle-linear" size={20} /></button>}
     </label></div>
+    <h2 className="catalog-results-heading" ref={resultsHeading} tabIndex={-1}>Original fragrances</h2>
     <div aria-live="polite">
+      {searching && !result && <p className="verified-status">Loading fragrances…</p>}
       {!searching && <p className="verified-status">Type at least two letters to search.</p>}
-      {searching && !result && <p className="verified-status">Searching the catalog…</p>}
       {(result?.status === 'error' || result?.status === 'missing' || result?.status === 'limited') && <p className="verified-status">
         {result.status === 'limited' ? 'Too many searches. Wait a moment and try again.' : 'The catalog is temporarily unavailable.'}{' '}
         <button className="text-link" onClick={retry}>Try again</button>
@@ -60,13 +95,16 @@ export function VerifiedCatalog({ initialQuery, fallback }: { initialQuery: stri
       {result?.stale && <p className="verified-status">Showing recently cached results.</p>}
       {items && !items.originals.length && <p className="verified-status">No originals match this search.</p>}
     </div>
-    {items && <><ul className="verified-originals">
-      {items.originals.map(original => <li key={original.id}><Link to={`/catalog/${original.id}${query.trim() ? '?q=' + encodeURIComponent(query.trim()) : ''}`} className="verified-original"
-        aria-label={`${original.house} ${original.name}, ${original.concentration || 'edition unspecified'}, ${original.dupe_count} ${original.dupe_count === 1 ? 'dupe listing' : 'dupe listings'}`}>
-        <div><small>{original.house}</small><strong>{original.name}</strong><span>{original.concentration || 'Edition unspecified'}</span></div>
-        <span className="verified-original-total">{original.dupe_count} {original.dupe_count === 1 ? 'listing' : 'listings'} <Icon name="arrow-right-linear" size={16} /></span>
-      </Link></li>)}
-    </ul><Pages offset={offset} next={items.nextOffset} change={setOffset} /></>}
+    {items && <>
+      <Pages offset={offset} next={items.nextOffset} change={changePage} atTop />
+      {items.originals.length > 0 && <ul className="index-rows verified-originals" aria-label="Original fragrance results">
+        {items.originals.map((original, index) => <li key={original.id}>
+          <OriginalBrowseCard original={original} className="verified-original" to={`/catalog/${original.id}${browseContext(query, offset)}`}
+            description={original.concentration || 'Edition unspecified'} count={original.dupe_count} priority={index < 2} />
+        </li>)}
+      </ul>}
+      <Pages offset={offset} next={items.nextOffset} change={changePage} />
+    </>}
   </div>;
 }
 
@@ -82,8 +120,9 @@ export function VerifiedOriginalPage({ id, fallback }: { id: string; fallback?: 
     window.history.replaceState(window.history.state, '', `#/catalog/${encodeURIComponent(canonicalId)}${query ? '?' + query : ''}`);
   }, [id, canonicalId]);
   if (fallback && (result?.status === 'disabled' || result?.status === 'missing')) return fallback;
-  const query = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('q');
-  const back = query ? '/fragrances?q=' + encodeURIComponent(query) : '/fragrances';
+  const { hash, search } = window.location;
+  const params = new URLSearchParams(hash.startsWith('#/') ? hash.split('?')[1] : search);
+  const back = '/fragrances' + browseContext(params.get('q') ?? '', browseOffset(params.get('offset')));
   return <div className="container studio-page verified-catalog">
     <div className="breadcrumb"><Link to={back}>Find dupes</Link>{detail && <><Icon name="alt-arrow-right-linear" size={13} /><span>{detail.original.name}</span></>}</div>
     {!result && <p className="verified-status" role="status">Loading this fragrance…</p>}
@@ -111,6 +150,7 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
     return {
       id: `listing-${dupe.listing_id}`, name: dupe.dupe_name, brand: dupe.dupe_brand,
       image: dupe.dupe_image_url || offer?.image || '', format: dupe.format,
+      marketCountry: dupe.market_country,
       price: offer?.price ?? null, sizeMl: offer?.sizeMl ?? null, offer, dupe,
     };
   });
@@ -123,7 +163,7 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
         ? 'One listing names this fragrance without specifying the edition.'
         : `${unspecifiedCount} listings name this fragrance without specifying the edition.`}</p>}
     </div><CollectionAction fragrance={collectionOriginal(original)} className="button outline studio-collection-action" /></header>
-    <StudioDupeFilters items={items}>{(matches, reset) => <>
+    <StudioDupeFilters items={items} mobileDisclosure>{(matches, reset) => <>
       {bench && reference && <ComparisonSelection original={original} />}
       <DupeDeck original={{ ...original, image: photo?.image || publishedPhoto || reference?.image,
         sourceUrl: photo?.sourceUrl || original.image_source_url || reference?.sourceUrl || detail.dupes[0]?.identity_url,
@@ -153,7 +193,8 @@ function VerifiedDupeDetails({ dupe, original, price, sizeMl, offer }: {
     reference={`${dupe.mapping_kind === 'brand' ? 'Brand-declared inspiration' : 'Reported similarity'} · ${original.name}${dupe.original_edition_unspecified ? ' · Edition unspecified' : ''}`}
     offer={<>{price != null && <strong>{money(price)}{sizeMl != null && <> / {sizeMl} mL</>}</strong>}<span>{format}</span></>}
     reviews={<RetailerReviews brand={dupe.dupe_brand} url={dupe.dupe_product_url} rating={dupe.vendor_rating}
-      count={dupe.vendor_count} kind={dupe.rating_method?.endsWith('rating_count') ? 'rating' : 'review'} />}>
+      count={dupe.vendor_count} kind={dupe.rating_method?.endsWith('rating_count') ? 'rating' : 'review'}
+      sellerHasNoReviews={dupe.seller_has_no_reviews} />}>
       <DupeNotes notes={notes} />
       <div className="active-actions">
         <a className="button chalk" href={dupe.dupe_product_url} target="_blank" rel="noreferrer">View product <Icon name="arrow-right-up-linear" size={16} /></a>

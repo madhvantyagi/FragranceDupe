@@ -5,7 +5,13 @@
   "outputDirectory": "dist",
   "functions": { "api/analytics.js": { "maxDuration": 10 } },
   "rewrites": [
-    { "source": "/auth/callback", "destination": "/index.html" }
+    { "source": "/auth/callback", "destination": "/index.html" },
+    { "source": "/catalog", "destination": "/index.html" },
+    { "source": "/catalog/:id", "destination": "/index.html" },
+    { "source": "/fragrances", "destination": "/index.html" },
+    { "source": "/brands", "destination": "/index.html" },
+    { "source": "/brands/:name", "destination": "/index.html" },
+    { "source": "/benches", "destination": "/index.html" }
   ],
   "headers": [
     {

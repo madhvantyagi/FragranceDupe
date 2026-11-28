@@ -30,5 +30,61 @@
   "ref-fa860b4bb5ce73c333f13393": {
     "sourceUrl": "https://us.parfums-de-marly.com/products/althair",
     "image": "https://cdn.shopify.com/s/files/1/0555/6279/7250/files/ALTHAIR-PERFUME-125-PACK1-1X1_CENTERED_1_04b177cf-0bde-4900-8332-7f56ec21ad6f.png?v=1758873962&width=420"
+  },
+  "ref-chanel-comete-eau-de-parfum": {
+    "sourceUrl": "https://www.chanel.com/us/fragrance/p/122490/comete-eau-de-parfum-floral-powdery-musky/",
+    "image": "https://www.chanel.com/images/as/w_0.51,h_0.51,c_crop//f_auto,q_auto:good,dpr_1.1/w_640/-44281447.jpg"
+  },
+  "ref-prada-paradoxe-sweet-chemistry-eau-de-parfum": {
+    "sourceUrl": "https://www.prada-beauty.com/fragrance/paradoxe/paradoxe-sweet-chemistry-eau-de-parfum/3614274488005.html",
+    "image": "https://www.prada-beauty.com/dw/image/v2/AAFM_PRD/on/demandware.static/-/Sites-prada-master-catalog/default/dwa9e5431b/images/pdp/Womens%20-%20Packshots%20-2027/Paradoxe/MPL01870%20-%20Sweet%20Chem/Paradoxe_SweetChem_Packshot_90ml.webp?q=70&sfrm=jpg&sh=358&sm=cut&sw=358"
+  },
+  "ref-amouage-overture-41-extrait-de-parfum-41": {
+    "sourceUrl": "https://amouage.com/en-uk/products/overture-41",
+    "image": "https://amouage.com/cdn/shop/files/Overture_41_-_Bottle_-_2048x2048_px.jpg?v=1789634996&width=640"
+  },
+  "ref-amouage-santal-sohar-attar": {
+    "sourceUrl": "https://amouage.com/en-uk/products/attar-santal-sohar-1",
+    "image": "https://amouage.com/cdn/shop/files/Amouage_Attars_2025_CS_Photo_SantalSohar_1.jpg?v=1760091713&width=640"
+  },
+  "ref-boadicea-the-victorious-aqua-sapphire": {
+    "sourceUrl": "https://boadiceaperfume.com/es/products/aqua-sapphire?variant=49101844545883",
+    "image": "https://boadiceaperfume.com/cdn/shop/files/AquaSapphire.jpg?v=1769714647&width=640"
+  },
+  "ref-bond-no-9-tuxedo-park-eau-de-parfum": {
+    "sourceUrl": "https://www.bondno9.com/en-gb/products/bond-no-9-tuxedo-park",
+    "image": "https://www.bondno9.com/cdn/shop/files/TUXEDO-PARK_2857755f-4b6b-48db-bf5d-3595bb2dae0a.png?v=1774012473&width=640"
+  },
+  "ref-giardini-di-toscana-bora-bora-eau-de-parfum": {
+    "sourceUrl": "https://www.profumidinicchia.com/products/bora-bora-giardini-di-toscana-100-ml",
+    "image": "https://www.profumidinicchia.com/cdn/shop/files/Progettosenzatitolo-2023-10-26T140615.924.png?v=1698323293&width=640"
+  },
+  "ref-pernoire-anelo-extrait-de-parfum": {
+    "sourceUrl": "https://pernoire.com/products/anelo",
+    "image": "https://pernoire.com/cdn/shop/files/Anelo_Side_Logo-2.png?v=1776237605&width=640"
+  },
+  "ref-sora-dora-jany-extrait-de-parfum": {
+    "sourceUrl": "https://www.edulge.com/products/jany_extrait",
+    "image": "https://www.edulge.com/cdn/shop/files/SoraDoraJany_1200x1200.png?v=1734612191&width=640"
+  },
+  "ref-byredo-future-memories-eau-de-parfum": {
+    "sourceUrl": "https://www.byredo.com/us_en/p/future-memories-eau-de-parfum?sku=0065240348",
+    "image": "https://www.byredo.com/cdn-cgi/image/format=auto,quality=70/https://www.byredo.com/media/catalog/product/cache/74c1057f7991b4edb2bc7bdaa94de933/b/y/byredo_2602030022_front_100ml.jpg"
+  },
+  "ref-carolina-herrera-212-vip-men-eau-de-toilette": {
+    "sourceUrl": "https://www.carolinaherrera.com/us/en/p-fragrance/212-vip-men?sku=000000000065116790",
+    "image": "https://medias.carolinaherrera.com/medias/sys_master/root/h10/h08/10969576734750/10969359908894/10969359908894.jpg"
+  },
+  "ref-ex-nihilo-outcast-blue-extrait-de-parfum": {
+    "sourceUrl": "https://us.ex-nihilo-paris.com/products/outcast-blue-extrait-de-parfum-extrait-de-parfum",
+    "image": "https://cdn.shopify.com/s/files/1/0873/6250/3001/files/w-ex-nihilo-outcast-blue-extrait-de-parfum-100ml.png?v=1730822098"
+  },
+  "ref-beddbcf79f3a6b4147f6de4e": {
+    "sourceUrl": "https://uk.gissah.com/products/one-only",
+    "image": "https://cdn.shopify.com/s/files/1/0742/8554/7631/files/one-only-a-fruity-floral-fragrance-for-women-2970790.jpg?v=1790854936"
+  },
+  "ref-matiere-premiere-cherry-amber-eau-de-parfum": {
+    "sourceUrl": "https://bloomingdales.ae/matiere-premiere-cherry-amber-eau-de-parfum-middle-east-exclusive-BEA219987274.html",
+    "image": "https://prodheadless.atgwasl.com/on/demandware.static/-/Sites-bloomingdales-master-catalog/default/dw66150def/sfcc-new-blm-production/2/1/9/9/8/219987277_IN.jpg"
   }
 }

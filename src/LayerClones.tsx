@@ -32,6 +32,7 @@ function ClonePicker({ slots, initialNote, onPick, close }: {
   }, []);
   function changePage(next: number) {
     setOffset(next);
+    dialog.current?.scrollTo(0, 0);
     results.current?.scrollTo(0, 0);
   }
 
@@ -106,7 +107,7 @@ export default function LayerClones() {
     </header>
     <section aria-labelledby="layer-bench-title"><div className="layer-section-head"><h2 id="layer-bench-title">Your blend</h2>
       <span aria-live="polite">{count} of 3 layers</span></div>
-      <div className="layer-slots" data-count={count}>{slots.map((clone, i) => <CloneCard key={i} clone={clone} slot={i}
+      <div className="layer-slots">{slots.map((clone, i) => <CloneCard key={i} clone={clone} slot={i}
         choose={() => setPicker({ slot: i, note: 'bergamot' })} remove={() => update(i, null)} />)}</div>
     </section>
     {count > 0 && <><BlendMap profile={profile} slots={slots} />
