@@ -164,13 +164,17 @@ export function DupeDeck<Item extends DupeCard>({ original, items, onReset, memb
               className={`alternative-tab ${selected ? 'is-viewing' : ''}`}>
               <span className="viewing-label">{selected && <>Selected<Icon name="check-circle-linear" size={15} /></>}</span>
               <Bottle src={item.image} name={item.name} sizes="(max-width: 1280px) 194px, 240px" priority={index < 3} />
-              <span className="alternative-tab-brand">{item.brand}</span><strong>{item.name}</strong>
-              <span className="alternative-tab-offer">{money(item.price)}
-                <small>{item.sizeMl ? ` / ${item.sizeMl} mL` : item.price != null ? ' · size unverified' : ''}
-                  {item.format === 'oil' ? ' · Oil' : item.format === 'multiple' ? ' · Multiple formats' : ''}</small>
+              <span className="alternative-tab-identity">
+                <strong className="alternative-tab-name">{item.name}</strong>
+                <span className="alternative-tab-brand">{item.brand}</span>
               </span>
-              <SellerMarket country={item.marketCountry} />
-              <span className="dupe-open-action">Read details<Icon name="alt-arrow-down-linear" size={17} /></span>
+              <span className="alternative-tab-meta">
+                <span className="alternative-tab-offer">{money(item.price)}
+                  <small>{item.sizeMl ? ` / ${item.sizeMl} mL` : item.price != null ? ' · size unverified' : ''}
+                    {item.format === 'oil' ? ' · Oil' : item.format === 'multiple' ? ' · Multiple formats' : ''}</small>
+                </span>
+                <SellerMarket country={item.marketCountry} />
+              </span>
             </button>;
           })}
         </div>

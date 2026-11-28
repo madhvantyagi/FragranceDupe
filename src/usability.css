@@ -61,10 +61,7 @@
 .inspection-instruction { scroll-margin-top: 100px; }
 .alternative-tab { display: flex; flex-direction: column; padding-bottom: 14px; }
 .alternative-tab > .bottle-art { flex: none; height: 142px; }
-.alternative-tab > strong { margin-bottom: auto; }
-.alternative-tab-offer { margin-top: 14px; }
 .viewing-label { width: 100%; min-height: 31px; }
-.dupe-open-action,
 .dupe-read-link {
   display: flex;
   align-items: center;
@@ -81,7 +78,6 @@
   font: 550 13px 'Public Sans', sans-serif;
   margin-top: 16px;
 }
-.dupe-open-action::before,
 .dupe-read-link::before,
 .action-glow::before {
   content: '';
@@ -94,13 +90,8 @@
   opacity: 0;
   transition: opacity 180ms ease;
 }
-.alternative-tab:hover .dupe-open-action::before,
-.alternative-tab:focus-visible .dupe-open-action::before,
 .dupe-read-link:hover::before,
 .dupe-read-link:focus-visible::before { opacity: 1; }
-.alternative-tab:hover { border-color: #917047; background: #fffcf5; }
-.alternative-tab .dupe-open-action > svg { transition: transform 180ms ease; }
-.alternative-tab:hover .dupe-open-action > svg { transform: translateY(2px); }
 .details-reading-bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 0 14px; }
 .details-reading-bar h2 { font: 600 20px 'Hanken Grotesk', sans-serif; letter-spacing: -.3px; }
 .details-reading-bar button { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; min-height: 40px; padding: 8px 12px; border: 1px solid #203e3445; border-radius: 3px; }
@@ -155,7 +146,6 @@
   .details-reading-bar { gap: 12px; padding-bottom: 10px; }
   .details-reading-bar h2 { font-size: 19px; }
   .details-reading-bar button { font-size: 11px; }
-  .dupe-open-action { min-height: 44px; font-size: 13px; }
   .compact-compare-tray { width: auto; gap: 12px; padding: 9px 12px; }
   .compact-compare-tray .tray-photos { display: none; }
   .compact-compare-tray .button { font-size: 13px; }
@@ -163,8 +153,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .action-glow::before { animation: none; opacity: .2; }
-  .alternative-tab .dupe-open-action > svg { transition: none; }
-  .alternative-tab:hover .dupe-open-action > svg { transform: none; }
 }
 
 /* Selection stays in the masthead instead of covering the content. */
@@ -179,9 +167,7 @@
 .dupe-rail-controls > button:disabled { opacity: .35; }
 .dupe-rail-controls > button:not(:disabled):hover { border-color: var(--rust); background: #eee5d8; }
 .arrow-back { transform: rotate(180deg); }
-.alternative-tab > strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.16em; margin-bottom: 0; font-size: 25px; line-height: 1.08; }
 .alternative-tab > .bottle-art img { transform: none; }
-.alternative-tab.is-viewing .dupe-open-action::before { animation: action-breathe 3s ease-in-out 2; }
 .ranking-actions { flex-wrap: wrap; justify-content: center; }
 .ranking-read-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-basis: 100%; min-height: 32px; font-size: 12px; color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
 .ranking-read-link:hover { color: var(--rust); }
@@ -204,9 +190,6 @@
   .inspection-instruction > span:first-child { font-size: 13px; }
   .dupe-rail-controls { align-self: flex-end; }
   .alternative-tab > .bottle-art { height: 122px; }
-  .alternative-tab > strong { font-size: 24px; }
-  .alternative-tab-offer { margin-top: 11px; }
-  .dupe-open-action { margin-top: 12px; }
   .ranking-actions { flex-wrap: nowrap; }
   .ranking-read-link { flex-basis: auto; margin-right: auto; font-size: 12px; }
 }
@@ -216,9 +199,6 @@
   .home-studio .discovery-search { gap: 7px; padding-left: 12px; }
   .home-studio .discovery-search input { font-size: 12px; }
   .home-studio .discovery-search button { min-width: 93px; padding: 0 10px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .alternative-tab.is-viewing .dupe-open-action::before { animation: none; opacity: .2; }
 }
 .discovery-houses { grid-template-columns: minmax(0,.85fr) minmax(0,1.5fr); }
 .discovery-houses > div { min-width: 0; }

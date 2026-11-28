@@ -310,9 +310,9 @@
       ],
       "catalogListings": 275,
       "verifiedListings": 171,
-      "match": "representative",
-      "imageNote": "ambergris",
-      "image": "/images/notes/d7aebc707c023070d0a4.webp"
+      "match": "direct",
+      "imageNote": "ambroxan",
+      "image": "/images/notes/9c349f4753066df9f0e0.webp"
     },
     "agarwood (oud)": {
       "label": "agarwood (oud)",
@@ -2732,7 +2732,9 @@
       ],
       "catalogListings": 23,
       "verifiedListings": 12,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "african marigold",
+      "image": "/images/notes/c28c933c190bc40d10a9.webp"
     },
     "rice": {
       "label": "Rice",
@@ -3513,7 +3515,9 @@
       "variants": [],
       "catalogListings": 14,
       "verifiedListings": 8,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "balsam fir",
+      "image": "/images/notes/0084dd3bd062288a89e1.webp"
     },
     "java vetiver oil": {
       "label": "Java Vetiver Oil",
@@ -3924,7 +3928,9 @@
       ],
       "catalogListings": 10,
       "verifiedListings": 7,
-      "match": "missing"
+      "match": "direct",
+      "imageNote": "tobacco flower",
+      "image": "/images/notes/8339796428a475f52d5b.webp"
     },
     "mexican chocolate": {
       "label": "Mexican chocolate",
@@ -4167,7 +4173,9 @@
       ],
       "catalogListings": 9,
       "verifiedListings": 6,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "balsam fir",
+      "image": "/images/notes/0084dd3bd062288a89e1.webp"
     },
     "indian tuberose": {
       "label": "Indian Tuberose",
@@ -4591,7 +4599,9 @@
       "variants": [],
       "catalogListings": 5,
       "verifiedListings": 5,
-      "match": "missing"
+      "match": "direct",
+      "imageNote": "evernyl",
+      "image": "/images/notes/7aa5f648f63922b606c0.webp"
     },
     "milky accord": {
       "label": "Milky Accord",
@@ -4618,7 +4628,9 @@
       ],
       "catalogListings": 5,
       "verifiedListings": 5,
-      "match": "missing"
+      "match": "direct",
+      "imageNote": "tobacco flower",
+      "image": "/images/notes/8339796428a475f52d5b.webp"
     },
     "muguet": {
       "label": "Muguet",
@@ -4856,7 +4868,9 @@
       ],
       "catalogListings": 8,
       "verifiedListings": 4,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "african marigold",
+      "image": "/images/notes/c28c933c190bc40d10a9.webp"
     },
     "tuscan iris": {
       "label": "Tuscan Iris",
@@ -5848,7 +5862,9 @@
       ],
       "catalogListings": 3,
       "verifiedListings": 3,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "dried fruits",
+      "image": "/images/notes/700ea913978ce15e14b3.webp"
     },
     "ethyl maltol": {
       "label": "Ethyl Maltol",
@@ -6730,7 +6746,9 @@
       "variants": [],
       "catalogListings": 3,
       "verifiedListings": 2,
-      "match": "missing"
+      "match": "direct",
+      "imageNote": "african marigold",
+      "image": "/images/notes/c28c933c190bc40d10a9.webp"
     },
     "ambery accord": {
       "label": "Ambery Accord",
@@ -6848,7 +6866,9 @@
       ],
       "catalogListings": 3,
       "verifiedListings": 2,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "dried fruits",
+      "image": "/images/notes/700ea913978ce15e14b3.webp"
     },
     "egyptian balsam": {
       "label": "Egyptian Balsam",
@@ -7318,7 +7338,9 @@
       ],
       "catalogListings": 2,
       "verifiedListings": 2,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "dried fruits",
+      "image": "/images/notes/700ea913978ce15e14b3.webp"
     },
     "exotic woods": {
       "label": "Exotic Woods",
@@ -11508,7 +11530,9 @@
       "variants": [],
       "catalogListings": 1,
       "verifiedListings": 1,
-      "match": "missing"
+      "match": "representative",
+      "imageNote": "dried fruits",
+      "image": "/images/notes/700ea913978ce15e14b3.webp"
     },
     "dry wood accord": {
       "label": "Dry Wood Accord",
@@ -29432,6 +29456,42 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 500,
       "height": 500
+    },
+    "/images/notes/c28c933c190bc40d10a9.webp": {
+      "title": "Tagetes erecta orange marigold closeup.jpg",
+      "artist": "AbhinavAnkur",
+      "source": "https://commons.wikimedia.org/wiki/File:Tagetes_erecta_orange_marigold_closeup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 250,
+      "height": 333
+    },
+    "/images/notes/8339796428a475f52d5b.webp": {
+      "title": "Nicotiana tabacum 'Tobacco' (Solanaceae) flower.JPG",
+      "artist": "Magnus Manske",
+      "source": "https://commons.wikimedia.org/wiki/File:Nicotiana_tabacum_%27Tobacco%27_(Solanaceae)_flower.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 720,
+      "height": 540
+    },
+    "/images/notes/7aa5f648f63922b606c0.webp": {
+      "title": "Evernyl structure, PubChem CID 78435",
+      "artist": "PubChem, U.S. National Library of Medicine",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/78435#section=2D-Structure",
+      "license": "PubChem image reuse",
+      "licenseUrl": "https://pubchem.ncbi.nlm.nih.gov/citations.html",
+      "width": 250,
+      "height": 250
+    },
+    "/images/notes/9c349f4753066df9f0e0.webp": {
+      "title": "Ambroxan structure, PubChem CID 10857465",
+      "artist": "PubChem, U.S. National Library of Medicine",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10857465#section=2D-Structure",
+      "license": "PubChem image reuse",
+      "licenseUrl": "https://pubchem.ncbi.nlm.nih.gov/citations.html",
+      "width": 250,
+      "height": 250
     }
   }
 }

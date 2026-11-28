@@ -130,11 +130,10 @@ export function DiscoveryHomePage() {
       </div>
       <div className="index-bottom"><Link to="/fragrances" className="text-link">View the full index<Icon name="arrow-right-up-linear" size={18} /></Link></div>
     </section>
-    <CatalogTotals />
   </div>;
 }
 
-function CatalogTotals() {
+export function CatalogTotals() {
   const [totals, setTotals] = useState<{ originals: number; dupes: number }>();
   const [unavailable, setUnavailable] = useState(false);
 
@@ -148,14 +147,15 @@ function CatalogTotals() {
     return () => controller.abort();
   }, []);
 
-  return <div className="houses-band">
-    <section className="home-catalog-totals container" aria-label="Catalog totals" aria-live="polite">
-      {totals ? <dl>
+  return <section className="home-catalog-totals container" aria-label="Catalog totals" aria-live="polite">
+    {totals ? <>
+      <dl>
         <div><dt>Original fragrances</dt><dd>{totals.originals.toLocaleString('en-US')}</dd></div>
         <div><dt>Dupes</dt><dd>{totals.dupes.toLocaleString('en-US')}</dd></div>
-      </dl> : <p>{unavailable ? 'Catalog totals are temporarily unavailable.' : 'Loading catalog totals…'}</p>}
-    </section>
-  </div>;
+      </dl>
+      <p className="home-catalog-growth">And growing every day.</p>
+    </> : <p>{unavailable ? 'Catalog totals are temporarily unavailable.' : 'Loading catalog totals…'}</p>}
+  </section>;
 }
 
 type Metric = 'price' | 'community' | 'overall' | Criterion;

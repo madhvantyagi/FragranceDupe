@@ -104,6 +104,7 @@
 .home-catalog-totals dl > div + div { border-inline-start: 1px solid #f7ede035; }
 .home-catalog-totals dt { color: #ebd9c6; font-size: .71rem; font-weight: 550; letter-spacing: .085em; text-transform: uppercase; }
 .home-catalog-totals dd { margin: 0; font: 550 clamp(2.1rem, 5vw, 3.6rem)/1.06 var(--headline); font-variant-numeric: lining-nums tabular-nums; }
+.home-catalog-growth { margin-top: 12px; color: #ebd9c6; font: 450 .94rem/1.35 var(--serif); }
 
 .brand-catalog { padding-block: clamp(28px, 4.5vw, 65px); }
 .brand-catalog .page-heading { padding-block: 0; margin-bottom: 24px; }

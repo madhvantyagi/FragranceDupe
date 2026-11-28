@@ -23,7 +23,8 @@ export function DupeMembership({ id, name }: { id: string; name: string }) {
     <button className={selected ? 'in-comparison' : ''} onClick={() => compare(id)}
       aria-label={`${selected ? 'Remove' : 'Compare'} ${name}`} aria-pressed={selected}>
       <span className="compare-square">{selected && <Icon name="check-circle-linear" size={15} />}</span>
-      {selected ? 'Added to compare' : 'Add to compare'}
+      <span className="dupe-compare-label">{selected ? 'Added to compare' : 'Add to compare'}</span>
+      <span className="dupe-compare-label-short">{selected ? 'Added' : 'Compare'}</span>
     </button>
     <SaveButton id={id} />
   </>;

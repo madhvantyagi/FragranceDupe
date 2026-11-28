@@ -137,7 +137,7 @@
     },
     "ambroxan": {
       "label": "Ambroxan",
-      "image": "/images/notes/d7aebc707c023070d0a4.webp",
+      "image": "/images/notes/9c349f4753066df9f0e0.webp",
       "frequency": 171
     },
     "agarwood": {
@@ -1102,7 +1102,7 @@
     },
     "marigold": {
       "label": "Marigold",
-      "image": null,
+      "image": "/images/notes/c28c933c190bc40d10a9.webp",
       "frequency": 12
     },
     "rice": {
@@ -1447,7 +1447,7 @@
     },
     "fir balsam": {
       "label": "Fir Balsam",
-      "image": null,
+      "image": "/images/notes/0084dd3bd062288a89e1.webp",
       "frequency": 8
     },
     "java vetiver oil": {
@@ -1632,7 +1632,7 @@
     },
     "tobacco blossom": {
       "label": "tobacco blossom",
-      "image": null,
+      "image": "/images/notes/8339796428a475f52d5b.webp",
       "frequency": 7
     },
     "mexican chocolate": {
@@ -1747,7 +1747,7 @@
     },
     "fir resin": {
       "label": "fir resin",
-      "image": null,
+      "image": "/images/notes/0084dd3bd062288a89e1.webp",
       "frequency": 6
     },
     "indian tuberose": {
@@ -1967,7 +1967,7 @@
     },
     "evernyl": {
       "label": "Evernyl",
-      "image": null,
+      "image": "/images/notes/7aa5f648f63922b606c0.webp",
       "frequency": 5
     },
     "milky accord": {
@@ -1982,7 +1982,7 @@
     },
     "tobacco flower": {
       "label": "tobacco flower",
-      "image": null,
+      "image": "/images/notes/8339796428a475f52d5b.webp",
       "frequency": 5
     },
     "white rose": {
@@ -2102,7 +2102,7 @@
     },
     "tagetes": {
       "label": "Tagetes",
-      "image": null,
+      "image": "/images/notes/c28c933c190bc40d10a9.webp",
       "frequency": 4
     },
     "tuscan iris": {
@@ -2647,7 +2647,7 @@
     },
     "dry fruits": {
       "label": "Dry Fruits",
-      "image": null,
+      "image": "/images/notes/700ea913978ce15e14b3.webp",
       "frequency": 3
     },
     "ethyl maltol": {
@@ -3152,7 +3152,7 @@
     },
     "african marigold": {
       "label": "African marigold",
-      "image": null,
+      "image": "/images/notes/c28c933c190bc40d10a9.webp",
       "frequency": 2
     },
     "ambery accord": {
@@ -3227,7 +3227,7 @@
     },
     "dried fruit": {
       "label": "Dried Fruit",
-      "image": null,
+      "image": "/images/notes/700ea913978ce15e14b3.webp",
       "frequency": 2
     },
     "egyptian balsam": {
@@ -3507,7 +3507,7 @@
     },
     "dried fruit accord": {
       "label": "dried fruit accord",
-      "image": null,
+      "image": "/images/notes/700ea913978ce15e14b3.webp",
       "frequency": 2
     },
     "exotic woods": {
@@ -5374,6 +5374,42 @@
       "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
       "width": 500,
       "height": 500
+    },
+    "/images/notes/c28c933c190bc40d10a9.webp": {
+      "title": "Tagetes erecta orange marigold closeup.jpg",
+      "artist": "AbhinavAnkur",
+      "source": "https://commons.wikimedia.org/wiki/File:Tagetes_erecta_orange_marigold_closeup.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "width": 250,
+      "height": 333
+    },
+    "/images/notes/8339796428a475f52d5b.webp": {
+      "title": "Nicotiana tabacum 'Tobacco' (Solanaceae) flower.JPG",
+      "artist": "Magnus Manske",
+      "source": "https://commons.wikimedia.org/wiki/File:Nicotiana_tabacum_%27Tobacco%27_(Solanaceae)_flower.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 720,
+      "height": 540
+    },
+    "/images/notes/7aa5f648f63922b606c0.webp": {
+      "title": "Evernyl structure, PubChem CID 78435",
+      "artist": "PubChem, U.S. National Library of Medicine",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/78435#section=2D-Structure",
+      "license": "PubChem image reuse",
+      "licenseUrl": "https://pubchem.ncbi.nlm.nih.gov/citations.html",
+      "width": 250,
+      "height": 250
+    },
+    "/images/notes/9c349f4753066df9f0e0.webp": {
+      "title": "Ambroxan structure, PubChem CID 10857465",
+      "artist": "PubChem, U.S. National Library of Medicine",
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/10857465#section=2D-Structure",
+      "license": "PubChem image reuse",
+      "licenseUrl": "https://pubchem.ncbi.nlm.nih.gov/citations.html",
+      "width": 250,
+      "height": 250
     }
   },
   "aliases": {

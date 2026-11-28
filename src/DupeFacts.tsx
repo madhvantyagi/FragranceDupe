@@ -46,7 +46,10 @@ export function DupeNotes({ notes }: { notes: string[] }) {
     <ul className="active-note-list">{notes.map(note => {
       const image = index ? noteImage(index, note) : undefined;
       return <li key={note} className="note-chip">
-        <span className="note-chip-photo" aria-hidden="true">{image ? <img src={image} alt="" width="40" height="40" loading="lazy" decoding="async" /> : index && note.charAt(0)}</span>
+        <span className="note-chip-photo" aria-hidden="true">{image ? <picture>
+          <source media="(max-width: 760px)" srcSet={image.replace(/^\/images\/notes\//, '/images/note-thumbnails/')} />
+          <img src={image} alt="" width="40" height="40" loading="lazy" decoding="async" />
+        </picture> : index && note.charAt(0)}</span>
         <span className="note-chip-name">{note}</span>
       </li>;
     })}</ul>

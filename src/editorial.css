@@ -344,11 +344,8 @@
 .selection-strip button { display: grid; place-items: center; min-height: 36px; min-width: 32px; color: var(--rust); }
 .selection-strip .text-link { margin-left: auto; }
 .inspection-instruction h2 { font: 440 28px/1 var(--serif); }
-.dupe-open-action,
 .dupe-read-link { background: var(--forest); border-color: var(--forest); }
-.dupe-open-action::before,
 .dupe-read-link::before { display: none; }
-.alternative-tab:hover .dupe-open-action > svg { transform: none; }
 
 .compare-page .studio-heading { align-items: center; padding-block: 32px 24px; }
 .compare-reference-name { margin-top: 10px; font-size: 14px; color: var(--muted); }
@@ -493,10 +490,42 @@
   .featured-controls button { width: 44px; height: 44px; }
 
   .home-price-study { grid-template-columns: 1fr; gap: 9px; padding: 21px var(--gutter); }
-  .home-price-study > div { gap: 8px; padding-bottom: 10px; }
-  .home-price-study > div > .text-link { grid-row: auto; max-width: none; align-self: center; margin: 0; }
-  .home-price-study .plot-axis { margin-top: 7px; }
-  .home-price-study .plot-row { min-height: 40px; padding-block: 6px; }
+  .home-price-study > div { gap: 8px 12px; padding-bottom: 0; }
+  .home-price-study > div > .text-link {
+    grid-row: auto;
+    max-width: none;
+    min-height: 44px;
+    align-self: center;
+    margin: 0;
+    font-size: .875rem;
+  }
+
+  :is(.home-price-study, .inspection-data) .price-plot .plot-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 12px;
+    min-height: 48px;
+    padding-block: 7px;
+  }
+
+  :is(.home-price-study, .inspection-data) .price-plot .plot-label { gap: 2px; }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-label strong { font-size: .875rem; }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-label small { font-size: .75rem; }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-lane { grid-column: 1 / -1; grid-row: 2; }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-value {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: .9375rem;
+  }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-axis {
+    display: block;
+    height: auto;
+    margin-top: 5px;
+    font-size: .6875rem;
+  }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-axis > span { display: none; }
+  :is(.home-price-study, .inspection-data) .price-plot .plot-axis > div > span:not(
+    :first-child, :last-child, :nth-child(2):nth-last-child(2), :nth-child(3):nth-last-child(3)
+  ) { display: none; }
 
   .brand-directory-row { grid-template-columns: minmax(0, 1fr) 54px 29px; }
   .method-criterion { grid-template-columns: 1fr 25px; }
@@ -559,7 +588,7 @@
 .button:disabled { opacity: .55; }
 
 .site-header .header-compare, .home-studio .discovery-search button,
-.button.primary, .dupe-open-action, .dupe-read-link, .index-dupe-action,
+.button.primary, .dupe-read-link, .index-dupe-action,
 .index-genders > button.active, .ranking-actions .rank-compare.selected {
   --walnut-light: color-mix(in srgb, var(--walnut), var(--deep-chocolate) 9%);
   --walnut-shade: color-mix(in srgb, var(--walnut), var(--deep-chocolate) 24%);
@@ -578,7 +607,7 @@
 .site-header .header-compare-count { font-variant-numeric: tabular-nums; }
 .site-header .header-compare:hover, .home-studio .discovery-search button:hover,
 .button.primary:not(:disabled):hover, .dupe-read-link:hover,
-.alternative-tab:hover .dupe-open-action, .index-card:hover .index-dupe-action,
+.index-card:hover .index-dupe-action,
 .index-genders > button.active:hover, .ranking-actions .rank-compare.selected:hover {
   --walnut-shade: color-mix(in srgb, var(--walnut), var(--deep-chocolate) 16%);
   background: var(--walnut-finish);
@@ -588,7 +617,7 @@
 .site-header .header-compare[aria-current="page"] { box-shadow: inset 0 1px 2px #fff2dc30, 0 2px 5px #3c200f20; }
 .site-header .header-compare:active, .home-studio .discovery-search button:active,
 .button.primary:not(:disabled):active, .dupe-read-link:active,
-.alternative-tab:active .dupe-open-action, .index-card:active .index-dupe-action,
+.index-card:active .index-dupe-action,
 .index-genders > button.active:active, .ranking-actions .rank-compare.selected:active {
   box-shadow: inset 0 2px 5px #3c200f55, 0 1px 2px #3c200f20;
 }
@@ -616,6 +645,7 @@
 .houses-band .house-links a { color: #efe9dd; border: 0; }
 .houses-band .house-links a:hover { color: white; background: #fff8e909; }
 .site-footer.compact-footer { margin-top: 0; border: 0; padding-block: 23px; }
+.home-footer .site-footer.compact-footer { background: transparent; }
 .houses-band :focus-visible, .compact-footer :focus-visible { outline-color: #ffdeb0; }
 .active-alternative { background-color: var(--charcoal); }
 [data-brand="oakcha"], [data-brand="dua"], [data-brand="zara"] { --meter: #373739; }
@@ -1225,14 +1255,16 @@ body .filter-search:focus-within, body .explore-search:focus-within {
   color: #fcf5e7;
 }
 
-/* Dupe cards: larger photos, quieter type, compact action, moss selection. */
+/* Dupe cards */
+body .alternative-tabs { min-height: 0; }
 body .alternative-tab {
-  padding: 0 14px 14px;
+  --dupe-card-inset: 14px;
+  padding: 0 var(--dupe-card-inset) 12px;
   border: 1px solid #6d766730;
   border-bottom: 0;
   transition: box-shadow var(--quick), background-color var(--quick);
 }
-body .alternative-tab:hover { border-color: #6d766730; background: #fbf9f3; box-shadow: none; }
+body .alternative-tab:not(.is-viewing):hover { border-color: #917047; background: #fffcf5; }
 body .alternative-tab.is-viewing {
   outline: 0;
   border-color: #873a29;
@@ -1266,33 +1298,50 @@ body .alternative-tab .viewing-label {
 body .alternative-tab.is-viewing .viewing-label { padding: 5px 8px; background: #873a29; color: #fbf3e6; }
 body .alternative-tab.is-viewing .viewing-label svg { width: 12px; height: 12px; }
 body .alternative-tab > .bottle-art {
-  width: calc(100% + 28px);
+  width: calc(100% + 2 * var(--dupe-card-inset));
   max-width: none;
   height: 236px;
-  margin: 0 -14px 14px;
+  margin: 0 calc(-1 * var(--dupe-card-inset)) 0;
   padding: 6px 10px;
   background: #fff;
   mix-blend-mode: normal;
 }
 body .alternative-tab > .bottle-art img { transform: none; }
-body .alternative-tab .alternative-tab-brand { font-size: 10px; letter-spacing: .16em; }
-body .alternative-tab > strong {
-  min-height: 2.3em;
-  margin-top: 4px;
-  font-size: 20px;
-  line-height: 1.15;
-  letter-spacing: -.01em;
+.alternative-tab-identity {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  margin-block: 11px 10px;
+  overflow-wrap: anywhere;
 }
-body .alternative-tab .alternative-tab-offer { margin-top: 8px; font-size: 13px; }
-body .alternative-tab .alternative-tab-offer small { font-size: 11px; }
-body .alternative-tab .dupe-open-action {
-  min-height: 34px;
-  margin-top: 11px;
-  padding: 6px 13px;
-  font-size: 12px;
-  letter-spacing: .03em;
+
+.alternative-tab-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  color: var(--ink);
+  font: 550 clamp(1.25rem, 1.75vw, 1.55rem)/1.06 var(--serif);
+  letter-spacing: -.018em;
 }
-body .alternative-tab .dupe-open-action > svg { width: 14px; height: 14px; }
+
+.alternative-tab .alternative-tab-brand {
+  font: 550 .8125rem/1.25 'Hanken Grotesk', sans-serif;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.alternative-tab-meta { display: grid; justify-items: start; gap: 4px; width: 100%; }
+body .alternative-tab .alternative-tab-offer { margin: 0; font-size: .875rem; line-height: 1.25; overflow-wrap: anywhere; }
+body .alternative-tab .alternative-tab-offer small { font-size: .75rem; line-height: 1.25; }
+.alternative-tab .seller-market {
+  gap: 5px;
+  margin: 0;
+  font: 600 .75rem/1.25 'Hanken Grotesk', sans-serif;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+.dupe-compare-label-short { display: none; }
 
 /* Dupe details: square edges, editorial type, retailer claim marked as such. */
 body .dupe-detail { border-radius: 0; }
@@ -1380,7 +1429,8 @@ body .dupe-detail { border-radius: 0; }
   font-style: normal;
   color: #cdbf9d;
 }
-.note-chip-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.note-chip-photo :is(picture, img) { display: block; width: 100%; height: 100%; }
+.note-chip-photo img { object-fit: cover; }
 @media (max-width: 620px) {
   .dupe-detail .dupe-review-fact { padding: 8px 0 0; }
   .dupe-detail .dupe-note-fact .active-note-list { gap: 12px 20px; }
