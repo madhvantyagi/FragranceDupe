@@ -11,7 +11,6 @@ import { OriginalStudioPage, ComparisonStudioPage } from './Workbench';
 import ReviewDialog from './ReviewDialog';
 import SearchDialog from './SearchDialog';
 import { VerifiedOriginalPage } from './VerifiedCatalog';
-import AnalyticsPreference from './AnalyticsPreference';
 import PageErrorBoundary from './PageErrorBoundary';
 import type { Product } from './types';
 
@@ -72,7 +71,7 @@ export default function App() {
   else page = <NotFoundPage />;
   const active = segments[0] || 'home';
   const collectionPage = active === 'profile' && (collectionShelf === 'owned' || collectionShelf === 'wishlist');
-  const footer = <footer className="site-footer compact-footer"><span>© 2026 DupeFragrance</span><AnalyticsPreference /><Link to="/method">How ratings and sources work<Icon name="arrow-right-up-linear" size={14} /></Link></footer>;
+  const footer = <footer className="site-footer compact-footer"><span>© 2026 DupeFragrance</span><Link to="/method">How ratings and sources work<Icon name="arrow-right-up-linear" size={14} /></Link></footer>;
   return <BenchContext.Provider value={{ ...bench, rate: product => { if (bench.checkReady()) setRatingProduct(product); }, notify }}>
     <a className="skip-link" href="#main-content" onClick={e => { e.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
     <header className="site-header"><div className="header-inner"><Link to="/" className="wordmark" aria-label="DupeFragrance home"><img src="/wordmark.svg?v=2" alt="DupeFragrance" width="698" height="60" /></Link>

@@ -21,6 +21,9 @@ test.beforeEach(async ({ page }) => {
       return route.fulfill({ headers, json: { access_token: accessToken, refresh_token: 'test-refresh-token', token_type: 'bearer', expires_in: 3600, user } });
     }
     if (path.endsWith('/auth/v1/user')) return route.fulfill({ headers, json: user });
+    if (path.endsWith('/dube_profiles') && route.request().method() === 'GET') {
+      return route.fulfill({ headers, json: { display_name: 'Fragrance fan' } });
+    }
     return route.fulfill({ headers, json: [] });
   });
 });
@@ -36,7 +39,9 @@ async function captureAnalytics(page) {
 }
 
 async function openPreferences(page) {
-  await page.getByText('Analytics preferences', { exact: true }).click();
+  await expect(page.getByRole('contentinfo').getByText(/analytics|privacy preferences/i)).toHaveCount(0);
+  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await page.getByText('Privacy preferences', { exact: true }).click();
   return page.getByRole('checkbox', { name: 'Share usage analytics' });
 }
 

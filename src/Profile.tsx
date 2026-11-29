@@ -1,6 +1,7 @@
 import type { User } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
+import AnalyticsPreference from './AnalyticsPreference';
 import { supabase as client } from './auth';
 import { useAuth } from './AuthGate';
 import { Link } from './components';
@@ -51,6 +52,7 @@ export default function Profile({ initialShelf }: { initialShelf: CollectionShel
           {!user.is_anonymous && <button type="button" className="text-link" onClick={leave} disabled={busy}>{busy ? 'Signing out…' : 'Sign out'}</button>}
         </div>
         {error && <p role="alert">{error}</p>}
+        <AnalyticsPreference />
       </aside>
     </div>
   </div>;

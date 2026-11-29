@@ -12,7 +12,7 @@ export default function AnalyticsPreference() {
   const privacySignal = browserPrivacySignal();
   if (!analyticsEnabled && !vercelAnalyticsEnabled) return null;
   return <details className="analytics-preference">
-    <summary>Analytics preferences</summary>
+    <summary>Privacy preferences</summary>
     {vercelAnalyticsEnabled && <>
       <p>Vercel Analytics counts visitors and page views by section and shows approximate visitor locations.</p>
       <label><input type="checkbox" checked={webAllowed} disabled={privacySignal}

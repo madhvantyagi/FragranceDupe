@@ -110,9 +110,8 @@ test('guest Web Analytics counts default traffic, redacts URLs, and respects opt
   });
 
   await page.goto('/?utm_source=synthetic-private-value#/catalog/aventus?query=synthetic-private-value');
-  await page.getByText('Analytics preferences', { exact: true }).click();
+  await expect(page.getByRole('contentinfo').getByText(/analytics|privacy preferences/i)).toHaveCount(0);
   const choice = page.getByRole('checkbox', { name: 'Share page view analytics' });
-  await expect(choice).toBeChecked();
   const origin = new URL(page.url()).origin;
   await expect.poll(() => hits).toEqual([{ type: 'pageview', url: origin + '/catalog', route: '/catalog' }]);
 
@@ -124,6 +123,10 @@ test('guest Web Analytics counts default traffic, redacts URLs, and respects opt
 
   await navigate('Notes');
   await expect.poll(() => hits.at(-1)).toEqual({ type: 'pageview', url: origin + '/notes', route: '/notes' });
+  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await page.getByText('Privacy preferences', { exact: true }).click();
+  await expect(choice).toBeChecked();
+  await expect.poll(() => hits.at(-1)?.route).toBe('/profile');
   const count = hits.length;
   await choice.uncheck();
   await navigate('Rankings');
@@ -131,7 +134,8 @@ test('guest Web Analytics counts default traffic, redacts URLs, and respects opt
   expect(hits).toHaveLength(count);
   expect(scriptLoads).toBe(1);
   await page.reload();
-  await page.getByText('Analytics preferences', { exact: true }).click();
+  await page.getByRole('link', { name: 'Account', exact: true }).click();
+  await page.getByText('Privacy preferences', { exact: true }).click();
   await expect(choice).not.toBeChecked();
   expect(scriptLoads).toBe(1);
 });
@@ -139,8 +143,8 @@ test('guest Web Analytics counts default traffic, redacts URLs, and respects opt
 test('guest Web Analytics skips a saved opt-out and browser privacy signals', async ({ page }) => {
   test.skip(process.env.VITE_VERCEL_ENV !== 'production', 'Build with VITE_VERCEL_ENV=production');
   await page.addInitScript(() => localStorage.setItem('dube-analytics-choice', 'no'));
-  await page.goto('/');
-  const preferences = page.getByText('Analytics preferences', { exact: true });
+  await page.goto('/#/profile');
+  const preferences = page.getByText('Privacy preferences', { exact: true });
   const choice = page.getByRole('checkbox', { name: 'Share page view analytics' });
   await preferences.click();
   await expect(choice).not.toBeChecked();
