@@ -39,7 +39,9 @@ async function captureAnalytics(page) {
 }
 
 async function openPreferences(page) {
-  await expect(page.getByRole('contentinfo').getByText(/analytics|privacy preferences/i)).toHaveCount(0);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toBeVisible();
+  await expect(footer.getByText(/analytics|privacy preferences/i)).toHaveCount(0);
   await page.getByRole('link', { name: 'Account', exact: true }).click();
   await page.getByText('Privacy preferences', { exact: true }).click();
   return page.getByRole('checkbox', { name: 'Share usage analytics' });

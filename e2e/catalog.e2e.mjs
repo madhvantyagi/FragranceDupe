@@ -110,7 +110,9 @@ test('guest Web Analytics counts default traffic, redacts URLs, and respects opt
   });
 
   await page.goto('/?utm_source=synthetic-private-value#/catalog/aventus?query=synthetic-private-value');
-  await expect(page.getByRole('contentinfo').getByText(/analytics|privacy preferences/i)).toHaveCount(0);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toBeVisible();
+  await expect(footer.getByText(/analytics|privacy preferences/i)).toHaveCount(0);
   const choice = page.getByRole('checkbox', { name: 'Share page view analytics' });
   const origin = new URL(page.url()).origin;
   await expect.poll(() => hits).toEqual([{ type: 'pageview', url: origin + '/catalog', route: '/catalog' }]);
