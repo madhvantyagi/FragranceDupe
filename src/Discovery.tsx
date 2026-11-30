@@ -90,12 +90,16 @@ export function DiscoveryHomePage() {
 
       <section className="featured-gallery" aria-labelledby="featured-heading">
         <h2 id="featured-heading">Featured original fragrances</h2>
-        <div className={`featured-bottles ${featuredPage === 0 ? 'studio-still-life' : 'catalog-still-life'}`} id="featured-bottles">
+        <div className="featured-bottles" id="featured-bottles">
           {featuredPages[featuredPage].map(id => {
             const original = originalById[id];
-            const image = `/images/gallery/${id}.webp`;
+            const image = `/images/gallery/studio/${id}`;
+            const srcSet = [240, 480, 720].map(width => `${image}-${width}.webp ${width}w`).concat(`${image}.webp 1440w`).join(', ');
             return <Link className={`featured-bottle featured-${id}`} to={`/fragrance/${id}`} key={id}>
-              <div className="featured-art"><Bottle src={image} name={`${original.house} ${original.name}`} priority /></div>
+              <div className="featured-art">
+                <Bottle src={`${image}.webp`} srcSet={srcSet} sizes="(max-width: 760px) min(27vw, 155px), clamp(120px, 16vw, 360px)"
+                  name={`${original.house} ${original.name}`} priority />
+              </div>
               <span className="featured-house">{original.house}</span>
               <strong>{original.name}</strong>
               <span className="featured-action">View dupes<Icon name="arrow-right-linear" size={15} /></span>

@@ -201,39 +201,37 @@
 }
 .featured-art .bottle-art {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: 94%;
+  height: var(--featured-bottle-height, 94%);
   overflow: visible;
   background: none;
 }
-.featured-art img { display: block; object-position: center bottom; }
-/* Studio images include ground contact, glass reflections and a cast shadow.
-   Their transparent canvas extends to the right of the bottle's centre. */
-.studio-still-life .featured-art .bottle-art {
-  position: absolute;
-  inset: 0 auto auto 50%;
-  width: auto;
-  height: 100%;
-  aspect-ratio: 538 / 519;
-  transform: translateX(-41.82%);
-  pointer-events: none;
+.featured-art img {
+  display: block;
+  object-position: center bottom;
+  filter: drop-shadow(clamp(4px, .55vw, 12px) clamp(3px, .35vw, 7px) clamp(3px, .37vw, 8px) #32140c87);
 }
-.featured-bottles { column-gap: 0; }
-@media (min-width: 851px) {
-  .featured-bottles { padding-left: 1.3vw; }
-}
-.catalog-still-life .featured-art .bottle-art { width: 82%; height: 85%; }
-.catalog-still-life .featured-art img { filter: drop-shadow(7px 6px 5px #3a100a6b); }
-.catalog-still-life .featured-art::before {
+.featured-art::before {
   content: '';
   position: absolute;
   z-index: -1;
-  bottom: -1%;
-  width: 68%;
-  height: 5%;
+  bottom: 0;
+  width: var(--featured-contact-width, 64%);
+  height: 4%;
   border-radius: 50%;
   background: #32130c9c;
-  filter: blur(5px);
+  transform: translateX(5%);
+  filter: blur(clamp(3px, .4vw, 8px));
+}
+.featured-aventus { --featured-bottle-height: 100%; --featured-contact-width: 73%; }
+.featured-baccarat-rouge-540 { --featured-bottle-height: 68%; --featured-contact-width: 54%; }
+.featured-lost-cherry { --featured-bottle-height: 81%; --featured-contact-width: 48%; }
+.featured-black-opium { --featured-contact-width: 81%; }
+.featured-delina { --featured-bottle-height: 91%; }
+.featured-libre { --featured-contact-width: 51%; }
+.featured-bottles { column-gap: 0; }
+@media (min-width: 851px) {
+  .featured-bottles { padding-left: 1.3vw; }
 }
 .featured-house { font-size: clamp(9px, .81vw, 15px); font-weight: 520; letter-spacing: .09em; line-height: 1.35; text-transform: uppercase; }
 .featured-bottle > strong { font: 450 clamp(19px, 1.75vw, 34px)/1.12 var(--serif); letter-spacing: -.018em; align-self: start; }

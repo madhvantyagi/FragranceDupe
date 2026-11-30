@@ -10,7 +10,7 @@ import bottleThumbnails from './data/bottle-thumbnails.json';
 export function Link({ to, children, className = '', ...props }: { to: string; children: ReactNode; className?: string; title?: string; 'aria-label'?: string; 'aria-current'?: AriaAttributes['aria-current'] }) {
   return <a href={`#${to}`} className={className} {...props}>{children}</a>;
 }
-type BottlePhotoProps = { src: string; name: string; priority?: boolean; sizes?: string };
+type BottlePhotoProps = { src: string; srcSet?: string; name: string; priority?: boolean; sizes?: string };
 
 function bottleSources(src: string): { src: string; srcSet?: string } {
   if (!src.startsWith('https://')) return { src };
@@ -32,13 +32,13 @@ function PhotoFallback({ name }: { name: string }) {
   return <span className="photo-fallback"><span>{name}</span><small>Photograph unavailable</small></span>;
 }
 
-function BottlePhoto({ src, name, priority, sizes }: BottlePhotoProps) {
+function BottlePhoto({ src, srcSet, name, priority, sizes }: BottlePhotoProps) {
   const thumbnail = (bottleThumbnails as Record<string, string>)[src];
   const [request, setRequest] = useState<'thumbnail' | 'responsive' | 'original' | 'failed'>(thumbnail ? 'thumbnail' : 'responsive');
   const [loaded, setLoaded] = useState(false);
   if (request === 'failed') return <PhotoFallback name={name} />;
   const sources = request === 'thumbnail' ? { src: thumbnail }
-    : request === 'original' ? { src } : bottleSources(src);
+    : request === 'original' ? { src } : srcSet ? { src, srcSet } : bottleSources(src);
   return <img key={request} srcSet={sources.srcSet} sizes={sources.srcSet ? sizes : undefined}
     src={sources.src} alt={name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} decoding="async"
     data-photo-pending={loaded ? undefined : ''} onLoad={() => setLoaded(true)}
@@ -48,9 +48,9 @@ function BottlePhoto({ src, name, priority, sizes }: BottlePhotoProps) {
     }} />;
 }
 
-export function Bottle({ src, name, className = '', priority = false, sizes = '(max-width: 760px) 44vw, 300px' }: BottlePhotoProps & { className?: string }) {
+export function Bottle({ src, srcSet, name, className = '', priority = false, sizes = '(max-width: 760px) 44vw, 300px' }: BottlePhotoProps & { className?: string }) {
   return <div className={`bottle-art ${className}`}>
-    {src ? <BottlePhoto key={src} src={src} name={name} priority={priority} sizes={sizes} /> : <PhotoFallback name={name} />}
+    {src ? <BottlePhoto key={src} src={src} srcSet={srcSet} name={name} priority={priority} sizes={sizes} /> : <PhotoFallback name={name} />}
   </div>;
 }
 export function Stars({ rating, count, compact = false, precision = 1 }: { rating: number | null; count?: number | null; compact?: boolean; precision?: number }) {
