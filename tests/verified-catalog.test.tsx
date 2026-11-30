@@ -19,7 +19,7 @@ it('links database search results to an original and renders attributed dupes', 
         dupe_image_url: 'https://cdn.shopify.com/s/files/1/files/musky-oakmoss.jpg?v=3',
         vendor_rating: 4.4, vendor_count: 2041, rating_method: 'json_ld:review_count',
         mapping_kind: 'brand', claim_url: 'https://dossier.co/products/musky-oakmoss',
-        identity_url: 'https://creedboutique.com/products/aventus', dupe_product_url: 'https://dossier.co/products/musky-oakmoss',
+        identity_url: 'https://creedboutique.com/products/aventus', dupe_product_url: 'https://www.seller.example/products/musky-oakmoss',
         top_notes: ['Bergamot'], heart_notes: [], base_notes: [], unranked_notes: [],
       }, {
         listing_id: 2, dupe_brand: 'Montagne Parfums', dupe_name: 'Pineapple Intense', format: 'spray',
@@ -45,13 +45,16 @@ it('links database search results to an original and renders attributed dupes', 
   const reviews = within(details).getByRole('region', { name: 'Retailer rating and reviews' });
   expect(within(reviews).getByText('2,041 reviews')).toBeTruthy();
   expect(within(reviews).getByText('4.4')).toBeTruthy();
+  expect(within(reviews).getByRole('link', { name: 'See reviews on seller.example' }).getAttribute('href'))
+    .toBe('https://www.seller.example/products/musky-oakmoss');
+  expect(within(reviews).getByText('Source seller.example.')).toBeTruthy();
   expect(within(details).getByRole('region', { name: 'Fragrance notes' })).toBeTruthy();
   fireEvent.change(screen.getByRole('combobox', { name: 'Filter by brand' }), { target: { value: 'Montagne Parfums' } });
   expect(within(deck).getAllByRole('tab')).toHaveLength(1);
   expect(within(details).getByRole('heading', { name: 'Pineapple Intense' })).toBeTruthy();
   expect(within(details).getByText('Pineapple')).toBeTruthy();
   expect(within(details).getByText('Rating and review count unavailable')).toBeTruthy();
-  expect(within(details).getByRole('link', { name: 'Check Montagne Parfums for reviews' }).getAttribute('href'))
+  expect(within(details).getByRole('link', { name: 'Check montagneparfums.com for reviews' }).getAttribute('href'))
     .toBe('https://montagneparfums.com/parfum/pineapple-intense');
 });
 

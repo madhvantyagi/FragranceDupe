@@ -3,12 +3,21 @@ import type { ReactNode } from 'react';
 import { Stars } from './components';
 import { Icon } from './Icon';
 
-export function RetailerReviews({ brand, url, rating, count, kind = 'review', sellerHasNoReviews = false }: {
-  brand: string; url: string; rating: number | null; count: number | null; kind?: 'rating' | 'review';
+function retailerDomain(url: string) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
+export function RetailerReviews({ url, rating, count, kind = 'review', sellerHasNoReviews = false }: {
+  url: string; rating: number | null; count: number | null; kind?: 'rating' | 'review';
   sellerHasNoReviews?: boolean;
 }) {
   const countText = count == null ? null : `${count.toLocaleString('en-US')} ${kind}${count === 1 ? '' : 's'}`;
   const hasData = rating != null || count != null;
+  const seller = retailerDomain(url) || 'the seller’s website';
   return <section className="dupe-fact dupe-review-fact" aria-label="Retailer rating and reviews">
     <h3>Retailer rating<sup className="claim-star" aria-hidden="true">*</sup></h3>
     <div className="dupe-rating-summary">
@@ -17,9 +26,9 @@ export function RetailerReviews({ brand, url, rating, count, kind = 'review', se
       {!hasData && <span>{sellerHasNoReviews ? 'No reviews yet at the seller' : 'Rating and review count unavailable'}</span>}
     </div>
     <a href={url} target="_blank" rel="noreferrer">
-      {hasData ? `See reviews at ${brand}` : `Check ${brand} for reviews`}<Icon name="arrow-right-up-linear" size={14} />
+      {hasData ? `See reviews on ${seller}` : `Check ${seller} for reviews`}<Icon name="arrow-right-up-linear" size={14} />
     </a>
-    {hasData && <p className="claim-note"><span className="claim-star" aria-hidden="true">*</span>As reported by {brand}. Not a DupeFragrance rating.</p>}
+    {hasData && <p className="claim-note"><span className="claim-star" aria-hidden="true">*</span>Source {seller}.</p>}
   </section>;
 }
 

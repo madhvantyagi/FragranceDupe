@@ -47,7 +47,7 @@ function CuratedDupeDetails({ active, original, items, select }: {
       <DupeDetail key={active.id} name={active.name} brand={brand.name}
         reference={`${active.mappingType === 'brand' ? 'Brand-declared inspiration' : 'Reported similarity'} · ${original.name}`}
         offer={<><strong>{money(active.price)}</strong><BottleSize product={active} /><span>{active.concentration || (active.format === 'oil' ? 'Perfume oil' : 'Fragrance')}</span></>}
-        reviews={<RetailerReviews brand={brand.name} url={active.sourceUrl} rating={active.vendorRating} count={active.vendorReviewCount} />}>
+        reviews={<RetailerReviews url={active.sourceUrl} rating={active.vendorRating} count={active.vendorReviewCount} />}>
         <p className="active-description">{active.description}</p><DupeNotes notes={active.notes} />
         <div className="active-actions"><Link to={`/product/${active.id}`} className="button chalk">Product details<Icon name="arrow-right-linear" size={17} /></Link><a href={active.sourceUrl} target="_blank" rel="noreferrer" className="button light-outline">Visit {brand.name}<Icon name="arrow-right-up-linear" size={17} /></a><CollectionAction fragrance={collectionDupe(active)} className="button light-outline" /></div><p className="active-source-meta">Offer checked {checkedDate(active.offerCheckedAt ?? active.checkedAt)} · Target version: {active.targetVersion}{active.available === false ? ' · Currently unavailable' : ''}</p>{active.priceNote && <p className="active-price-note">{active.priceNote}</p>}
       </DupeDetail>

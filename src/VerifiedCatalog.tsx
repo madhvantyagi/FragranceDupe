@@ -192,7 +192,7 @@ function VerifiedDupeDetails({ dupe, original, price, sizeMl, offer }: {
   return <DupeDetail name={dupe.dupe_name} brand={dupe.dupe_brand}
     reference={`${dupe.mapping_kind === 'brand' ? 'Brand-declared inspiration' : 'Reported similarity'} · ${original.name}${dupe.original_edition_unspecified ? ' · Edition unspecified' : ''}`}
     offer={<>{price != null && <strong>{money(price)}{sizeMl != null && <> / {sizeMl} mL</>}</strong>}<span>{format}</span></>}
-    reviews={<RetailerReviews brand={dupe.dupe_brand} url={dupe.dupe_product_url} rating={dupe.vendor_rating}
+    reviews={<RetailerReviews url={dupe.dupe_product_url} rating={dupe.vendor_rating}
       count={dupe.vendor_count} kind={dupe.rating_method?.endsWith('rating_count') ? 'rating' : 'review'}
       sellerHasNoReviews={dupe.seller_has_no_reviews} />}>
       <DupeNotes notes={notes} />
