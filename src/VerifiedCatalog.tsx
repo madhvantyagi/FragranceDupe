@@ -14,6 +14,7 @@ import { canSearch, catalogSearchPath, CATALOG_ROOT, useCatalog } from './catalo
 import type { CatalogIndex, CatalogOriginal } from './catalog-api';
 import type { Product } from './types';
 import originalPhotos from './data/original-photos.json';
+import { offerPrice, preferredOffers, usePublishedOffers } from './published-offers';
 
 interface CatalogDupe {
   listing_id: number; dupe_brand: string; dupe_name: string; dupe_product_url: string;
@@ -144,14 +145,21 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
   const photo = (originalPhotos as Record<string, { sourceUrl: string; image: string }>)[original.id];
   const publishedPhoto = original.image_url;
   const curated = new Map(forOriginal(original.id).map(product => [product.sourceUrl, product]));
+  const approvedOffers = usePublishedOffers(detail.dupes.map(dupe => dupe.listing_id)).rows;
   const items = detail.dupes.map(dupe => {
     const match = curated.get(dupe.dupe_product_url);
     const offer = match?.format === dupe.format ? selectedBottle(match, bench?.state.bottleSizes) : null;
+    const published = preferredOffers(approvedOffers[dupe.listing_id] ?? [], dupe.format)[0];
+    const id = `listing-${dupe.listing_id}`;
+    const curatedSelected = offer && bench?.state.compare.includes(offer.id);
+    const listingSelected = bench?.state.compare.includes(id);
     return {
-      id: `listing-${dupe.listing_id}`, name: dupe.dupe_name, brand: dupe.dupe_brand,
+      id, name: dupe.dupe_name, brand: dupe.dupe_brand,
       image: dupe.dupe_image_url || offer?.image || '', format: dupe.format,
       marketCountry: dupe.market_country,
-      price: offer?.price ?? null, sizeMl: offer?.sizeMl ?? null, offer, dupe,
+      price: published?.price ?? offer?.price ?? null, sizeMl: published?.size_ml ?? offer?.sizeMl ?? null,
+      currency: published?.currency, sellerUrl: published?.offer_url, offer, dupe,
+      compareId: curatedSelected ? offer.id : published || listingSelected ? id : offer?.id ?? id,
     };
   });
 
@@ -164,40 +172,41 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
         : `${unspecifiedCount} listings name this fragrance without specifying the edition.`}</p>}
     </div><CollectionAction fragrance={collectionOriginal(original)} className="button outline studio-collection-action" /></header>
     <StudioDupeFilters items={items} mobileDisclosure>{(matches, reset) => <>
-      {bench && reference && <ComparisonSelection original={original} />}
+      {bench && <ComparisonSelection original={original} />}
       <DupeDeck original={{ ...original, image: photo?.image || publishedPhoto || reference?.image,
         sourceUrl: photo?.sourceUrl || original.image_source_url || reference?.sourceUrl || detail.dupes[0]?.identity_url,
         sourceLabel: photo ? undefined : original.image_source_url ? 'Original photo source'
           : reference ? undefined : 'Original fragrance source',
         officialPhoto: Boolean(photo) }}
         items={matches} onReset={reset}
-        membership={item => bench && item.offer
-          ? <DupeMembership id={item.offer.id} name={item.name} />
+        membership={item => bench
+          ? <DupeMembership id={item.compareId} name={item.name} saveId={item.offer?.id} />
           : <a className="catalog-card-source" href={item.dupe.dupe_product_url} target="_blank" rel="noreferrer">
             View product <Icon name="arrow-right-up-linear" size={15} />
           </a>}
         renderDetails={item => <VerifiedDupeDetails key={item.id} dupe={item.dupe} original={original}
-          price={item.price} sizeMl={item.sizeMl} offer={item.offer} />}
+          price={item.price} sizeMl={item.sizeMl} currency={item.currency} sellerUrl={item.sellerUrl} offer={item.offer} />}
       />
     </>}</StudioDupeFilters>
   </>;
 }
 
-function VerifiedDupeDetails({ dupe, original, price, sizeMl, offer }: {
+function VerifiedDupeDetails({ dupe, original, price, sizeMl, currency, sellerUrl, offer }: {
   dupe: CatalogDupe; original: CatalogOriginal; price: number | null; sizeMl: number | null; offer: Product | null;
+  currency?: string; sellerUrl?: string;
 }) {
   const notes = [...new Set([...dupe.top_notes, ...dupe.heart_notes, ...dupe.base_notes, ...dupe.unranked_notes])];
   const format = dupe.format === 'oil' ? 'Perfume oil' : dupe.format === 'multiple' ? 'Multiple formats' : 'Spray';
 
   return <DupeDetail name={dupe.dupe_name} brand={dupe.dupe_brand}
     reference={`${dupe.mapping_kind === 'brand' ? 'Brand-declared inspiration' : 'Reported similarity'} · ${original.name}${dupe.original_edition_unspecified ? ' · Edition unspecified' : ''}`}
-    offer={<>{price != null && <strong>{money(price)}{sizeMl != null && <> / {sizeMl} mL</>}</strong>}<span>{format}</span></>}
+    offer={<>{price != null && <strong>{currency ? offerPrice(price, currency) : money(price)}{sizeMl != null && <> / {sizeMl} mL</>}</strong>}<span>{format}</span></>}
     reviews={<RetailerReviews url={dupe.dupe_product_url} rating={dupe.vendor_rating}
       count={dupe.vendor_count} kind={dupe.rating_method?.endsWith('rating_count') ? 'rating' : 'review'}
       sellerHasNoReviews={dupe.seller_has_no_reviews} />}>
       <DupeNotes notes={notes} />
       <div className="active-actions">
-        <a className="button chalk" href={dupe.dupe_product_url} target="_blank" rel="noreferrer">View product <Icon name="arrow-right-up-linear" size={16} /></a>
+        <a className="button chalk" href={sellerUrl ?? dupe.dupe_product_url} target="_blank" rel="noreferrer">View product <Icon name="arrow-right-up-linear" size={16} /></a>
         {offer && <Link className="button light-outline" to={`/product/${offer.id}`}>Product details <Icon name="arrow-right-linear" size={17} /></Link>}
         <CollectionAction className="button light-outline" fragrance={offer ? collectionDupe(offer) : {
           kind: 'listing', id: String(dupe.listing_id), name: dupe.dupe_name, house: dupe.dupe_brand,

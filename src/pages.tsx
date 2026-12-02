@@ -11,6 +11,7 @@ import { Bottle, EmptyState, Link, OriginalCard, ProductCard, ProductRows, SaveB
 import { Icon } from './Icon';
 import { browseOffset, VerifiedCatalog } from './VerifiedCatalog';
 import type { Product } from './types';
+import { usePublishedListings } from './published-listings';
 
 const genders = ['All scents', 'Men', 'Women', 'Unisex'];
 const HOME_ORDER = ['baccarat-rouge-540', 'aventus', 'lost-cherry', 'imagination', 'black-opium', 'delina', 'santal-33', 'libre'];
@@ -149,6 +150,8 @@ export function BrandPage({ id }: { id: string }) {
 export function MyBenchPage() {
   const { state, rate, compare } = useBench();
   const [tab, setTab] = useState<'saved' | 'reviews'>('saved');
+  const listings = usePublishedListings(state.saved);
+  const listingIds = [...state.saved].reverse().filter(id => /^listing-[1-9]\d*$/.test(id));
   const savedItems = [...state.saved].reverse().map(id => productById[id]).filter(Boolean);
   const reviewed = Object.values(state.reviews)
     .sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt))
@@ -159,12 +162,14 @@ export function MyBenchPage() {
     <header className="page-heading shelf-heading"><h1>Saved &amp; reviews</h1><p>Saved to your account.</p></header>
     <div className="collection-tabs saved-toolbar">
       <div className="tabs" role="group" aria-label="Saved and reviews">
-        <button className={tab === 'saved' ? 'active' : ''} aria-pressed={tab === 'saved'} onClick={() => setTab('saved')}>Saved <span>{savedItems.length}</span></button>
+        <button className={tab === 'saved' ? 'active' : ''} aria-pressed={tab === 'saved'} onClick={() => setTab('saved')}>Saved <span>{state.saved.length}</span></button>
         <button className={tab === 'reviews' ? 'active' : ''} aria-pressed={tab === 'reviews'} onClick={() => setTab('reviews')}>Reviews <span>{reviewed.length}</span></button>
       </div>
       <Link to="/benches" className="text-link">Rankings<Icon name="arrow-right-up-linear" size={16} /></Link>
     </div>
-    {items.length ? <div className="saved-list">{items.map(p => {
+    {tab === 'saved' && listings.loading && <p role="status">Loading saved catalog fragrances…</p>}
+    {tab === 'saved' && listings.error && <p role="alert">Saved catalog details could not be loaded. <button className="text-link" onClick={listings.retry}>Try again</button></p>}
+    {items.length || (tab === 'saved' && listingIds.length) ? <div className="saved-list">{items.map(p => {
       const review = state.reviews[p.id];
       const score = averageScore(review?.scores);
       const selected = state.compare.includes(p.id);
@@ -185,6 +190,18 @@ export function MyBenchPage() {
           <button type="button" className={`rank-compare ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={() => compare(p.id)}><Icon name={selected ? 'check-circle-linear' : 'add-circle-linear'} size={17} />{selected ? 'Added to compare' : 'Add to compare'}</button>
           <SaveButton id={p.id} />
         </div>
+      </article>;
+    })}{tab === 'saved' && listingIds.map(id => {
+      const listing = listings.rows[id];
+      const selected = state.compare.includes(id);
+      const name = listing?.dupe_name ?? (listings.loading ? 'Loading fragrance…' : 'Listing unavailable');
+      return <article className="saved-row" key={id}>
+        <div className="saved-row-art"><Bottle src={listing?.dupe_image_url ?? ''} name={name} /></div>
+        <div className="saved-row-identity"><span>{listing?.dupe_brand}</span><h2>{listing ? <a href={listing.dupe_product_url} target="_blank" rel="noreferrer">{name}</a> : name}</h2>
+          {listing && <Link to={`/catalog/${listing.original_id}`}>View original</Link>}</div>
+        <div className="saved-row-price"><strong>Check price</strong></div><div />
+        <div className="saved-row-actions"><button type="button" className={`rank-compare ${selected ? 'selected' : ''}`} aria-pressed={selected} onClick={() => compare(id)}>
+          <Icon name={selected ? 'check-circle-linear' : 'add-circle-linear'} size={17} />{selected ? 'Added to compare' : 'Add to compare'}</button><SaveButton id={id} /></div>
       </article>;
     })}</div> : tab === 'saved'
       ? <EmptyState title="No saved dupes yet" text="Use the bookmark beside any dupe to save it here." />

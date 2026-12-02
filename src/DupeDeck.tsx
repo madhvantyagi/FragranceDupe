@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import type { KeyboardEvent, ReactNode } from 'react';
 import { money } from './catalog';
+import { offerPrice } from './published-offers';
 import { Bottle, EmptyState } from './components';
 import { searchMatches } from './domain';
 import { Icon } from './Icon';
@@ -14,6 +15,7 @@ export type DupeCard = {
   id: string; name: string; brand: string; image: string;
   format: 'spray' | 'oil' | 'multiple'; price: number | null; sizeMl: number | null;
   marketCountry?: string | null;
+  currency?: string;
 };
 const formatLabels = { spray: 'Sprays', oil: 'Perfume oils', multiple: 'Multiple formats' };
 
@@ -169,7 +171,8 @@ export function DupeDeck<Item extends DupeCard>({ original, items, onReset, memb
                 <span className="alternative-tab-brand">{item.brand}</span>
               </span>
               <span className="alternative-tab-meta">
-                <span className="alternative-tab-offer">{money(item.price)}
+                <span className="alternative-tab-offer">{item.price != null && item.currency
+                  ? offerPrice(item.price, item.currency) : money(item.price)}
                   <small>{item.sizeMl ? ` / ${item.sizeMl} mL` : item.price != null ? ' · size unverified' : ''}
                     {item.format === 'oil' ? ' · Oil' : item.format === 'multiple' ? ' · Multiple formats' : ''}</small>
                 </span>

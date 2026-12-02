@@ -40,7 +40,7 @@ export function useAccountBench(userId: string, notify: (message: string) => voi
     const legacy = browserBench(userId);
     loadAccountBench(userId, legacy.state, controller.signal).then(loaded => {
       if (controller.signal.aborted) return;
-      setAccount({ ...loaded, saved: loaded.saved.filter(id => productIds.has(id)) });
+      setAccount({ ...loaded, saved: loaded.saved.filter(id => productIds.has(id) || /^listing-[1-9]\d*$/.test(id)) });
       setStatus('ready');
       if (!legacy.error) clearImportedEntries(userId, legacy.state);
     }).catch(() => { if (!controller.signal.aborted) setStatus('error'); });

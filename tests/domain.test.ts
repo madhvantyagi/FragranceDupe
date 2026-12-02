@@ -29,12 +29,13 @@ describe('honest scores and price comparisons', () => {
 });
 
 describe('a usable personal bench', () => {
-  it('limits comparison to three and starts afresh for a different original', () => {
+  it('compares up to three products across originals and published listings', () => {
     const products = [product('a'), product('b'), product('c'), product('d'), product('e', 'santal-33')];
     expect(toggleCompare(['a', 'b', 'c'], 'd', products).ids).toEqual(['a', 'b', 'c']);
     expect(toggleCompare(['a', 'b', 'c'], 'd', products).message).toContain('three');
     expect(toggleCompare(['a', 'b'], 'a', products).ids).toEqual(['b']);
-    expect(toggleCompare(['a', 'b'], 'e', products).ids).toEqual(['a', 'b']);
+    expect(toggleCompare(['a', 'b'], 'e', products).ids).toEqual(['a', 'b', 'e']);
+    expect(toggleCompare(['a'], 'listing-42', products).ids).toEqual(['a', 'listing-42']);
   });
   it('round-trips real saved reviews, without duplicates or unknown products', () => {
     let raw: string | null = null;
@@ -66,11 +67,11 @@ describe('a usable personal bench', () => {
     updateStoredBench(storage, catalog, EMPTY_BENCH, latest => ({ ...latest, reviews: { ...latest.reviews, b: reviewB } }));
     expect(Object.keys(readBench(storage, catalog).state.reviews)).toEqual(['a', 'b']);
   });
-  it('restores comparisons for one original and retains real deletion intent', () => {
+  it('restores comparisons across originals and published listings and retains deletion intent', () => {
     const catalog = [product('a'), product('b', 'santal-33'), product('c')];
-    let raw = JSON.stringify({ ...EMPTY_BENCH, reviews: { a: review }, compare: ['a', 'b', 'c'] });
+    let raw = JSON.stringify({ ...EMPTY_BENCH, reviews: { a: review }, compare: ['a', 'b', 'listing-42'] });
     const storage: StoragePort = { getItem: () => raw, setItem: (_key, v) => { raw = v; } };
-    expect(readBench(storage, catalog).state.compare).toEqual(['a', 'c']);
+    expect(readBench(storage, catalog).state.compare).toEqual(['a', 'b', 'listing-42']);
     updateStoredBench(storage, catalog, EMPTY_BENCH, latest => ({ ...latest, reviews: {} }));
     expect(readBench(storage, catalog).state.reviews).toEqual({});
   });

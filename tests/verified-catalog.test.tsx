@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { VerifiedCatalog, VerifiedOriginalPage } from '../src/VerifiedCatalog';
 import { Bottle } from '../src/components';
 
-vi.mock('../src/auth', () => ({ getAccessToken: vi.fn().mockResolvedValue('test-session-token') }));
+vi.mock('../src/auth', () => ({ supabase: null, getAccessToken: vi.fn().mockResolvedValue('test-session-token') }));
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 

@@ -13,10 +13,12 @@ import { DupeDetail, DupeNotes, RetailerReviews } from './DupeFacts';
 import { CollectionAction } from './CollectionAction';
 import { collectionDupe, collectionOriginal } from './collection-fragrances';
 import type { Original, Product } from './types';
+import { usePublishedListings } from './published-listings';
+import { offerPrice, preferredOffers, usePublishedOffers } from './published-offers';
 
 const studioCard = (product: Product) => ({ ...product, brand: brandById[product.brandId].name });
 
-export function DupeMembership({ id, name }: { id: string; name: string }) {
+export function DupeMembership({ id, name, saveId = id }: { id: string; name: string; saveId?: string }) {
   const { state, compare } = useBench();
   const selected = state.compare.includes(id);
   return <>
@@ -26,7 +28,7 @@ export function DupeMembership({ id, name }: { id: string; name: string }) {
       <span className="dupe-compare-label">{selected ? 'Added to compare' : 'Add to compare'}</span>
       <span className="dupe-compare-label-short">{selected ? 'Added' : 'Compare'}</span>
     </button>
-    <SaveButton id={id} />
+    <SaveButton id={saveId} />
   </>;
 }
 
@@ -75,10 +77,11 @@ export function OriginalStudioPage({ id }: { id: string }) {
   </div>;
 }
 
-export function ComparisonSelection({ original }: { original: Pick<Original, 'id'> }) {
+export function ComparisonSelection({ original: _original }: { original: Pick<Original, 'id'> }) {
   const { state, compare } = useBench();
-  const items = state.compare.map(id => productById[id]).filter(Boolean).map(p => selectedBottle(p, state.bottleSizes));
-  if (!items.length || items[0].originalId !== original.id) return null;
+  const listings = usePublishedListings(state.compare);
+  const items = state.compare.map(id => ({ id, name: productById[id]?.name ?? listings.rows[id]?.dupe_name ?? 'Loading fragrance…' }));
+  if (!items.length) return null;
 
   return <div className="selection-strip" aria-label="Selected dupes">
     <strong>{items.length}/3 selected</strong>
@@ -92,6 +95,7 @@ export function ComparisonSelection({ original }: { original: Pick<Original, 'id
 
 export function ComparisonStudioPage() {
   const { state, compare, clearCompare, rate } = useBench();
+  const listings = usePublishedListings(state.compare);
   const items = state.compare.map(id => productById[id]).filter(Boolean).map(p => selectedBottle(p, state.bottleSizes));
   const original = items[0] && originalById[items[0].originalId];
   const matrix = useRef<HTMLDivElement>(null);
@@ -112,6 +116,10 @@ export function ComparisonStudioPage() {
     const el = matrix.current;
     if (el) el.scrollTo({ left: direction > 0 ? el.scrollWidth - el.clientWidth : 0,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  }
+
+  if (state.compare.some(id => id.startsWith('listing-')) || new Set(items.map(item => item.originalId)).size > 1) {
+    return <MixedComparison ids={state.compare} listings={listings} />;
   }
 
 
@@ -177,6 +185,72 @@ export function ComparisonStudioPage() {
         {CRITERIA.map(c => <li key={c.key}><Icon name={c.icon} size={17} />{c.label}</li>)}
       </ul><Link to="/method" className="text-link">How to rate<Icon name="arrow-right-up-linear" size={14} /></Link></div>
     </section>}
+  </div>;
+}
+
+function MixedComparison({ ids, listings }: { ids: string[]; listings: ReturnType<typeof usePublishedListings> }) {
+  const { state, compare, clearCompare, rate } = useBench();
+  const prices = usePublishedOffers(ids.filter(id => id.startsWith('listing-')).map(id => Number(id.slice(8))));
+  const [selectedOffers, setSelectedOffers] = useState<Record<string, string>>({});
+  const columns = ids.map(id => {
+    const listing = listings.rows[id];
+    const product = productById[id] ? selectedBottle(productById[id], state.bottleSizes) : undefined;
+    const offers = listing ? preferredOffers(prices.rows[listing.listing_id] ?? [], listing.format) : [];
+    const option = offers.find(item => item.offer_id === selectedOffers[id]) ?? offers[0];
+    return { id, listing, product, offers, option };
+  });
+  return <div className="studio-page compare-page container">
+    <header className="studio-heading"><div><h1>Compare dupes</h1><p>{ids.length}/3 selected</p></div>
+      <div className="compare-page-actions"><Link to="/fragrances" className="button outline">Add dupes</Link>
+        <button type="button" className="text-link" onClick={clearCompare}>Clear selection</button></div></header>
+    {listings.loading && <p role="status">Loading selected fragrances…</p>}
+    {listings.error && <p role="alert">Selected catalog details could not be loaded. <button className="text-link" onClick={listings.retry}>Try again</button></p>}
+    {prices.error && <p role="status">Seller prices could not be loaded. <button className="text-link" onClick={prices.retry}>Try again</button></p>}
+    <div className="comparison-matrix" data-columns={ids.length}><div className="matrix-scroll" role="region" aria-label="Side-by-side dupe comparison" tabIndex={0}>
+      <table><thead><tr><th scope="col">Fragrance</th>{ids.map(id => {
+        const product = productById[id]; const listing = listings.rows[id];
+        const name = product?.name ?? listing?.dupe_name ?? 'Listing unavailable';
+        const brand = product ? brandById[product.brandId]?.name : listing?.dupe_brand;
+        return <th scope="col" key={id}><div className="matrix-product"><Bottle src={product?.image ?? listing?.dupe_image_url ?? ''} name={name} sizes="55px" />
+          <div><small>{brand}</small>{product ? <Link className="matrix-name" to={`/product/${id}`}>{name}</Link>
+            : listing ? <a className="matrix-name" href={listing.dupe_product_url} target="_blank" rel="noreferrer">{name}</a> : <span>{name}</span>}
+            {product && <button type="button" className="matrix-review" onClick={() => rate(product)}>Rate dupe</button>}</div>
+          <button type="button" className="matrix-remove" aria-label={`Remove ${name}`} onClick={() => compare(id)}><Icon name="close-circle-linear" size={18} /></button>
+        </div></th>;
+      })}</tr></thead><tbody>
+        {CRITERIA.map(criterion => <tr key={criterion.key}><th scope="row">{criterion.label}</th>{ids.map(id => {
+          const value = state.reviews[id]?.scores[criterion.key];
+          return <td key={id}>{value != null ? `${value}/5` : 'Not rated'}</td>;
+        })}</tr>)}
+        <tr><th scope="row">Original</th>{ids.map(id => { const p = productById[id]; const originalId = p?.originalId ?? listings.rows[id]?.original_id; const original = originalId && originalById[originalId]; return <td key={id}>{original ? `${original.house} ${original.name}` : originalId ? <Link to={`/catalog/${originalId}`}>View original</Link> : 'Unavailable'}</td>; })}</tr>
+        <tr><th scope="row">Bottle price</th>{columns.map(({ id, listing, product, option }) => <td key={id}>
+          {option ? <>
+            <a href={option.offer_url} target="_blank" rel="noreferrer">{offerPrice(option.price, option.currency)}</a>
+            <small className="matrix-coverage">Checked {checkedDate(option.checked_at.slice(0, 10))}</small>
+          </> : product ? money(product.price) : listing
+            ? <a href={listing.dupe_product_url} target="_blank" rel="noreferrer">Check price</a> : 'Unavailable'}
+        </td>)}</tr>
+        <tr><th scope="row">Price per mL</th>{columns.map(({ id, product, option }) => {
+          const value = product && pricePerMl(product);
+          return <td key={id}>{option ? option.format === 'spray'
+            ? offerPrice(option.price / option.size_ml, option.currency, true) : 'Oil'
+            : value != null ? money(value, 2) : 'Unverified'}</td>;
+        })}</tr>
+        <tr><th scope="row">Size / format</th>{columns.map(({ id, product, listing, option, offers }) => <td key={id}>
+          {product ? <div className="matrix-size"><BottleSize product={product} /><span>{product.format === 'oil' ? 'Oil' : 'Spray'}</span></div>
+            : option && offers.length > 1 ? <select className="bottle-size-select" aria-label={`Bottle size for ${listing?.dupe_name}`}
+              value={option.offer_id} onChange={event => setSelectedOffers({ ...selectedOffers, [id]: event.target.value })}>
+              {offers.map(item => <option key={item.offer_id} value={item.offer_id}>
+                {item.size_ml} mL · {item.format === 'oil' ? 'Oil' : 'Spray'} · {offerPrice(item.price, item.currency)}
+              </option>)}
+            </select> : option ? `${option.size_ml} mL · ${option.format === 'oil' ? 'Oil' : 'Spray'}`
+              : listing ? `Size unverified · ${listing.format === 'multiple' ? 'Multiple formats' : listing.format === 'oil' ? 'Oil' : 'Spray'}` : 'Unavailable'}
+        </td>)}</tr>
+        <tr><th scope="row">Retailer rating</th>{ids.map(id => { const p = productById[id]; const l = listings.rows[id]; return <td key={id}><Stars rating={p?.vendorRating ?? l?.vendor_rating ?? null} count={p?.vendorReviewCount ?? l?.vendor_count ?? null} /></td>; })}</tr>
+        <tr><th scope="row">Scent notes</th>{ids.map(id => { const l = listings.rows[id]; const notes = productById[id]?.notes ?? (l ? [...(l.top_notes ?? []), ...(l.heart_notes ?? []), ...(l.base_notes ?? []), ...(l.unranked_notes ?? [])] : []); return <td key={id}>{[...new Set(notes)].slice(0, 6).join(' · ') || 'Not listed'}</td>; })}</tr>
+        <tr><th scope="row">Save</th>{ids.map(id => <td key={id}><SaveButton id={id} /></td>)}</tr>
+      </tbody></table>
+    </div></div><SourceNote>Prices are listed in each seller’s currency. Price per mL is shown for spray offers. Check the seller for current prices, taxes, and shipping.</SourceNote>
   </div>;
 }
 

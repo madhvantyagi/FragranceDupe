@@ -43,14 +43,13 @@ export function readBench(storage: StoragePort, catalog: Pick<Product, 'id' | 'o
     const parsed = JSON.parse(raw);
     if (!parsed || parsed.version !== 1) return { state: { ...EMPTY_BENCH }, error: true };
     const valid = new Set(catalog.map(p => p.id));
-    const ids = (v: unknown) => Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string' && valid.has(s)))] : [];
+    const ids = (v: unknown) => Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string' && (valid.has(s) || /^listing-[1-9]\d*$/.test(s))))] : [];
     const reviews: Record<string, Review> = {};
     if (parsed.reviews && typeof parsed.reviews === 'object') for (const [id, review] of Object.entries(parsed.reviews)) {
       if (valid.has(id) && validateReview(review) && review.productId === id) reviews[id] = review;
     }
     const comparison = ids(parsed.compare);
-    const originalId = catalog.find(p => p.id === comparison[0])?.originalId;
-    const compare = comparison.filter(id => catalog.find(p => p.id === id)?.originalId === originalId).slice(0, 3);
+    const compare = comparison.slice(0, 3);
     const bottleSizes: Record<string, number> = {};
     if (parsed.bottleSizes && typeof parsed.bottleSizes === 'object')
       for (const [id, size] of Object.entries(parsed.bottleSizes))
@@ -70,9 +69,7 @@ export function updateStoredBench(storage: StoragePort, catalog: Pick<Product, '
 export function toggleCompare(current: string[], id: string, products: Product[]): { ids: string[]; message: string | null } {
   if (current.includes(id)) return { ids: current.filter(x => x !== id), message: null };
   const product = products.find(p => p.id === id);
-  if (!product) return { ids: current, message: 'This fragrance is not in the catalog.' };
-  const first = products.find(p => p.id === current[0]);
-  if (first && first.originalId !== product.originalId) return { ids: current, message: 'Clear your current comparison to add dupes of a different original.' };
+  if (!product && !/^listing-[1-9]\d*$/.test(id)) return { ids: current, message: 'This fragrance is not in the catalog.' };
   if (current.length >= 3) return { ids: current, message: 'You can compare up to three dupes. Remove one to add another.' };
   return { ids: [...current, id], message: null };
 }
