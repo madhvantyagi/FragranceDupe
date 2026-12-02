@@ -7,6 +7,7 @@ export interface BenchContextValue {
   saved: (id: string) => void;
   setCollection: (fragrance: CollectionFragrance, shelf: CollectionShelf | null) => void;
   compare: (id: string) => void;
+  setComparisonBottle: (id: string, bottle: string) => void;
   clearCompare: () => void;
   rate: (product: Product) => void;
   saveReview: (review: Review) => void | Promise<void>;

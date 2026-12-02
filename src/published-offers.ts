@@ -23,6 +23,10 @@ export function offerPrice(price: number, currency: string, unitPrice = false) {
   }).format(price);
 }
 
+export function comparisonBottleKey(offer: PublishedOffer) {
+  return JSON.stringify([offer.offer_url, offer.format, offer.size_ml, offer.currency]);
+}
+
 export function preferredOffers(offers: PublishedOffer[], format: 'spray' | 'oil' | 'multiple') {
   return offers.filter(offer => format === 'multiple' || offer.format === format).sort((a, b) => {
     if (a.format !== b.format) return a.format === 'spray' ? -1 : 1;
@@ -61,6 +65,7 @@ export function usePublishedOffers(ids: number[]) {
 
   return {
     rows: result?.key === key ? result.rows : NO_OFFERS,
+    loading: Boolean(key) && result?.key !== key,
     error: result?.key === key && result.error,
     retry: () => { setResult(undefined); setAttempt(value => value + 1); },
   };

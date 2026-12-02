@@ -50,12 +50,19 @@ export function readBench(storage: StoragePort, catalog: Pick<Product, 'id' | 'o
     }
     const comparison = ids(parsed.compare);
     const compare = comparison.slice(0, 3);
+    const comparisonBottles: Record<string, string> = {};
+    if (parsed.comparisonBottles && typeof parsed.comparisonBottles === 'object') {
+      for (const id of compare) {
+        const bottle = parsed.comparisonBottles[id];
+        if (typeof bottle === 'string' && bottle.length > 0 && bottle.length <= 2048) comparisonBottles[id] = bottle;
+      }
+    }
     const bottleSizes: Record<string, number> = {};
     if (parsed.bottleSizes && typeof parsed.bottleSizes === 'object')
       for (const [id, size] of Object.entries(parsed.bottleSizes))
         if (valid.has(id) && typeof size === 'number' && Number.isFinite(size) && size > 0) bottleSizes[id] = size;
     const collection = readCollection(parsed.collection);
-    return { state: { version: 1, reviews, saved: ids(parsed.saved), compare, bottleSizes, ...(collection.length ? { collection } : {}) }, error: false };
+    return { state: { version: 1, reviews, saved: ids(parsed.saved), compare, bottleSizes, ...(Object.keys(comparisonBottles).length ? { comparisonBottles } : {}), ...(collection.length ? { collection } : {}) }, error: false };
   } catch { return { state: { ...EMPTY_BENCH }, error: true }; }
 }
 export function writeBench(storage: StoragePort, state: BenchState, userId?: string): boolean {

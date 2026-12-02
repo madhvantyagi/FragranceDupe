@@ -23,5 +23,5 @@ export interface CollectionFragrance {
   edition: string; image: string; sourceUrl?: string;
 }
 export type CollectionEntry = CollectionFragrance & { shelf: CollectionShelf };
-export interface BenchState { version: 1; reviews: Record<string, Review>; saved: string[]; compare: string[]; bottleSizes?: Record<string, number>; collection?: CollectionEntry[] }
+export interface BenchState { version: 1; reviews: Record<string, Review>; saved: string[]; compare: string[]; comparisonBottles?: Record<string, string>; bottleSizes?: Record<string, number>; collection?: CollectionEntry[] }
 export interface StoragePort { getItem(key: string): string | null; setItem(key: string, value: string): void }

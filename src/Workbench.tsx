@@ -14,7 +14,7 @@ import { CollectionAction } from './CollectionAction';
 import { collectionDupe, collectionOriginal } from './collection-fragrances';
 import type { Original, Product } from './types';
 import { usePublishedListings } from './published-listings';
-import { offerPrice, preferredOffers, usePublishedOffers } from './published-offers';
+import { comparisonBottleKey, offerPrice, preferredOffers, usePublishedOffers } from './published-offers';
 
 const studioCard = (product: Product) => ({ ...product, brand: brandById[product.brandId].name });
 
@@ -95,7 +95,8 @@ export function ComparisonSelection({ original: _original }: { original: Pick<Or
 
 export function ComparisonStudioPage() {
   const { state, compare, clearCompare, rate } = useBench();
-  const listings = usePublishedListings(state.compare);
+  const listings = usePublishedListings(state.compare, true);
+  const prices = usePublishedOffers(Object.values(listings.rows).map(row => row.listing_id));
   const items = state.compare.map(id => productById[id]).filter(Boolean).map(p => selectedBottle(p, state.bottleSizes));
   const original = items[0] && originalById[items[0].originalId];
   const matrix = useRef<HTMLDivElement>(null);
@@ -118,8 +119,9 @@ export function ComparisonStudioPage() {
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   }
 
-  if (state.compare.some(id => id.startsWith('listing-')) || new Set(items.map(item => item.originalId)).size > 1) {
-    return <MixedComparison ids={state.compare} listings={listings} />;
+  if (state.compare.some(id => id.startsWith('listing-')) || new Set(items.map(item => item.originalId)).size > 1
+      || listings.loading || listings.error || prices.loading || prices.error || Object.keys(prices.rows).length > 0) {
+    return <MixedComparison ids={state.compare} listings={listings} prices={prices} />;
   }
 
 
@@ -188,16 +190,19 @@ export function ComparisonStudioPage() {
   </div>;
 }
 
-function MixedComparison({ ids, listings }: { ids: string[]; listings: ReturnType<typeof usePublishedListings> }) {
-  const { state, compare, clearCompare, rate } = useBench();
-  const prices = usePublishedOffers(ids.filter(id => id.startsWith('listing-')).map(id => Number(id.slice(8))));
-  const [selectedOffers, setSelectedOffers] = useState<Record<string, string>>({});
+function MixedComparison({ ids, listings, prices }: {
+  ids: string[];
+  listings: ReturnType<typeof usePublishedListings>;
+  prices: ReturnType<typeof usePublishedOffers>;
+}) {
+  const { state, compare, clearCompare, rate, setComparisonBottle } = useBench();
   const columns = ids.map(id => {
     const listing = listings.rows[id];
     const product = productById[id] ? selectedBottle(productById[id], state.bottleSizes) : undefined;
     const offers = listing ? preferredOffers(prices.rows[listing.listing_id] ?? [], listing.format) : [];
-    const option = offers.find(item => item.offer_id === selectedOffers[id]) ?? offers[0];
-    return { id, listing, product, offers, option };
+    const option = offers.find(item => comparisonBottleKey(item) === state.comparisonBottles?.[id]) ?? offers[0];
+    const priceLoading = listings.loading || (Boolean(listing) && prices.loading);
+    return { id, listing, product, offers, option, priceLoading };
   });
   return <div className="studio-page compare-page container">
     <header className="studio-heading"><div><h1>Compare dupes</h1><p>{ids.length}/3 selected</p></div>
@@ -223,27 +228,28 @@ function MixedComparison({ ids, listings }: { ids: string[]; listings: ReturnTyp
           return <td key={id}>{value != null ? `${value}/5` : 'Not rated'}</td>;
         })}</tr>)}
         <tr><th scope="row">Original</th>{ids.map(id => { const p = productById[id]; const originalId = p?.originalId ?? listings.rows[id]?.original_id; const original = originalId && originalById[originalId]; return <td key={id}>{original ? `${original.house} ${original.name}` : originalId ? <Link to={`/catalog/${originalId}`}>View original</Link> : 'Unavailable'}</td>; })}</tr>
-        <tr><th scope="row">Bottle price</th>{columns.map(({ id, listing, product, option }) => <td key={id}>
+        <tr><th scope="row">Bottle price</th>{columns.map(({ id, listing, product, option, priceLoading }) => <td key={id}>
           {option ? <>
             <a href={option.offer_url} target="_blank" rel="noreferrer">{offerPrice(option.price, option.currency)}</a>
             <small className="matrix-coverage">Checked {checkedDate(option.checked_at.slice(0, 10))}</small>
-          </> : product ? money(product.price) : listing
-            ? <a href={listing.dupe_product_url} target="_blank" rel="noreferrer">Check price</a> : 'Unavailable'}
+          </> : priceLoading ? 'Loading price…' : listing && (prices.error || !product)
+            ? <a href={listing.dupe_product_url} target="_blank" rel="noreferrer">Check price</a>
+            : product ? money(product.price) : 'Unavailable'}
         </td>)}</tr>
-        <tr><th scope="row">Price per mL</th>{columns.map(({ id, product, option }) => {
+        <tr><th scope="row">Price per mL</th>{columns.map(({ id, product, option, priceLoading }) => {
           const value = product && pricePerMl(product);
           return <td key={id}>{option ? option.format === 'spray'
             ? offerPrice(option.price / option.size_ml, option.currency, true) : 'Oil'
-            : value != null ? money(value, 2) : 'Unverified'}</td>;
+            : !priceLoading && !prices.error && value != null ? money(value, 2) : 'Unverified'}</td>;
         })}</tr>
         <tr><th scope="row">Size / format</th>{columns.map(({ id, product, listing, option, offers }) => <td key={id}>
-          {product ? <div className="matrix-size"><BottleSize product={product} /><span>{product.format === 'oil' ? 'Oil' : 'Spray'}</span></div>
-            : option && offers.length > 1 ? <select className="bottle-size-select" aria-label={`Bottle size for ${listing?.dupe_name}`}
-              value={option.offer_id} onChange={event => setSelectedOffers({ ...selectedOffers, [id]: event.target.value })}>
-              {offers.map(item => <option key={item.offer_id} value={item.offer_id}>
+          {option && offers.length > 1 ? <select className="bottle-size-select" aria-label={`Bottle size for ${listing?.dupe_name}`}
+              value={comparisonBottleKey(option)} onChange={event => setComparisonBottle(id, event.target.value)}>
+              {offers.map(item => <option key={item.offer_id} value={comparisonBottleKey(item)}>
                 {item.size_ml} mL · {item.format === 'oil' ? 'Oil' : 'Spray'} · {offerPrice(item.price, item.currency)}
               </option>)}
             </select> : option ? `${option.size_ml} mL · ${option.format === 'oil' ? 'Oil' : 'Spray'}`
+              : product ? <div className="matrix-size"><BottleSize product={product} /><span>{product.format === 'oil' ? 'Oil' : 'Spray'}</span></div>
               : listing ? `Size unverified · ${listing.format === 'multiple' ? 'Multiple formats' : listing.format === 'oil' ? 'Oil' : 'Spray'}` : 'Unavailable'}
         </td>)}</tr>
         <tr><th scope="row">Retailer rating</th>{ids.map(id => { const p = productById[id]; const l = listings.rows[id]; return <td key={id}><Stars rating={p?.vendorRating ?? l?.vendor_rating ?? null} count={p?.vendorReviewCount ?? l?.vendor_count ?? null} /></td>; })}</tr>

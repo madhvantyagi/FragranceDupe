@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
+import { useState } from 'react';
 import { BenchContext } from '../src/context';
 import { EMPTY_BENCH } from '../src/domain';
 import { ComparisonStudioPage } from '../src/Workbench';
 import { MyBenchPage } from '../src/pages';
+import { comparisonBottleKey } from '../src/published-offers';
 import type { PublishedOffer } from '../src/published-offers';
 
 const { prices } = vi.hoisted(() => ({ prices: { rows: {} as Record<number, PublishedOffer[]> } }));
@@ -21,8 +23,14 @@ vi.mock('../src/published-listings', () => ({ usePublishedListings: () => ({ row
 afterEach(() => { cleanup(); prices.rows = {}; });
 function provider(child: React.ReactNode) {
   const compare = vi.fn(); const saved = vi.fn();
-  render(<BenchContext.Provider value={{ state: { ...EMPTY_BENCH, saved: ['listing-42'], compare: ['listing-42', 'oakcha-ineffable'] },
-    status: 'ready', saved, compare, setBottleSize: vi.fn(), setCollection: vi.fn(), clearCompare: vi.fn(), rate: vi.fn(), saveReview: vi.fn(), deleteReview: vi.fn(), notify: vi.fn() }}>{child}</BenchContext.Provider>);
+  function TestBench() {
+    const [comparisonBottles, setBottles] = useState<Record<string, string>>({});
+    return <BenchContext.Provider value={{ state: { ...EMPTY_BENCH, saved: ['listing-42'], compare: ['listing-42', 'oakcha-ineffable'], comparisonBottles },
+      status: 'ready', saved, compare, setBottleSize: vi.fn(),
+      setComparisonBottle: (id, key) => setBottles(current => ({ ...current, [id]: key })),
+      setCollection: vi.fn(), clearCompare: vi.fn(), rate: vi.fn(), saveReview: vi.fn(), deleteReview: vi.fn(), notify: vi.fn() }}>{child}</BenchContext.Provider>;
+  }
+  render(<TestBench />);
   return { compare, saved };
 }
 it('compares a database listing with a curated dupe and keeps unknown prices unverified', () => {
@@ -57,7 +65,7 @@ it('shows native currency and updates the cost per mL when the bottle changes', 
   const table = within(screen.getByRole('table'));
   expect(table.getByRole('link', { name: /GBP\s+26.00/ }).getAttribute('href')).toContain('variant=1');
   expect(table.getByText(/GBP\s+0.52/)).toBeTruthy();
-  fireEvent.change(table.getByRole('combobox', { name: 'Bottle size for New Scent' }), { target: { value: 'two' } });
+  fireEvent.change(table.getByRole('combobox', { name: 'Bottle size for New Scent' }), { target: { value: comparisonBottleKey(prices.rows[42][1]) } });
   expect(table.getByRole('link', { name: /GBP\s+41.00/ }).getAttribute('href')).toContain('variant=2');
   expect(table.getByText(/GBP\s+0.41/)).toBeTruthy();
 });

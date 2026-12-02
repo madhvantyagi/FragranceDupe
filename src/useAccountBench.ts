@@ -22,14 +22,18 @@ function clearImportedEntries(userId: string, imported: BenchState) {
   for (const review of Object.values(imported.reviews)) {
     if (review.shared && !rememberSharedScore(userId, review.productId, true)) return;
   }
-  try { writeBench(window.localStorage, { ...EMPTY_BENCH, compare: latest.state.compare }, userId); }
+  try { writeBench(window.localStorage, { ...EMPTY_BENCH, ...comparisonOf(latest.state) }, userId); }
   catch { /* The next import can safely retry existing entries. */ }
+}
+
+function comparisonOf({ compare, comparisonBottles }: BenchState) {
+  return { compare, comparisonBottles };
 }
 
 export function useAccountBench(userId: string, notify: (message: string) => void) {
   const [initial] = useState(() => browserBench(userId));
   const [account, setAccount] = useState({ reviews: EMPTY_BENCH.reviews, saved: EMPTY_BENCH.saved, bottleSizes: {}, collection: [] as CollectionEntry[] });
-  const [comparison, setComparison] = useState(initial.state.compare);
+  const [comparison, setComparison] = useState(() => comparisonOf(initial.state));
   const [comparisonError, setComparisonError] = useState(initial.error);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [attempt, setAttempt] = useState(0);
@@ -51,22 +55,28 @@ export function useAccountBench(userId: string, notify: (message: string) => voi
     const sync = (event: StorageEvent) => {
       if (event.key !== accountStorageKey(STORAGE_KEY, userId) && event.key !== null) return;
       const loaded = browserBench(userId);
-      if (!loaded.error) setComparison(loaded.state.compare);
+      if (!loaded.error) setComparison(comparisonOf(loaded.state));
     };
     window.addEventListener('storage', sync);
     return () => window.removeEventListener('storage', sync);
   }, [userId]);
 
-  function updateComparison(change: (ids: string[]) => string[]) {
-    const update = (state: BenchState) => ({ ...state, compare: change(state.compare) });
+  function updateComparison(update: (state: BenchState) => BenchState) {
+    const fallback = { ...EMPTY_BENCH, ...comparison };
     try {
-      const updated = updateStoredBench(window.localStorage, products, { ...EMPTY_BENCH, compare: comparison }, update, userId);
-      setComparison(updated.state.compare);
+      const updated = updateStoredBench(window.localStorage, products, fallback, update, userId);
+      setComparison(comparisonOf(updated.state));
       setComparisonError(!updated.persisted);
     } catch {
-      setComparison(change(comparison));
+      setComparison(comparisonOf(update(fallback)));
       setComparisonError(true);
     }
+  }
+
+  function setComparisonBottle(id: string, bottle: string) {
+    updateComparison(state => state.compare.includes(id)
+      ? { ...state, comparisonBottles: { ...state.comparisonBottles, [id]: bottle } }
+      : state);
   }
 
   function checkReady() {
@@ -138,18 +148,21 @@ export function useAccountBench(userId: string, notify: (message: string) => voi
 
   function compare(id: string) {
     let message: string | null = null;
-    updateComparison(ids => {
-      const result = toggleCompare(ids, id, products);
+    updateComparison(state => {
+      const result = toggleCompare(state.compare, id, products);
       message = result.message;
-      return result.ids;
+      const comparisonBottles = { ...state.comparisonBottles };
+      if (!result.ids.includes(id)) delete comparisonBottles[id];
+      return { ...state, compare: result.ids, comparisonBottles };
     });
     if (message) notify(message);
   }
 
-  const state: BenchState = { version: 1, ...account, compare: comparison };
+  const state: BenchState = { version: 1, ...account, ...comparison };
   return {
     state, saved, setBottleSize, setCollection, saveReview, deleteReview, compare, checkReady, status, comparisonError,
-    clearCompare: () => updateComparison(() => []),
+    setComparisonBottle,
+    clearCompare: () => updateComparison(state => ({ ...state, compare: [], comparisonBottles: {} })),
     dismissComparisonError: () => setComparisonError(false),
     reload: () => { setStatus('loading'); setAttempt(value => value + 1); },
   };

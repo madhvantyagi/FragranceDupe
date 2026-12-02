@@ -151,7 +151,6 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
     const offer = match?.format === dupe.format ? selectedBottle(match, bench?.state.bottleSizes) : null;
     const published = preferredOffers(approvedOffers[dupe.listing_id] ?? [], dupe.format)[0];
     const id = `listing-${dupe.listing_id}`;
-    const curatedSelected = offer && bench?.state.compare.includes(offer.id);
     const listingSelected = bench?.state.compare.includes(id);
     return {
       id, name: dupe.dupe_name, brand: dupe.dupe_brand,
@@ -159,7 +158,7 @@ function VerifiedDupeCollection({ detail }: { detail: Detail }) {
       marketCountry: dupe.market_country,
       price: published?.price ?? offer?.price ?? null, sizeMl: published?.size_ml ?? offer?.sizeMl ?? null,
       currency: published?.currency, sellerUrl: published?.offer_url, offer, dupe,
-      compareId: curatedSelected ? offer.id : published || listingSelected ? id : offer?.id ?? id,
+      compareId: listingSelected ? id : offer?.id ?? id,
     };
   });
 
