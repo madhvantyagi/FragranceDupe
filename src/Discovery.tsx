@@ -68,13 +68,12 @@ export function DiscoveryHomePage() {
             e.preventDefault();
             next.focus();
           }}>
-          <label className="discovery-search-label" htmlFor="discovery-search">Which original fragrance?</label>
           <form className="discovery-search" role="search" aria-label="Find fragrance dupes" onSubmit={e => {
             e.preventDefault();
             window.location.hash = `/fragrances${trimmed ? `?q=${encodeURIComponent(trimmed)}` : ''}`;
           }}>
             <Icon name="magnifer-linear" size={22} />
-            <input id="discovery-search" ref={searchInput} autoComplete="off" enterKeyHint="search" maxLength={160}
+            <input id="discovery-search" ref={searchInput} autoComplete="off" enterKeyHint="search" maxLength={160} aria-label="Which original fragrance?"
               placeholder="e.g. Creed Aventus" value={query}
               aria-controls={showSuggestions ? 'discovery-suggestions' : undefined}
               onFocus={() => setSuggestionsOpen(true)} onClick={() => setSuggestionsOpen(true)}
@@ -85,7 +84,6 @@ export function DiscoveryHomePage() {
             <Link to={result?.status === 'disabled' ? `/fragrance/${o.id}` : `/catalog/${o.id}?q=${encodeURIComponent(trimmed)}`} key={o.id}><span><strong>{o.name}</strong><small>{o.house} · {o.concentration || 'Edition unspecified'}</small></span><Icon name="arrow-right-linear" size={16} /></Link>
           ) : <p role="status">{!eligible ? 'Type at least two letters to search.' : !result ? 'Searching the catalog…' : result.status === 'error' || result.status === 'limited' ? 'Search is temporarily unavailable.' : 'No matches. Try a perfume name, house, or edition.'}</p>}</div>}
         </div>
-        <div className="discovery-quick"><span>Try an original</span><Link to="/fragrance/aventus">Aventus</Link><Link to="/fragrance/baccarat-rouge-540">Baccarat Rouge 540</Link><Link to="/fragrance/lost-cherry">Lost Cherry</Link></div>
       </div>
 
       <section className="featured-gallery" aria-labelledby="featured-heading">
