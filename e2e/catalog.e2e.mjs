@@ -534,23 +534,20 @@ test('layers three distinct clones by note and recomputes the blend after remova
   await expect(page.getByRole('button', { name: /Choose clone for/ })).toHaveCount(0);
   await expect(page.getByText(/Layer up to 3 colognes/)).toBeVisible();
   await expect(page.getByRole('link', { name: /image credits/i })).toHaveCount(0);
-  const map = page.getByRole('region', { name: 'Scent map' });
-  const sweet = map.getByRole('row', { name: /^Sweet / }).getByRole('button').first();
-  await sweet.click();
-  await expect(map.locator('.map-detail h3')).toHaveText('Sweet');
-  await map.getByRole('button', { name: 'By cologne' }).click();
-  await expect(map.getByRole('columnheader', { name: firstName, exact: true })).toBeVisible();
-  await sweet.click();
-  await expect(map.locator('.map-detail img').first()).toBeVisible();
-  await map.getByRole('button', { name: 'By stage' }).click();
-  await sweet.click();
+  const story = page.getByRole('region', { name: 'How it wears' });
+  await expect(story.getByRole('heading', { name: /^Opening/ })).toBeVisible();
+  await expect(story.getByText('What you smell right after spraying.')).toBeVisible();
+  await expect(story.locator('.blend-meters li').first()).toBeVisible();
+  await expect(story.getByRole('heading', { name: 'Shared notes' })).toBeVisible();
+  await expect(story.getByRole('heading', { name: 'Different notes' })).toBeVisible();
+  await expect(story.getByRole('heading', { name: /^Only in / })).toHaveCount(3);
   if (info.project.name === 'desktop') {
     for (const width of [761, 975, 976, 1024, 1181, 1366, 1641, 1920, 1440]) {
       await page.setViewportSize({ width, height: 900 });
-      await assertFits(page, '.site-header nav, .header-actions, .layer-card, .layer-profile');
+      await assertFits(page, '.site-header nav, .header-actions, .layer-card, .blend-story');
     }
   }
-  await assertFits(page, '.layer-slots, .layer-card, .layer-profile, .site-header');
+  await assertFits(page, '.layer-slots, .layer-card, .blend-story, .site-header');
   if (info.project.name !== 'desktop') {
     const cards = page.locator('.layer-card');
     const first = await cards.nth(0).boundingBox();
@@ -558,12 +555,12 @@ test('layers three distinct clones by note and recomputes the blend after remova
     expect(second?.y).toBeGreaterThan(first.y + first.height);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
   }
-  await map.screenshot({ path: info.outputPath('scent-map.png'), animations: 'disabled' });
+  await story.screenshot({ path: info.outputPath('blend-story.png'), animations: 'disabled' });
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(page.getByRole('heading', { name: 'Layer Colognes', exact: true })).toBeInViewport();
   await page.screenshot({path: info.outputPath('layer-clones.png'), fullPage: true, animations: 'disabled'});
   await page.getByRole('button', { name: 'Remove ' + firstName, exact: true }).click();
   await expect(page.getByText('2 of 3 layers')).toBeVisible();
-  await expect(page.locator('.layer-legend li')).toHaveCount(2);
+  await expect(page.getByRole('heading', { name: /^Only in / })).toHaveCount(2);
   await expect(page.getByRole('button', { name: 'Choose clone for first layer' })).toBeVisible();
 });

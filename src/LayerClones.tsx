@@ -3,9 +3,9 @@ import { Bottle } from './components';
 import { CATALOG_ROOT, useCatalog } from './catalog-api';
 import { NotePicker } from './NoteSearch';
 import { noteArtwork } from './note-artwork';
-import { blendProfile, phases, resolveNote } from './layering';
+import { phases, resolveNote } from './layering';
 import type { LayerClone } from './layering';
-import { BlendMap } from './BlendMap';
+import { BlendStory, inspiredBy } from './BlendStory';
 import bottleThumbnails from './data/bottle-thumbnails.json';
 import './layers.css';
 
@@ -48,7 +48,8 @@ function ClonePicker({ slots, initialNote, onPick, close }: {
         const selected = slots.some(slot => slot?.listing_id === clone.listing_id);
         return <li key={clone.listing_id}><button disabled={selected} onClick={() => onPick(clone)}>
           <Bottle src={clone.dupe_image_url || ''} name={clone.dupe_name} sizes="48px" />
-          <span><small>{clone.dupe_brand}</small><strong>{clone.dupe_name}</strong></span>
+          <span><small>{clone.dupe_brand}</small><strong>{clone.dupe_name}</strong>
+            {inspiredBy(clone) && <span className="inspired-line">Inspired by {inspiredBy(clone)}</span>}</span>
           <span className="layer-result-action">{selected ? 'Added' : 'Add +'}</span>
         </button></li>;
       })}</ul>
@@ -78,10 +79,7 @@ function CloneCard({ clone, slot, choose, remove }: {
     {clone ? <div className="layer-specimen" key={clone.listing_id}>
       <Bottle src={clone.dupe_image_url || ''} name={clone.dupe_name} sizes="(max-width: 650px) 76px, 130px" />
       <small>{clone.dupe_brand}</small><h3>{clone.dupe_name}</h3>
-      <ul className="layer-chips" aria-label="Listed notes">{[...listed.values()].map(note => <li key={note.key}>
-        {note.image && <img src={note.image.replace('/notes/', '/note-thumbnails/')} alt="" loading="lazy" />}{note.label}
-      </li>)}</ul>
-      {!listed.size && <p>Note list unavailable.</p>}
+      {inspiredBy(clone) && <p className="layer-inspired">Inspired by {inspiredBy(clone)}</p>}
     </div> : <button className="layer-add" onClick={choose} aria-label={'Choose clone for ' + slotNames[slot].toLowerCase() + ' layer'}>
       <span aria-hidden="true">＋</span>Choose a clone
     </button>}
@@ -92,7 +90,6 @@ export default function LayerClones() {
   const [slots, setSlots] = useState<(LayerClone | null)[]>([null, null, null]);
   const [picker, setPicker] = useState<{ slot: number; note: string } | null>(null);
   const count = slots.filter(Boolean).length;
-  const profile = blendProfile(slots);
   const update = (slot: number, clone: LayerClone | null) =>
     setSlots(current => current.map((entry, index) => index === slot ? clone : entry));
   return <div className="container layers-page">
@@ -110,20 +107,10 @@ export default function LayerClones() {
       <div className="layer-slots">{slots.map((clone, i) => <CloneCard key={i} clone={clone} slot={i}
         choose={() => setPicker({ slot: i, note: 'bergamot' })} remove={() => update(i, null)} />)}</div>
     </section>
-    {count > 0 && <><BlendMap profile={profile} slots={slots} />
-      <details className="layer-profile"><summary>Compare individual notes by stage</summary>
-      <p>Each colored segment marks a cologne that lists the note in this stage.</p>
-      <ul className="layer-legend">{slots.map((clone, i) => clone && <li key={i} className={'layer-' + i}><i />{clone.dupe_name}</li>)}</ul>
-      <div className="layer-stages">{profile.filter(stage => stage.rows.length).map(stage => <section key={stage.phase}>
-        <h3>{stage.title}</h3><ul>{stage.rows.map(row => <li key={row.key}>
-          <div className="layer-graph-label"><span>{row.label}</span><small>{row.slots.length}/{count}</small></div>
-          <div className="layer-track" aria-label={row.slots.map(i => slots[i]?.dupe_name).join(', ')}>
-            {row.slots.map(i => <i key={i} className={'layer-' + i} style={{ width: (100 / count) + '%' }} />)}
-          </div>
-        </li>)}</ul>
-      </section>)}</div>
-      {!profile.some(stage => stage.rows.length) && <p>No published notes for these clones.</p>}
-    </details></>}
+    {count > 0 && <BlendStory slots={slots} onAdd={clone => {
+      const empty = slots.indexOf(null);
+      if (empty >= 0) update(empty, clone);
+    }} />}
     {picker && <ClonePicker slots={slots} initialNote={picker.note} close={() => setPicker(null)}
       onPick={clone => { update(picker.slot, clone); setPicker(null); }} />}
   </div>;
