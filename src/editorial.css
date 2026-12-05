@@ -1649,11 +1649,15 @@ body .active-alternative.dupe-detail { color: var(--apricot-light); }
 .dupe-detail .active-actions .light-outline { color: var(--apricot-light); border-color: #f8d3a199; }
 .dupe-detail .active-actions .chalk { background: var(--apricot-light); color: #3b3a26; }
 
-@media (min-width: 761px) and (max-width: 1180px) {
+@media (min-width: 761px) and (max-width: 1350px) {
   .site-header .header-inner { padding-inline: 16px; gap: 12px; }
   .site-header .main-nav, .site-header .header-actions { gap: 12px; }
 }
-@media (min-width: 761px) and (max-width: 1023px) {
+@media (min-width: 1351px) and (max-width: 1530px) {
+  .site-header .header-inner { gap: 22px; }
+  .site-header .main-nav { gap: 25px; }
+}
+@media (min-width: 761px) and (max-width: 1120px) {
   .site-header .main-nav { display: none; position: absolute; inset: 100% 0 auto; padding: 12px 24px; background: var(--clay-nav); }
   .site-header .main-nav.mobile-open { display: flex; justify-content: center; gap: 28px; }
   .site-header .main-nav a { padding: 12px 0; }

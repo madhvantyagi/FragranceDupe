@@ -7,7 +7,7 @@ export const vercelAnalyticsEnabled = import.meta.env.VITE_VERCEL_ENV === 'produ
 
 const pageSections = new Set([
   'fragrances', 'notes', 'layer-clones', 'profile', 'catalog', 'product',
-  'compare', 'brands', 'brand', 'my-bench', 'benches', 'method', 'not-found',
+  'compare', 'brands', 'brand', 'my-bench', 'benches', 'method', 'suggest-a-dupe', 'not-found',
 ]);
 
 function pageSection(pathname: string) {

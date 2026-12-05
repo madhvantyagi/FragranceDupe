@@ -1,0 +1,190 @@
+.suggest-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  width: min(1160px, calc(100% - 2 * var(--gutter)));
+  min-height: clamp(570px, 45vw, 620px);
+  margin: clamp(32px, 5vw, 80px) auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sheet);
+  box-shadow: 0 24px 56px -40px #43291877;
+}
+
+.suggest-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(34px, 5vw, 68px);
+  overflow: hidden;
+  color: var(--ivory);
+  background: linear-gradient(180deg, #40190c9c, #6229160a 80%), var(--clay-dark) url('/images/materials/terracotta-search.webp') center / cover;
+}
+
+.suggest-hero h1 {
+  margin: 0;
+  font: 500 clamp(55px, 6.4vw, 98px)/.96 var(--headline);
+  letter-spacing: -.055em;
+}
+
+.suggest-hero h1 em { display: block; color: #f9d1b3; font-weight: 500; }
+.suggest-hero > p {
+  max-width: 31ch;
+  margin: 23px 0 38px;
+  font: 550 clamp(17px, 1.65vw, 22px)/1.42 var(--serif);
+  color: #fbe9d6;
+  text-wrap: pretty;
+}
+
+.suggest-still-life {
+  position: relative;
+  display: flex;
+  flex: none;
+  justify-content: center;
+  align-items: end;
+  width: min(100%, 400px);
+  height: clamp(215px, 19.5vw, 272px);
+  margin: auto -25px -86px auto;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.suggest-still-life::before {
+  content: '';
+  position: absolute;
+  inset: -6% 8% -30%;
+  border-radius: 50%;
+  border: 1px solid #f9d1b355;
+  background: radial-gradient(ellipse at 50% 52%, #eeaa7666, #d5804c22 64%, transparent 75%);
+}
+
+.suggest-still-life img {
+  position: relative;
+  display: block;
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(10px 19px 22px #3816099e);
+}
+
+.suggest-still-life img:first-child { transform: rotate(-7deg) translate(12%, -5%); z-index: 1; }
+.suggest-still-life img:last-child { height: 85%; transform: rotate(8deg) translate(-12%, 4%); }
+
+.suggest-panel {
+  display: grid;
+  align-items: center;
+  padding: clamp(32px, 5vw, 70px);
+}
+
+.suggest-fields { display: grid; gap: 32px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.suggest-field { display: grid; gap: 10px; min-width: 0; }
+.suggest-label { color: var(--ink); font: 590 clamp(22px, 2.2vw, 29px)/1.12 var(--serif); letter-spacing: -.02em; }
+
+.suggest-input,
+.suggest-input-wrap,
+.suggest-selection {
+  min-height: 54px;
+  min-width: 0;
+  border: 1px solid #c7af99;
+  border-radius: var(--control-radius);
+  background: #fffbf6;
+  color: var(--ink);
+}
+
+.suggest-input,
+.suggest-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font: 450 16px/1.4 'Public Sans', sans-serif;
+}
+
+.suggest-input { padding: 12px 14px; }
+.suggest-input-wrap { display: flex; gap: 10px; align-items: center; padding-inline: 14px; }
+.suggest-input-wrap svg { flex: none; color: var(--clay); }
+.suggest-input-wrap input { min-height: 52px; border: 0; outline: none; padding: 0; background: transparent; }
+.suggest-input::placeholder,
+.suggest-input-wrap input::placeholder { color: var(--muted); opacity: 1; }
+.suggest-input:focus,
+.suggest-input-wrap:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+.suggest-input[aria-invalid],
+.suggest-input-wrap:has([aria-invalid]) { border-color: #963720; }
+
+.suggest-other,
+.suggest-selection { display: flex; align-items: center; gap: 10px; }
+.suggest-other,
+.suggest-hint,
+.suggest-results p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.suggest-selection { justify-content: space-between; padding: 9px 14px; font-size: 15px; font-weight: 560; }
+.suggest-selection small,
+.suggest-results small { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; font-weight: 450; }
+.suggest-text-button { color: var(--clay-dark); text-decoration: underline; text-underline-offset: 3px; font-weight: 640; min-height: 32px; }
+.suggest-text-button:hover { color: var(--ink); }
+
+.suggest-results { background: #fffbf6; border: 1px solid var(--line); border-radius: var(--control-radius); overflow: hidden; }
+.suggest-results ul { padding: 3px; margin: 0; max-height: 216px; overflow: auto; list-style: none; }
+.suggest-results li + li { border-top: 1px solid var(--line); }
+.suggest-results button:not(.suggest-text-button) {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  text-align: left;
+  border-radius: 2px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.suggest-results button:not(.suggest-text-button):is(:hover, :focus-visible) { background: var(--paper); }
+.suggest-results button svg { flex: none; color: var(--clay); }
+.suggest-results p { padding: 8px 12px; }
+.suggest-error { margin: 0; color: #8c2c1a; font-size: 14px; line-height: 1.5; }
+
+.suggest-send {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  padding: 12px 19px;
+  border: 1px solid #662b18;
+  border-radius: var(--control-radius);
+  background: var(--clay-dark) url('/images/materials/terracotta-header.webp') center / cover;
+  color: #fff3e2;
+  font-size: 15px;
+  font-weight: 650;
+  text-align: left;
+  transition: filter var(--quick);
+}
+.suggest-send:not(:disabled):hover { filter: brightness(1.12); }
+.suggest-send:disabled { cursor: wait; opacity: .75; }
+
+.suggest-confirmation { display: grid; justify-items: start; gap: 16px; }
+.suggest-confirmation-icon { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; color: var(--clay-dark); background: var(--paper); }
+.suggest-confirmation h2 { margin: 0; color: var(--ink); font: 590 clamp(30px, 4vw, 47px)/1.03 var(--serif); letter-spacing: -.035em; }
+.suggest-confirmation p { max-width: 34ch; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.suggest-confirmation .suggest-send { margin-top: 12px; }
+
+@media (max-width: 900px) {
+  .suggest-hero { padding: 34px; }
+  .suggest-panel { padding: 34px; }
+}
+
+@media (max-width: 760px) {
+  .suggest-page { grid-template-columns: minmax(0, 1fr); min-height: auto; margin: 24px auto 32px; }
+  .suggest-hero { padding: 26px 22px; }
+  .suggest-hero h1 { font-size: clamp(46px, 12vw, 65px); }
+  .suggest-hero h1 em { display: inline; }
+  .suggest-hero > p { max-width: 34ch; margin: 14px 0 28px; font-size: 17px; }
+  .suggest-still-life { width: min(100%, 280px); height: clamp(126px, 30vw, 171px); margin: 0 auto -39px; }
+  .suggest-panel { padding: 28px 22px; }
+  .suggest-fields { gap: 26px; }
+}
+
+@media (max-width: 360px) {
+  .suggest-page { width: calc(100% - 24px); }
+  .suggest-hero, .suggest-panel { padding-inline: 18px; }
+}

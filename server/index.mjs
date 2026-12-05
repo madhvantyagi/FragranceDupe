@@ -45,6 +45,7 @@ function loadAssets(directory) {
   assets.set('/', { ...index, maxAge: 0 });
   assets.set('/index.html', { ...index, maxAge: 0 });
   assets.set('/auth/callback', { ...index, maxAge: 0 });
+  assets.set('/suggest-a-dupe', { ...index, maxAge: 0 });
   return assets;
 }
 

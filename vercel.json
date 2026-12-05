@@ -11,7 +11,8 @@
     { "source": "/fragrances", "destination": "/index.html" },
     { "source": "/brands", "destination": "/index.html" },
     { "source": "/brands/:name", "destination": "/index.html" },
-    { "source": "/benches", "destination": "/index.html" }
+    { "source": "/benches", "destination": "/index.html" },
+    { "source": "/suggest-a-dupe", "destination": "/index.html" }
   ],
   "headers": [
     {

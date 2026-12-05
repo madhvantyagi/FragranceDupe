@@ -18,6 +18,7 @@ const NoteSearch = lazy(() => import('./NoteSearch'));
 const LayerClones = lazy(() => import('./LayerClones'));
 const CatalogBrands = lazy(() => import('./CatalogBrands'));
 const Profile = lazy(() => import('./Profile'));
+const SuggestDupe = lazy(() => import('./SuggestDupe'));
 function currentPath() {
   const { pathname, hash, search } = window.location;
   if (pathname === '/auth/callback') return '/profile';
@@ -67,6 +68,7 @@ export default function App() {
   else if (segments[0] === 'brand' && segments[1]) page = <BrandPage key={segments[1]} id={segments[1]} />;
   else if (segments[0] === 'my-bench') page = <MyBenchPage />;
   else if (segments[0] === 'benches') page = <DataBenchesPage />;
+  else if (segments[0] === 'suggest-a-dupe') page = <SuggestDupe />;
   else if (segments[0] === 'method') page = <MethodPage />;
   else page = <NotFoundPage />;
   const active = segments[0] || 'home';
@@ -81,6 +83,7 @@ export default function App() {
         <Link to="/layer-clones" className={active === 'layer-clones' ? 'active' : ''} aria-current={active === 'layer-clones' ? 'page' : undefined}>Layer Colognes</Link>
         <Link to="/benches" className={active === 'benches' ? 'active' : ''}>Rankings</Link>
         <Link to="/brands" className={active.startsWith('brand') ? 'active' : ''}>Brands</Link>
+        <Link to="/suggest-a-dupe" className={active === 'suggest-a-dupe' ? 'active' : ''} aria-current={active === 'suggest-a-dupe' ? 'page' : undefined}>Suggest a Dupe</Link>
         <Link to="/my-bench" className="mobile-saved-link" aria-current={active === 'my-bench' ? 'page' : undefined}>Saved dupes and reviews</Link>
       </nav>
       <div className="header-actions">
