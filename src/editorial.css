@@ -1613,17 +1613,18 @@ body .active-alternative.dupe-detail {
 /* Plum velvet headings and warm, readable supporting text. */
 .dupe-detail {
   --detail-plum: #450b28;
-  --detail-plum-stain: #450b28ed;
+  --detail-heading: #dfa6b1;
+  --detail-heading-stain: #dfa6b1ed;
   --apricot: #f8d3a1;
   --apricot-light: #fff7e8;
 }
 body .active-alternative.dupe-detail { color: var(--apricot-light); }
-.dupe-detail .dupe-detail-identity > h2 { color: var(--detail-plum); }
+.dupe-detail .dupe-detail-identity > h2 { color: var(--detail-heading); }
 @media (forced-colors: none) {
   @supports (background-clip: text) {
     .dupe-detail .dupe-detail-identity > h2 {
-      background-color: var(--detail-plum);
-      background-image: linear-gradient(var(--detail-plum-stain), var(--detail-plum-stain)), var(--matte-grain);
+      background-color: var(--detail-heading);
+      background-image: linear-gradient(var(--detail-heading-stain), var(--detail-heading-stain)), var(--matte-grain);
       background-size: auto, 230px;
       background-clip: text;
       color: transparent;

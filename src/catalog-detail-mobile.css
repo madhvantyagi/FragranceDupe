@@ -256,7 +256,7 @@
   .dupe-detail .dupe-detail-identity > h2 {
     margin-top: 5px;
     background: none;
-    color: var(--detail-plum);
+    color: var(--detail-heading);
     font: 500 clamp(1.9rem, 8.5cqi, 2.4rem)/1.08 var(--serif);
     text-wrap: balance;
   }
